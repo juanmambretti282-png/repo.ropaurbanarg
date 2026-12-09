@@ -1,4 +1,2539 @@
 {
- "generado": null,
- "marcas": {}
+ "generado": "2026-12-09T03:24:42.094Z",
+ "duracionSegundos": 474,
+ "marcas": {
+  "bullbenny": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.bullbenny.com.ar",
+   "productos": 60,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "— NUEVA COLECCIÓN C.039. DISPONIBLE—",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "12 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12.7
+  },
+  "samples-studios": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://samples.com.ar",
+   "productos": 291,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nuevo drop · Hoy 20 hs",
+     "fecha": "2026-12-09T23:00:00.000Z",
+     "aproximada": true
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "Nuevo drop · Hoy 19 hs The Trip 00 Horas : 00 Min : 00 Seg",
+     "fecha": "2026-12-09T22:00:00.000Z",
+     "aproximada": true
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "The Trip Part II, nuevo drop de The Silent Paradise Collection",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "HASTA EL VIERNES 4 DE DICIEMBRE 25% OFF EN COLECCIÓN VERANO 26/27 50% OFF EN TEMPORADAS ANTERIORES Envío gratis a todo…"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 25,
+     "texto": "DEL 26 AL 30 DE NOVIEMBRE 25% OFF EN COLECCIÓN VERANO 26/27 50% OFF EN TEMPORADAS ANTERIORES BLACK SAMPLES EXTENDIDO"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 40,
+     "texto": "40% OFF PAGANDO CON TRANSFERENCIA LUNES, MARTES Y MIÉRCOLES"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "…ANTERIORES Envío gratis a todo el país desde $190.000 10% OFF pagando por transferencia 3 cuotas sin interés desde $50.000 y 6 desde $150.000"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 39.3
+  },
+  "bomba-project": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.bombaproject.com.ar",
+   "productos": 477,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "tienda-cerrada",
+     "texto": "La tienda está cerrada con contraseña. Muchas marcas lo hacen justo antes de un drop."
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "New Drop · Best sellers",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "NEW DROP · Sweaters",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "preventa",
+     "texto": "4 productos en preventa en la tienda."
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "SALE - HASTA 50% OFF · NEW DROP"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 40,
+     "texto": "HASTA 40% OFF · HASTA 30% OFF"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 30,
+     "texto": "HASTA 30% OFF · HASTA 20% OFF"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 20,
+     "texto": "HASTA 20% OFF · Iniciar sesión"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 65.7
+  },
+  "rotten-future": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://rotten-future.com",
+   "productos": 60,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "El lector de tiendanube falló (No encontré el listado de productos de la tienda); se usó el lector genérico.",
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "New Drop · Arriba",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "NEW DROP · SHOP ALL",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "preventa",
+     "texto": "AGOTADO PREVENTA · (PREVENTA) EMBER 3/4 JORTS BERMUDA",
+     "fecha": "2027-04-03T03:00:00.000Z",
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 10,
+     "texto": "10% OFF CONCRETE DENIM JORTS + WIREFRAME GREY REGULAR TEE $174.300 $156.870 llevando los dos"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "10% OFF EXTRA TRANSFERENCIAS — 3 Y 6 CUOTAS SIN INTERÉS…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 56.7
+  },
+  "king-of-the-kongo": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://kingofthekongo.com.ar",
+   "productos": 361,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "ENVÍO GRATIS superando $190.000 | 15% OFF por transferencia | Hasta 9 cuotas sin interés…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "9 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 55.8
+  },
+  "notte-clothing": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.notteclothing.com.ar",
+   "productos": 60,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva colección · Piezas 1/1",
+     "fecha": "2027-01-01T03:00:00.000Z",
+     "aproximada": false
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva colección · DESCUENTOS",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "3 CUOTAS SIN INTERÉS 15% OFF CON TRANSFERENCIA ENVÍOS GRATIS EN COMPRAS SUPERIORES…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12.7
+  },
+  "shaka": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://sh-aka.com.ar",
+   "productos": 479,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "NEW DROP · REMERAS",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "NEW DROP · HOOD´s",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "preventa",
+     "texto": "13 productos en preventa en la tienda."
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "50% OFF · GIFTCARDS"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 40,
+     "texto": "40% OFF · 50% OFF"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 30,
+     "texto": "30% OFF · 40% OFF"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 20,
+     "texto": "20% OFF · 30% OFF"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 63.3
+  },
+  "vete-al-diablo": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://vetealdiablooficial.ar",
+   "productos": 48,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 60,
+     "texto": "VAD SALE - HASTA 60% Y 70% OFF"
+    },
+    {
+     "tipo": "evento",
+     "texto": "BLACK FRIDAY hasta 60%OFF · Shop the look"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12.6
+  },
+  "vcp-concept": {
+   "estado": "ok",
+   "plataforma": "shopify",
+   "url": "https://vcp.com.ar",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "+10% OFF extra por transferencia +10% OFF extra"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 5,
+     "texto": "Suscribite y recibí por mail un código de 5% OFF para tu próxima compra."
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.9
+  },
+  "47-street": {
+   "estado": "ok",
+   "plataforma": "vtex",
+   "url": "https://www.47street.com.ar",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "…$200.000 5% OFF PAGANDO POR TRANSFERENCIA SANTANDER 15% DE DESCUENTO + 6 CUOTAS SIN INTERÉS 3 CUOTAS SIN INTERÉS EN…"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 5,
+     "texto": "…$130.000 9 CUOTAS SIN INTERÉS A PARTIR DE $200.000 5% OFF PAGANDO POR TRANSFERENCIA SANTANDER 15% DE DESCUENTO…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 17.8
+  },
+  "ay-not-dead": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://aynotdead.com",
+   "productos": 424,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "Suscribite a nuestro newsletter y recibí 10% OFF en tu primera compra"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 10.7
+  },
+  "fl-indumentaria": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://flindumentaria.ar",
+   "productos": 249,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "WINTER SALE hasta 50% OFF · Inicio"
+    },
+    {
+     "tipo": "evento",
+     "texto": "Winter Sale hasta 50% OFF + 20% OFF por transferencia Envío…"
+    },
+    {
+     "tipo": "evento",
+     "texto": "…superando $180.000 3 y 6 cuotas sin interés Winter Sale hasta 50% OFF + 20% OFF por transferencia Envío…"
+    },
+    {
+     "tipo": "evento",
+     "texto": "WINTER SALE hasta 50% OFF · NEWS IN"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 37.2
+  },
+  "freres": {
+   "estado": "ok",
+   "plataforma": "shopify",
+   "url": "https://freres.ar",
+   "productos": 106,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva colección SS27 41 productos →",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva colección SS27 · Remeras",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "preventa",
+     "texto": "2 productos en preventa en la tienda."
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 5,
+     "texto": "5% off pagando por transferencia"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 1.8
+  },
+  "bruder": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://bruder.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda respondió con error 404",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.3
+  },
+  "dropba": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://dropba.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 13.9
+  },
+  "helena-hustlers": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://helenahustlers.com/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12
+  },
+  "lost-and-found": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://lostandfound.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.8
+  },
+  "negro-oscuro": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.negrooscuro.com",
+   "productos": 316,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "evento",
+     "texto": "Black Week · Combo Black Week"
+    },
+    {
+     "tipo": "evento",
+     "texto": "Combo Black Week · Regalos Navidad Kids & Teens"
+    },
+    {
+     "tipo": "evento",
+     "texto": "B Black Week · C Combo Black Week"
+    },
+    {
+     "tipo": "evento",
+     "texto": "C Combo Black Week · R Regalos Navidad Kids & Teens"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 50.6
+  },
+  "steez": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://steezar.com/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 11.9
+  },
+  "tussy": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://tussy.com.ar",
+   "productos": 289,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 16.5
+  },
+  "vancouver": {
+   "estado": "ok",
+   "plataforma": "woocommerce",
+   "url": "https://vancouverjeans.com",
+   "productos": 189,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "con fits actuales, actitud urbana y comodidad para todos los días. Descubrí la nueva colección, encontrá tu próximo",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 30,
+     "texto": "30% Off · </script> <lord-icon src=\"https://cdn.lordicon.com/ktpvefbv.json\"…"
+    },
+    {
+     "tipo": "evento",
+     "texto": "CAMBIOS DE PRODUCTOS EN SALE, OFERTA O LIQUIDACIÓN"
+    },
+    {
+     "tipo": "evento",
+     "texto": "Los productos adquiridos en SALE, oferta o liquidación pueden cambiarse por cualquier otra prenda disponible…"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "ENVÍO GRATIS A PARTIR DE $150.000 | 3 y 6 CUOTAS SIN INTERES | 10% OFF POR TRANSFERENCIA"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 7.1
+  },
+  "oversity": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://oversitystore.com",
+   "productos": 110,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 20,
+     "texto": "20% off en efectivo en el local"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "10% off por transferencia · 20% off en efectivo en el local"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 5.2
+  },
+  "byron-streetwear": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://byronstreetwear.com.ar",
+   "productos": 69,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "NUEVA COLECCIÓN · VER TODO LO NUEVO",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "evento",
+     "texto": "Liquidación virtual · El percherito"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "15% OFF POR TRANSFERENCIA · ENVÍO GRATIS DESDE $90.000"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "10% OFF en tu primera compra · Dejá tu mail y enterate…"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 20.3
+  },
+  "downtown": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://downtowntienda.mitiendanube.com",
+   "productos": 70,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "…CUOTAS SIN INTERÉS CON TARJETAS BANCARIAS💳 🔥15% OFF EN EFECTIVO O TRANSFERENCIA🔥"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "OBTENE 10% OFF EN TU PRIMERA COMPRA"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 19.1
+  },
+  "lamarca-streetwear": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://lamarcast.mitiendanube.com",
+   "productos": 17,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "preventa",
+     "texto": "2 productos en preventa en la tienda."
+    }
+   ],
+   "promos": [],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 9.7
+  },
+  "twohip": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://twohip.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 15
+  },
+  "deserve-urban": {
+   "estado": "sin-tienda",
+   "plataforma": null,
+   "url": null,
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "Vende por Instagram: no hay catálogo web para leer.",
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": null
+  },
+  "danthon": {
+   "estado": "sin-tienda",
+   "plataforma": null,
+   "url": null,
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "No tiene tienda online cargada.",
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": null
+  },
+  "lumier": {
+   "estado": "sin-tienda",
+   "plataforma": null,
+   "url": null,
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "Vende por Instagram: no hay catálogo web para leer.",
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": null
+  },
+  "valley": {
+   "estado": "sin-tienda",
+   "plataforma": null,
+   "url": null,
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "No tiene tienda online cargada.",
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": null
+  },
+  "urban-sport-streetwear": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.urbansportstreetwear.com.ar",
+   "productos": 64,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "evento",
+     "texto": "HOT SALE · Pantalones/Joggers"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 23.9
+  },
+  "mau-streetwear": {
+   "estado": "ok",
+   "plataforma": "woocommerce",
+   "url": "https://maustreetwear.com",
+   "productos": 24,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva Colección · REMERAS OVERSIZE",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 4.2
+  },
+  "burzaco-ind": {
+   "estado": "ok",
+   "plataforma": "woocommerce",
+   "url": "https://burzacoind.com.ar",
+   "productos": 249,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nuevo drop · Venta por curva",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "Summer Sale, 2x1 y prendas en sale. Se combinan dentro de cada promo."
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14
+  },
+  "tienda-cry": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.tiendacry.com.ar",
+   "productos": 346,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 20,
+     "texto": "Y 20% off pagando en efectivo en el local"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "15% OFF EXTRA CON TRANSFERENCIA 3 CUOTAS SIN INTERÉS…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12.3
+  },
+  "complot": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://complot.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.4
+  },
+  "kosiuko": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.kosiuko.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 40,
+     "texto": "MID SEASON SALE: HASTA 40% OFF"
+    },
+    {
+     "tipo": "evento",
+     "texto": "MID SEASON SALE · Preview SS27"
+    },
+    {
+     "tipo": "evento",
+     "texto": "MID SEASON SALE · NEW IN"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "12 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.7
+  },
+  "revolver": {
+   "estado": "ok",
+   "plataforma": "shopify",
+   "url": "https://roparevolver.com",
+   "productos": 246,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "preventa",
+     "texto": "1 producto en preventa en la tienda."
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 10,
+     "texto": "10%OFF EN EL PRIMER PEDIDO ONLINE"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "Suscribite y obtené un 10% de descuento en tu primera compra. Válido sólo para artículos sin promociones activas."
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.5
+  },
+  "bensimon": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.bensimon.com.ar",
+   "productos": 492,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "evento",
+     "texto": "…de compra* Envio gratis a partir de $250.000 *Black Friday no es acumulable con promociones bancarias *"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 5,
+     "texto": "Obtené un 5% OFF en tu próxima compra"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 29.2
+  },
+  "bolivia": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://boliviaonline.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.6
+  },
+  "cristobal-colon": {
+   "estado": "ok",
+   "plataforma": "woocommerce",
+   "url": "https://www.cristobalcolon.com",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.5
+  },
+  "narrow": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://narrow.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (EAI_AGAIN)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 127.2
+  },
+  "taverniti": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.taverniti.com.ar",
+   "productos": 454,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 38.8
+  },
+  "batuk": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.batuk.com.ar",
+   "productos": 327,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "HASTA 3 CUOTAS SIN INTERÉS. 10% OFF EN TU PRIMERA COMPRA CON EL CODIGO \"BATUK10\" 10% DESCUENTO CON TRANSFERENCIA ENVÍO GRATIS A PARTIR DE $100.000"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "HASTA 3 CUOTAS SIN INTERÉS. 10% OFF EN TU PRIMERA COMPRA CON EL CODIGO \"BATUK10\"…"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 41.2
+  },
+  "mistico": {
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://mistico.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.5
+  },
+  "uncut": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://uncut.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.7
+  },
+  "harvey-willys": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.harveywillys.com",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "10% OFF CON TRANSFERENCIA · •"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 54.1
+  },
+  "undefined": {
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://undefinedba.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 7.5
+  },
+  "kostume": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.kostumeweb.net",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 4.4
+  },
+  "velasco": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://velascodeautores.com/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12.5
+  },
+  "situat": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://situatgarments.com/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 12.2
+  },
+  "demo": {
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://demogenderless.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "Invalid URL",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 0.9
+  },
+  "la-martina": {
+   "estado": "ok",
+   "plataforma": "vtex",
+   "url": "https://www.lamartina.com.ar",
+   "productos": 300,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 17.2
+  },
+  "etiqueta-negra": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.etiquetanegra.us",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "tienda-cerrada",
+     "texto": "La tienda está cerrada con contraseña. Muchas marcas lo hacen justo antes de un drop."
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "evento",
+     "texto": "REBAJAS · HOMBRE"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 44.5
+  },
+  "bowen": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.bowen.com.ar",
+   "productos": 471,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "Suscribite a nuestro newsletter y obtené un 10% OFF en tu primera compra."
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 65.5
+  },
+  "key-biscayne": {
+   "estado": "ok",
+   "plataforma": "vtex",
+   "url": "https://www.keybiscayne.com.ar",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.3
+  },
+  "herencia-argentina": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://herenciacustomgarage.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "12 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "y obtené un 10% OFF · en tu primera compra online"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3
+  },
+  "devre": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.devre.la",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "2da al 50% OFF · Cápsula Aquiles"
+    },
+    {
+     "tipo": "evento",
+     "texto": "HOT SALE · CYBER MONDAY"
+    },
+    {
+     "tipo": "evento",
+     "texto": "CYBER MONDAY · PROMOCIONES"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.9
+  },
+  "brooksfield": {
+   "estado": "error",
+   "plataforma": "woocommerce",
+   "url": "https://www.brooksfieldstore.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": "El lector de woocommerce falló (robots.txt no permite leer /wp-json/wc/store/v1/products); se usó el lector genérico.",
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 60,
+     "texto": "BLACK FRIDAY - Hasta 60% OFF · HOMBRE"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "50% Off 3era. prenda · 50% Off 3era. prenda"
+    },
+    {
+     "tipo": "evento",
+     "texto": "BLACK FRIDAY · Hombre"
+    },
+    {
+     "tipo": "evento",
+     "texto": "BLACK FRIDAY · Mujer"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.8
+  },
+  "cardon": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://cardon.com.ar",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "10% off en tu primera compra · SUSCRIBIRSE"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 34.9
+  },
+  "la-argentina": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.laargentina.com",
+   "productos": 462,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "50% OFF en la 2 Unidad⚡ · Envío Gratis en compras superiores a $ 249.000"
+    },
+    {
+     "tipo": "evento",
+     "texto": "50% OFF en la segunda unidad · Nueva Temporada"
+    },
+    {
+     "tipo": "evento",
+     "texto": "50% OFF en la segunda unidad⚡ · Novedades Primavera 26"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 41.5
+  },
+  "britches": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.britches.com.ar",
+   "productos": 249,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "-10% OFF PAGO POR TRANSFERENCIA - 3/6*/9* CUOTAS SIN INTERES*…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "10% OFF en tu primera compra · Suscribiéndote a nuestro Newsletter"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 44.2
+  },
+  "prototype": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://prototype.com.ar",
+   "productos": 480,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 60,
+     "texto": "Oportunidades | Hasta 60%Off · Envío gratis"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 57
+  },
+  "varonil-sastreria": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://varonilhombres.com.ar",
+   "productos": 122,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "Envío gratis desde $200.000 • 3 cuotas sin interés • 10% OFF por transferencia"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "¡10% OFF en tu primera compra! Suscribite a nuestro newsletter y recibí un 10% OFF en tu primera compra."
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 23.7
+  },
+  "john-nicols": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://john-nicols.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.5
+  },
+  "la-restinga": {
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://www.larestinga.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.6
+  },
+  "macowens": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.macowens.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 60,
+     "texto": "Feria Outlet - Hasta 60% OFF · Feria Outlet - Hasta 60% OFF"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 33,
+     "texto": "3x2 · Básicos"
+    },
+    {
+     "tipo": "evento",
+     "texto": "HOT SALE · CYBER MONDAY"
+    },
+    {
+     "tipo": "evento",
+     "texto": "CYBER MONDAY · PROMOCIONES"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.8
+  },
+  "equus": {
+   "estado": "ok",
+   "plataforma": "vtex",
+   "url": "https://www.equus.com.ar",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 26.6
+  },
+  "sastreria-gonzalez": {
+   "estado": "ok",
+   "plataforma": "otra",
+   "url": "https://gnzgonzalez.com",
+   "productos": 60,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 51.9
+  },
+  "toche": {
+   "estado": "ok",
+   "plataforma": "woocommerce",
+   "url": "https://toche.com.ar",
+   "productos": 598,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "preventa",
+     "texto": "PREVENTA \"> · Preventa-Mujer",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "preventa",
+     "texto": "Preventa-Mujer · Preventa-Hombre",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "preventa",
+     "texto": "Preventa-Hombre · HOT SALE \">",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "3x2/2do al 50% OFF - Hombre · 3x2/2do al 50% OFF - Mujer"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 33,
+     "texto": "3x2/2do al 50% OFF - Mujer · 3x2/2do al 50% OFF - Junior"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 20,
+     "texto": "20% OFF CON CREDENCIALES BLACK CLUB LA NACIÓN (a partir de $40.000)"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 15,
+     "texto": "15% OFF CON CREDENCIALES CLASSIC y PREMIUM CLUB LA NACIÓN (a partir de $40.000)"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 18.3
+  },
+  "olegario": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://olegariohombre.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 10,
+     "texto": "Obtener 10% OFF · ** Envíos express válidos para CABA, GBA, Pilar, Escobar, La Plata y alrededores."
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 10,
+     "texto": "10% DE DESCUENTO · Suscribite a nuestro newsletter y recibí un…"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.6
+  },
+  "rochas": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://rochas.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 15.4
+  },
+  "giesso": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.giesso.com.ar",
+   "productos": 480,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 37.9
+  },
+  "mancini": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.mancini.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.6
+  },
+  "garcon-garcia": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://garcongarcia.com.ar",
+   "productos": 111,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "NUEVO INGRESO · Compra el look",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 10,
+     "texto": "9 cuotas sin interés | 10% OFF EXTRA abonando por transferencia"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "9 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 13
+  },
+  "original-penguin": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://www.originalpenguin.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ERR_TLS_CERT_ALTNAME_INVALID)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 10.5
+  },
+  "kevingston": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.kevingston.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "Las páginas de producto no tienen datos legibles (precio y nombre)",
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": "2026-12-09T12:01:00.000Z"
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 25,
+     "texto": "--> 25% OFF Seleccionados · --> New Arrivals"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 20,
+     "texto": "…2 productos + 15% off llevando 3 productos + 20% off llevando 4 productos o más - Hasta 9 cuotas sin interés"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 15,
+     "texto": "Promo escalonada en Diciembre: 10% off llevando 2 productos + 15% off llevando 3 productos + 20% off llevando 4 productos o más - Hasta 9 cuotas sin interés"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 10,
+     "texto": "BENEFICIO VETERANOS MALVINAS ¡10% OFF + 3 cuotas sin interés! Para obtenerlo, contactanos a través de nuestro chat."
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 53.1
+  },
+  "legacy": {
+   "estado": "ok",
+   "plataforma": "vtex",
+   "url": "https://www.legacy.com.ar",
+   "productos": 58,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "El lector de vtex falló (robots.txt no permite leer /api/catalog_system/pub/products/search); se usó el lector genérico.",
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 76.3
+  },
+  "airborn": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.airborn.com.ar",
+   "productos": 276,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 26.4
+  },
+  "old-bridge": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.oldbridge.com.ar",
+   "productos": 322,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "GARAGE SALE HASTA 50% OFF · KITS"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 38.5
+  },
+  "el-burgues": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://burgues.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 25,
+     "texto": "MIÉRCOLES SANTANDER: HASTA 25% OFF + 6 CUOTAS SIN INTERÉS"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 20,
+     "texto": "DOMINGO Y LUNES AMEX: 20% EXTRA OFF"
+    },
+    {
+     "tipo": "general",
+     "porcentaje": 10,
+     "texto": "10% Extra OFF llevando 3 o más unidades!"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.9
+  },
+  "perramus": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.perramus.com.ar",
+   "productos": 480,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 74.2
+  },
+  "bross": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.bross.com.ar",
+   "productos": 480,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva colección WINTER'26 - Imperdibles!! Descubrí todo lo nuevo que tenemos para vos.",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 50,
+     "texto": "2x1 · SHORTS"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 68.4
+  },
+  "mantra": {
+   "estado": "bloqueado",
+   "plataforma": null,
+   "url": "https://www.mantra.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "La tienda no permite robots (robots.txt no permite leer /).",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.4
+  },
+  "dufour": {
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://www.dufour.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 4
+  },
+  "tascani": {
+   "estado": "error",
+   "plataforma": "wordpress",
+   "url": "https://tascani.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 5.4
+  },
+  "felix": {
+   "estado": "error",
+   "plataforma": "wordpress",
+   "url": "https://felix.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.8
+  },
+  "mistral": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.mistral.com.ar",
+   "productos": 446,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 15,
+     "texto": "15% OFF · Video de Mistral"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 15,
+     "texto": "…compras + $180.000 / 9 cuotas en compras +$280.000 15% OFF abonando con transferencia"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    },
+    {
+     "tipo": "bienvenida",
+     "porcentaje": 5,
+     "texto": "Te regalamos un 5% Off en tu primera compra"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 63.7
+  },
+  "stone": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://stonejeans.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.5
+  },
+  "el-don": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.eldon.com.ar",
+   "productos": 304,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 33,
+     "texto": "3x2 en básicos · Suscribite a nuestro Newsletter"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 20,
+     "texto": "20% OFF EN TRANSFERENCIA / ENVÍO GRATIS A PARTIR DE $120.000…"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 42.8
+  },
+  "huapi": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://www.huapi.com.ar",
+   "productos": 480,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "evento",
+     "texto": "REBAJAS · Abrigos"
+    },
+    {
+     "tipo": "evento",
+     "texto": "REBAJAS · REBAJAS"
+    },
+    {
+     "tipo": "evento",
+     "texto": "REBAJAS · Ver todo en REBAJAS"
+    },
+    {
+     "tipo": "evento",
+     "texto": "Ver todo en REBAJAS · Abrigos"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 53.7
+  },
+  "montagne": {
+   "estado": "error",
+   "plataforma": "magento",
+   "url": "https://www.montagne.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 60,
+     "texto": ", hasta 60% off + 10% off extra en un pago, débito o transferencia. En"
+    },
+    {
+     "tipo": "medio-de-pago",
+     "porcentaje": 50,
+     "texto": ", hasta 50% off en 6 cuotas sin interés."
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.9
+  },
+  "ansilta": {
+   "estado": "ok",
+   "plataforma": "shopify",
+   "url": "https://ansilta.com",
+   "productos": 597,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 4.1
+  },
+  "pampero": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://www.pampero.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda respondió con error 520",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 8.7
+  },
+  "ombu": {
+   "estado": "error",
+   "plataforma": "woocommerce",
+   "url": "https://ombuindumentaria.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "Las páginas de producto no tienen datos legibles (precio y nombre)",
+   "nota": "El lector de woocommerce falló (WooCommerce no devolvió productos); se usó el lector genérico.",
+   "senales": [
+    {
+     "tipo": "cuenta-regresiva",
+     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
+     "fecha": null
+    }
+   ],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 236.4
+  },
+  "la-dolfina": {
+   "estado": "error",
+   "plataforma": "shopify",
+   "url": "https://ladolfina.com",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 6
+  },
+  "el-boyero": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://www.elboyero.com/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda respondió con error 403",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.5
+  },
+  "arandu": {
+   "estado": "ok",
+   "plataforma": "woocommerce",
+   "url": "https://arandu.com.ar",
+   "productos": 600,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "cuotas",
+     "texto": "3 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 31.9
+  },
+  "nativo": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://nativo.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.8
+  },
+  "fiume": {
+   "estado": "ok",
+   "plataforma": "shopify",
+   "url": "https://fiume.com.ar",
+   "productos": 194,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [
+    {
+     "tipo": "general",
+     "porcentaje": 70,
+     "texto": "HASTA 70% OFF!!! · ENVÍOS A TODO EL PAÍS"
+    },
+    {
+     "tipo": "cuotas",
+     "texto": "6 cuotas sin interés"
+    }
+   ],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 2.3
+  },
+  "basso": {
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://www.basso.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": null,
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Lanzamos nuestro nuevo canal de WhatsApp , un espacio exclusivo para mantenerte al día con:",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.3
+  },
+  "bachino": {
+   "estado": "cerrada",
+   "plataforma": "tiendanube",
+   "url": "https://www.bachino.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": "La tienda está cerrada con contraseña.",
+   "senales": [
+    {
+     "tipo": "tienda-cerrada",
+     "texto": "La tienda está cerrada con contraseña. Muchas marcas lo hacen justo antes de un drop."
+    }
+   ],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 3.9
+  },
+  "monogram": {
+   "estado": "ok",
+   "plataforma": "tiendanube",
+   "url": "https://tiendamonogram.mitiendanube.com",
+   "productos": 16,
+   "datosAnteriores": false,
+   "error": null,
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": "2026-12-09T03:24:42.094Z",
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 5.7
+  },
+  "nativ": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://nativ.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 15.7
+  },
+  "azzaro": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://azzaroparis.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (EAI_AGAIN)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 43.3
+  },
+  "canterbury": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://canterburyargentina.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.8
+  },
+  "new-man": {
+   "estado": "error",
+   "plataforma": "tiendanube",
+   "url": "https://newman.com.ar",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "No encontré productos en el sitemap de la tienda",
+   "nota": "El lector de tiendanube falló (No encontré el listado de productos de la tienda); se usó el lector genérico.",
+   "senales": [
+    {
+     "tipo": "anuncio",
+     "texto": "Nueva colección · Newman",
+     "fecha": null,
+     "aproximada": false
+    },
+    {
+     "tipo": "anuncio",
+     "texto": "Una mirada fresca a la nueva colección Newman.",
+     "fecha": null,
+     "aproximada": false
+    }
+   ],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 5.3
+  },
+  "elemental": {
+   "estado": "error",
+   "plataforma": null,
+   "url": "https://elementalindumentaria.com.ar/",
+   "productos": 0,
+   "datosAnteriores": false,
+   "error": "la tienda no responde (ENOTFOUND)",
+   "nota": null,
+   "senales": [],
+   "promos": [],
+   "ultimoOk": null,
+   "intento": "2026-12-09T03:24:42.094Z",
+   "duracion": 14.4
+  }
+ },
+ "totalProductos": 18263
 }
