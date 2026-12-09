@@ -4,7 +4,8 @@
 // y después las que hace más tiempo que no se leen. El resto se conserva de corridas anteriores.
 import * as cheerio from 'cheerio';
 import { pedir, sitemapsDeRobots, BloqueadoPorRobots } from '../http.mjs';
-import { datosDeProductoLd, limpiarUrl, parseJsonSeguro, parsePrecio, todosLosProductosLd, absoluta } from '../extraer.mjs';
+import { datosDeProductoLd, limpiarUrl, parseJsonSeguro, parsePrecio, todosLosProductosLd, absoluta, preciosDeHtml, datosSkuJsonVtex } from '../extraer.mjs';
+import { normalizarTalle } from '../../lib/prendas.mjs';
 
 export function esUrlDeProducto(url) {
   let ruta;
@@ -27,12 +28,25 @@ function puntajeSitemap(url) {
   return 0;
 }
 
-export async function urlsDeProductos(base, { señal, maxSitemaps = 25 } = {}) {
+export async function urlsDeProductos(base, { señal, maxSitemaps = 30 } = {}) {
   const origen = new URL(base).origin;
-  const iniciales = [...new Set([...(await sitemapsDeRobots(origen)), `${origen}/sitemap.xml`, `${origen}/sitemap_index.xml`])];
+  // Además de los que declara robots.txt, se prueban las ubicaciones típicas de cada plataforma.
+  const iniciales = [
+    ...new Set([
+      ...(await sitemapsDeRobots(origen)),
+      `${origen}/sitemap.xml`,
+      `${origen}/sitemap_index.xml`,
+      `${origen}/sitemap/sitemap.xml`,
+      `${origen}/media/sitemap.xml`,
+      `${origen}/pub/media/sitemap.xml`,
+      `${origen}/product-sitemap.xml`,
+      `${origen}/sitemap_products_1.xml`,
+    ]),
+  ];
   const cola = iniciales.sort((a, b) => puntajeSitemap(b) - puntajeSitemap(a));
   const visitados = new Set();
   const urls = new Map();
+  const html = new Map(); // URLs .html sin patrón claro (Magento): se usan si no aparece nada mejor
   let leidos = 0;
   while (cola.length && leidos < maxSitemaps) {
     const sm = cola.shift();
@@ -60,12 +74,25 @@ export async function urlsDeProductos(base, { señal, maxSitemaps = 25 } = {}) {
     $('url').each((_, e) => {
       const loc = $(e).children('loc').first().text().trim();
       if (!loc) return;
-      if (!(esUrlDeProducto(loc) || (esDeProductos && new URL(loc, origen).pathname.length > 1))) return;
+      let ruta = '';
+      try {
+        ruta = new URL(loc, origen).pathname;
+      } catch {
+        return;
+      }
+      const lastmod = $(e).children('lastmod').first().text().trim();
       const limpia = limpiarUrl(absoluta(loc, origen));
-      if (!urls.has(limpia)) urls.set(limpia, $(e).children('lastmod').first().text().trim());
+      // Los productos suelen llevar su foto en el sitemap (<image:image>); las categorías no.
+      const conFoto = $(e).find('image\\:image, image\\:loc').length > 0;
+      if (esUrlDeProducto(loc) || conFoto || (esDeProductos && ruta.length > 1)) {
+        if (!urls.has(limpia)) urls.set(limpia, lastmod);
+      } else if (/\.html?$/.test(ruta) && ruta.split('/').filter(Boolean).length <= 2) {
+        if (!html.has(limpia)) html.set(limpia, lastmod);
+      }
     });
   }
-  return [...urls].map(([loc, lastmod]) => ({ loc, lastmod })).sort((a, b) => (b.lastmod || '').localeCompare(a.lastmod || ''));
+  const elegidas = urls.size ? urls : html;
+  return [...elegidas].map(([loc, lastmod]) => ({ loc, lastmod })).sort((a, b) => (b.lastmod || '').localeCompare(a.lastmod || ''));
 }
 
 export function parsearPaginaProducto(html, url) {
@@ -74,14 +101,18 @@ export function parsearPaginaProducto(html, url) {
   const ld = lds.find((d) => d.precio != null) || lds[0] || null;
   const meta = (n) => $(`meta[property="${n}"]`).attr('content') || $(`meta[name="${n}"]`).attr('content') || null;
 
-  const nombre = (ld?.nombre || meta('og:title') || $('h1').first().text() || '').replace(/\s+/g, ' ').trim();
+  const sku = datosSkuJsonVtex(html);
+  const ph = preciosDeHtml($);
+  const nombre = (ld?.nombre || sku?.nombre || meta('og:title') || $('h1').first().text() || '').replace(/\s+/g, ' ').trim();
   const precio =
     ld?.precio ??
-    parsePrecio(meta('product:price:amount') ?? meta('og:price:amount') ?? meta('tiendanube:price') ?? $('[itemprop="price"]').attr('content'));
+    sku?.precio ??
+    ph.precio ??
+    parsePrecio(meta('product:price:amount') ?? meta('og:price:amount') ?? meta('tiendanube:price'));
   if (!nombre || precio == null) return null;
 
   // Precio tachado: Tiendanube lo deja en data-variants del formulario o en .js-compare-price-display.
-  let antes = ld?.antes ?? null;
+  let antes = ld?.antes ?? sku?.antes ?? ph.antes ?? null;
   if (antes == null) {
     const vars = parseJsonSeguro($('[data-variants]').first().attr('data-variants'));
     if (Array.isArray(vars)) {
@@ -96,7 +127,8 @@ export function parsearPaginaProducto(html, url) {
   }
   if (antes == null) antes = parsePrecio(meta('product:original_price:amount'));
 
-  let stock = ld?.stock ?? null;
+  let stock = ld?.stock ?? sku?.stock ?? null;
+  if (stock == null && $('.stock.unavailable, .out-of-stock, .product-unavailable').length) stock = false;
   if (stock == null) {
     const disp = meta('product:availability') || meta('og:availability');
     if (disp) stock = /in ?stock|instock|disponible|available/i.test(disp) && !/out/i.test(disp);
@@ -108,7 +140,8 @@ export function parsearPaginaProducto(html, url) {
     idPlataforma: ld?.sku ? String(ld.sku) : new URL(url).pathname,
     nombre,
     url: limpiarUrl(url),
-    img: absoluta(ld?.img || meta('og:image'), url),
+    img: absoluta(ld?.img || sku?.img || meta('og:image'), url),
+    talles: [...new Set((sku?.talles || []).map(normalizarTalle).filter(Boolean))],
     precio,
     antes,
     stock,
@@ -181,5 +214,7 @@ export function desdeGuardado(p) {
     catPrevia: p.cat,
     leido: p.leido,
     preventa: false,
+    para: p.para,
+    talles: p.talles,
   };
 }

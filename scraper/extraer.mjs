@@ -203,3 +203,33 @@ export function imagenDeElemento($, $el) {
     (img.attr('src') && !img.attr('src').startsWith('data:') ? img.attr('src') : null)
   );
 }
+
+/** Precios de tiendas Magento (data-price-amount) y microdatos (itemprop). */
+export function preciosDeHtml($) {
+  const num = (v) => parsePrecio(v);
+  const final = num($('[data-price-type="finalPrice"]').first().attr('data-price-amount'));
+  const viejo = num($('[data-price-type="oldPrice"]').first().attr('data-price-amount'));
+  const micro = num($('[itemprop="price"]').first().attr('content') ?? $('[itemprop="price"]').first().text());
+  return { precio: final ?? micro ?? null, antes: viejo ?? null };
+}
+
+/** Datos de páginas VTEX "legacy" (variable skuJson_0 con precios en centavos y talles). */
+export function datosSkuJsonVtex(html) {
+  const m = String(html).match(/var\s+skuJson_\d+\s*=\s*(\{[\s\S]*?\});\s*(?:CATALOG_SDK|<\/script>|var\s)/);
+  if (!m) return null;
+  const j = parseJsonSeguro(m[1]);
+  if (!j || !Array.isArray(j.skus)) return null;
+  const disponibles = j.skus.filter((s) => s.available);
+  const pool = disponibles.length ? disponibles : j.skus;
+  const mejor = pool.reduce((a, s) => (!a || (s.bestPrice > 0 && s.bestPrice < a.bestPrice) ? s : a), null);
+  if (!mejor || !(mejor.bestPrice > 0)) return null;
+  const talles = disponibles.flatMap((s) => Object.values(s.dimensions || {}));
+  return {
+    nombre: j.name,
+    precio: mejor.bestPrice / 100,
+    antes: mejor.listPrice > mejor.bestPrice ? mejor.listPrice / 100 : null,
+    stock: disponibles.length > 0,
+    img: mejor.image || null,
+    talles,
+  };
+}

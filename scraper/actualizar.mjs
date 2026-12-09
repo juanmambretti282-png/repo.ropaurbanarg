@@ -10,14 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { CONFIG } from './config.mjs';
 import { pedir, BloqueadoPorRobots } from './http.mjs';
 import { imagenChica } from './extraer.mjs';
-import { detectarPlataforma } from './plataformas/detectar.mjs';
+import { detectarPlataforma, esPaginaDeBloqueo } from './plataformas/detectar.mjs';
 import { leerShopify } from './plataformas/shopify.mjs';
 import { leerTiendanube } from './plataformas/tiendanube.mjs';
 import { leerVtex } from './plataformas/vtex.mjs';
 import { leerWooCommerce } from './plataformas/woocommerce.mjs';
 import { leerGenerico } from './plataformas/generico.mjs';
 import { detectarDrops, detectarPromos } from './senales.mjs';
-import { clasificar } from '../lib/prendas.mjs';
+import { clasificar, esRopa, paraQuien, normalizarTalle, ordenarTalles } from '../lib/prendas.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(RAIZ, 'data');
@@ -77,6 +77,12 @@ async function procesarMarca(marca, previos) {
   try {
     const portada = await abrirPortada(marca.url, ctrl.signal);
     res.url = portada.base;
+    res.titulo = (portada.html.match(/<title[^>]*>([^<]{0,120})/i)?.[1] || '').replace(/\s+/g, ' ').trim() || null;
+    if (esPaginaDeBloqueo(portada.html)) {
+      res.estado = 'bloqueado';
+      res.error = 'La tienda muestra una verificación anti-robots: no deja leer su catálogo de forma automática.';
+      return res;
+    }
     res.plataforma = marca.plataforma || detectarPlataforma(portada.html, portada.headers);
     res.senales = detectarDrops(portada.html, { urlFinal: portada.urlFinal });
     res.promos = detectarPromos(portada.html);
@@ -91,16 +97,29 @@ async function procesarMarca(marca, previos) {
       maxPaginas: CONFIG.maxPaginasListado,
       maxPaginasProducto: CONFIG.maxPaginasProductoPorCorrida,
       previos,
+      portada: portada.html,
     };
     let items = [];
-    const lector = LECTORES[res.plataforma];
-    if (lector) {
+    // Si la plataforma es conocida se usa su lector; si no, se prueban los catálogos públicos más comunes.
+    const candidatos = LECTORES[res.plataforma]
+      ? [res.plataforma]
+      : res.plataforma === 'magento'
+        ? []
+        : ['shopify', 'vtex', 'woocommerce'];
+    const fallas = [];
+    for (const nombre of candidatos) {
+      if (ctrl.signal.aborted) break;
       try {
-        items = await lector(portada.base, opciones);
+        items = await LECTORES[nombre](portada.base, opciones);
+        if (items.length) {
+          if (nombre !== res.plataforma) res.plataforma = nombre;
+          break;
+        }
       } catch (e) {
-        res.nota = `El lector de ${res.plataforma} falló (${mensaje(e)}); se usó el lector genérico.`;
+        fallas.push(`${nombre}: ${mensaje(e)}`);
       }
     }
+    if (!items.length && fallas.length && LECTORES[res.plataforma]) res.nota = `El lector de ${res.plataforma} falló (${fallas[0]}); se usó el lector genérico.`;
     if (!items.length && !ctrl.signal.aborted) items = await leerGenerico(portada.base, opciones);
     if (!items.length) throw new Error('no se encontraron productos');
     res.items = items;
@@ -166,6 +185,13 @@ function construirProductos(marca, items, historial, ahora, marcaConocida) {
 
     let cat = clasificar(it.nombre, it.pistas || '');
     if (cat === 'otro' && it.catPrevia) cat = it.catPrevia;
+    if (!esRopa(it.nombre, cat)) continue; // perfumes, cuchillos, mates…
+    let rutaUrl = '';
+    try {
+      rutaUrl = new URL(it.url).pathname;
+    } catch {}
+    const para = it.para || paraQuien(`${it.pistas || ''} ${it.nombre} ${rutaUrl}`) || marca.para || null;
+    const talles = ordenarTalles((it.talles || []).map(normalizarTalle).filter(Boolean));
 
     const p = {
       id,
@@ -181,6 +207,8 @@ function construirProductos(marca, items, historial, ahora, marcaConocida) {
     if (bajo) p.bajo = bajo;
     if (visto) p.visto = visto;
     if (it.preventa) p.preventa = true;
+    if (para) p.para = para;
+    if (talles.length) p.talles = talles;
     if (it.leido) p.leido = it.leido;
     salida.set(id, p);
   }
@@ -286,6 +314,7 @@ async function main() {
       datosAnteriores,
       error: r.error || null,
       nota: r.nota || null,
+      titulo: r.estado !== 'ok' ? r.titulo || null : undefined,
       senales: r.estado === 'pendiente' ? prevRes.senales || [] : senales,
       promos: r.estado === 'pendiente' ? prevRes.promos || [] : r.promos || [],
       ultimoOk: hm.ultimoOk || null,

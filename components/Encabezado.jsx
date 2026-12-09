@@ -13,7 +13,7 @@ export default function Encabezado({ visibles, total }) {
           {SITIO.nombre}
         </Link>
         <NavLinks etiqueta="Principal" className="nav-escritorio" />
-        <Link href="/marcas" className="selector-link" aria-label={`Elegir marcas: mostrando ${visibles} de ${total}`}>
+        <Link href="/marcas" className="selector-link" aria-label={`Elegir marcas: mostrando ${visibles} de ${total} marcas con productos`}>
           <Icono nombre="marcas" tam={16} />
           <span className="mono">{filtrando ? `${visibles}/${total}` : total}</span>
           <span>marcas</span>

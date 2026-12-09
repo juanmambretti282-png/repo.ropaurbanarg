@@ -3,7 +3,7 @@ import ProximoDrop from '@/components/ProximoDrop';
 import DropReciente from '@/components/DropReciente';
 import { cargarDatos } from '@/lib/datos.mjs';
 import { datosVisibles } from '@/lib/seleccion.mjs';
-import { dropsRecientes, proximosDrops } from '@/lib/analisis.mjs';
+import { dropsRecientes, proximosDrops, avisosSinFecha } from '@/lib/analisis.mjs';
 
 export const metadata = { title: 'Drops', description: 'Qué marcas argentinas están por lanzar un drop y cuáles acaban de sacar productos nuevos.' };
 
@@ -12,6 +12,7 @@ export default async function Drops() {
   const d = await datosVisibles(await cargarDatos());
   const visibles = new Set(d.marcasVisibles.map((m) => m.slug));
   const proximos = proximosDrops(d, { ahora, visibles });
+  const sinFecha = avisosSinFecha(d, { ahora, visibles });
   const recientes = dropsRecientes(d.productos, d.marcaPorSlug, { ahora, dias: 14 });
   const sueltos = dropsRecientes(d.productos, d.marcaPorSlug, { ahora, dias: 14, minimo: 1 }).filter((e) => e.cantidad < 3);
 
@@ -26,7 +27,7 @@ export default async function Drops() {
         <div className="seccion-cabeza">
           <div>
             <h2 id="se-viene">Se viene</h2>
-            <p>Anuncios cargados a mano y avisos que el robot encontró en la web de cada marca.</p>
+            <p>Anuncios cargados a mano y avisos con fecha que el robot encontró en la web de cada marca, más tiendas cerradas y preventas.</p>
           </div>
         </div>
         {proximos.length ? (
@@ -36,8 +37,20 @@ export default async function Drops() {
             ))}
           </ul>
         ) : (
-          <p className="suave">Ninguna marca anuncia un drop en su web en este momento.</p>
+          <p className="suave">Ninguna marca anuncia un drop con fecha en su web en este momento.</p>
         )}
+        {sinFecha.length ? (
+          <details className="desplegable mt-5">
+            <summary>
+              Otros avisos sin fecha en las webs de las marcas <span className="mono suave">({sinFecha.length})</span>
+            </summary>
+            <ul className="lista-proximos mt-3">
+              {sinFecha.map((p, i) => (
+                <ProximoDrop key={`sf-${p.marca.slug}-${i}`} d={p} />
+              ))}
+            </ul>
+          </details>
+        ) : null}
       </section>
 
       <section className="seccion" aria-labelledby="salio">

@@ -75,6 +75,13 @@ máximo, con márgenes laterales de 16 px (celular) a 32 px (escritorio).
 - **Tarjeta de producto**: foto 4:5 sobre `--hueco`, marca en versalitas `--t-xs`, nombre en 2
   líneas, precio en mono. La rebaja va en un sello `--acento` arriba a la izquierda de la foto.
 - **Fila de ranking**: número grande en mono, nombre de la marca, cifras alineadas a la derecha.
+- **Mosaico de portada**: 6 fotos de productos recién llegados (una por marca), la primera en doble
+  tamaño, con una franja `--tinta` abajo que dice marca y precio. Es lo primero que se ve: ropa.
+- **Banda oscura**: sección a todo el ancho que invierte los tokens (papel ↔ tinta) y usa el acento en el
+  filete superior y en las horas de los drops. Se usa sólo para Drops, para cortar la monotonía de secciones claras.
+- **Chips de filtro (facetas)**: corte, para quién, talle, precio, tela y color. Cada chip muestra la
+  cantidad de resultados; el elegido se pinta `--tinta` con una × para quitarlo. En el celular, la fila de
+  cortes se desplaza de costado y el resto queda plegado detrás del botón "Filtrar".
 - **Navegación**: barra superior con la marca a la izquierda y 4 links; en el celular los links
   pasan a una fila desplazable debajo.
 - **Pie**: texto chico, de dónde salen los datos y cuándo se actualizaron.

@@ -2,25 +2,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { ORDENES } from '@/lib/ordenes.mjs';
 
-/** Filtros del buscador. Se aplican solos al cambiar; sin JavaScript queda el botón "Aplicar". */
-export default function Filtros({ valores, conVistas }) {
+const OCULTOS = ['q', 'marca', 'cat', 'vista', 'corte', 'para', 'talle', 'tela', 'color', 'precio'];
+
+/** Orden, estilo de marca y stock. Se aplican solos al cambiar; sin JavaScript queda el botón "Aplicar". */
+export default function Filtros({ valores }) {
   const form = useRef(null);
   const [js, setJs] = useState(false);
   useEffect(() => setJs(true), []);
   const enviar = () => form.current?.requestSubmit();
-  // No mandamos campos vacíos ("max=") para que la dirección quede limpia.
+  // No mandamos campos vacíos para que la dirección quede limpia.
   const limpiarVacios = (e) => {
-    for (const el of e.currentTarget.elements) if (el.name && el.value === '' && !el.disabled) {
-      el.disabled = true;
-      setTimeout(() => (el.disabled = false), 0);
+    for (const el of e.currentTarget.elements) {
+      if (el.name && el.value === '' && !el.disabled) {
+        el.disabled = true;
+        setTimeout(() => (el.disabled = false), 0);
+      }
     }
   };
   return (
-    <form ref={form} action="/buscar" method="get" className="filtros" aria-label="Filtros" onSubmit={limpiarVacios}>
-      {valores.q ? <input type="hidden" name="q" value={valores.q} /> : null}
-      {valores.marca ? <input type="hidden" name="marca" value={valores.marca} /> : null}
-      {valores.cat ? <input type="hidden" name="cat" value={valores.cat} /> : null}
-      {valores.vista ? <input type="hidden" name="vista" value={valores.vista} /> : null}
+    <form ref={form} action="/buscar" method="get" className="filtros" aria-label="Orden y stock" onSubmit={limpiarVacios}>
+      {OCULTOS.map((k) => (valores[k] ? <input key={k} type="hidden" name={k} value={valores[k]} /> : null))}
       <label className="filtro">
         Ordenar
         <select className="campo" name="orden" defaultValue={valores.orden} onChange={enviar}>
@@ -32,16 +33,12 @@ export default function Filtros({ valores, conVistas }) {
         </select>
       </label>
       <label className="filtro">
-        Estilo
+        Estilo de marca
         <select className="campo" name="segmento" defaultValue={valores.segmento || ''} onChange={enviar}>
           <option value="">Todas las marcas</option>
           <option value="urbano">Urbano y streetwear</option>
           <option value="clasico">Clásico y sastrería</option>
         </select>
-      </label>
-      <label className="filtro">
-        Precio máximo
-        <input className="campo mono campo-precio" name="max" type="number" inputMode="numeric" min="0" step="1000" placeholder="Sin tope" defaultValue={valores.max || ''} onBlur={(e) => e.currentTarget.defaultValue !== e.currentTarget.value && enviar()} />
       </label>
       <label className="casilla">
         <input type="checkbox" name="oferta" value="1" defaultChecked={valores.oferta} onChange={enviar} />
@@ -60,7 +57,6 @@ export default function Filtros({ valores, conVistas }) {
           Aplicar filtros
         </button>
       )}
-      {conVistas}
     </form>
   );
 }

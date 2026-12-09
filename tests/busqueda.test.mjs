@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buscar, agruparPorMarca, interpretar } from '../lib/busqueda.mjs';
 import { tokenizar, clasificar } from '../lib/prendas.mjs';
 import { descuento } from '../lib/datos.mjs';
-import { rankingDescuentos, dropsRecientes, proximosDrops } from '../lib/analisis.mjs';
+import { rankingDescuentos, dropsRecientes, proximosDrops, avisosSinFecha, variado } from '../lib/analisis.mjs';
 
 const marcas = [
   { slug: 'a', nombre: 'Marca A', segmento: 'urbano' },
@@ -93,18 +93,32 @@ test('ranking de descuentos y drops recientes', () => {
   assert.equal(drops[0].cantidad, 3);
 });
 
-test('próximos drops: los manuales vencidos desaparecen y los con fecha van primero', () => {
+test('próximos drops: vencidos afuera, avisos sin fecha aparte, nada de código ni fechas absurdas', () => {
   const ahora = Date.parse('2026-12-09T00:00:00Z');
-  const lista = proximosDrops(
-    {
-      marcaPorSlug,
-      manuales: [
-        { marca: 'a', titulo: 'Viejo', fecha: '2026-12-01T20:00:00-03:00' },
-        { marca: 'b', titulo: 'Nuevo', fecha: '2026-12-12T20:00:00-03:00' },
-      ],
-      resumen: { marcas: { a: { senales: [{ tipo: 'anuncio', texto: 'Próximo drop' }] } } },
+  const datos = {
+    marcaPorSlug,
+    manuales: [
+      { marca: 'a', titulo: 'Viejo', fecha: '2026-12-01T20:00:00-03:00' },
+      { marca: 'b', titulo: 'Nuevo', fecha: '2026-12-12T20:00:00-03:00' },
+    ],
+    resumen: {
+      marcas: {
+        a: {
+          senales: [
+            { tipo: 'anuncio', texto: 'Próximo drop' },
+            { tipo: 'anuncio', texto: 'Drop viernes 20hs', fecha: '2026-12-11T23:00:00Z' },
+            { tipo: 'preventa', texto: 'PREVENTA "> · Mujer' },
+            { tipo: 'cuenta-regresiva', texto: 'Cuenta', fecha: '2027-06-01T00:00:00Z' },
+          ],
+        },
+      },
     },
-    { ahora },
-  );
-  assert.deepEqual(lista.map((x) => x.texto), ['Nuevo', 'Próximo drop']);
+  };
+  assert.deepEqual(proximosDrops(datos, { ahora }).map((x) => x.texto), ['Drop viernes 20hs', 'Nuevo']);
+  assert.deepEqual(avisosSinFecha(datos, { ahora }).map((x) => x.texto), ['Próximo drop']);
+});
+
+test('variado: como mucho N productos por marca', () => {
+  const lista = [{ marca: 'a' }, { marca: 'a' }, { marca: 'a' }, { marca: 'b' }];
+  assert.equal(variado(lista, 2).length, 3);
 });

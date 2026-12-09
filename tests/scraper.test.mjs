@@ -212,3 +212,72 @@ test('clasificación de prendas', () => {
   assert.equal(clasificar('Cargo Baggy'), 'pantalon');
   assert.equal(clasificar('Articulo 123', 'Remeras'), 'remera');
 });
+
+// ---------- Mejoras de la segunda versión ----------
+import { atributos, paraQuien, normalizarTalle, ordenarTalles, esRopa } from '../lib/prendas.mjs';
+import { esPaginaDeBloqueo } from '../scraper/plataformas/detectar.mjs';
+import { categoriasDeGenero } from '../scraper/plataformas/tiendanube.mjs';
+
+test('detector: "image/" ya no se confunde con Magento', () => {
+  assert.equal(detectarPlataforma('<img src="/image/logo.png">'), 'otra');
+  assert.equal(detectarPlataforma('<script type="text/x-magento-init">{"*":{"mage/cookies":{}}}</script>'), 'magento');
+});
+
+test('reconoce páginas de verificación anti-robots', () => {
+  assert.ok(esPaginaDeBloqueo('<html><head><title>Just a moment...</title></head></html>'));
+  assert.ok(!esPaginaDeBloqueo('<html><head><title>Remeras</title></head></html>'));
+});
+
+test('cortes, telas y colores desde el nombre', () => {
+  const a = atributos('Jean Baggy Celeste Tiro Alto');
+  assert.deepEqual(a.cortes.sort(), ['baggy', 'tiroalto']);
+  assert.deepEqual(a.colores, ['celeste']);
+  assert.deepEqual(atributos('Camisa Oxford Slim Lino Blanca').telas, ['lino']);
+  assert.ok(!atributos('Camisa Oxford Slim').cortes.includes('bootcut'), 'oxford en camisas no es un corte');
+});
+
+test('para quién y talles', () => {
+  assert.equal(paraQuien('Canguro Over Kids Negro'), 'ninos');
+  assert.equal(paraQuien('/Hombre/Remeras/'), 'hombre');
+  assert.equal(paraQuien('Remera mujer'), 'mujer');
+  assert.equal(paraQuien('Remera'), null);
+  assert.deepEqual(['2XL', 'talle 42', 'U', 'Rojo'].map(normalizarTalle), ['XXL', '42', 'Único', null]);
+  assert.deepEqual(ordenarTalles(['XL', 'S', '42', 'M', '38']), ['S', 'M', 'XL', '38', '42']);
+});
+
+test('no-ropa: perfumes, cuchillos y mates afuera; "Mate Hoodie" adentro', () => {
+  assert.equal(esRopa('Perfume Bross London Gold'), false);
+  assert.equal(esRopa('u40101 – rebenque de cuero crudo'), false);
+  assert.equal(esRopa('mate de calabaza con virola'), false);
+  assert.equal(esRopa('Mate Hoodie'), true);
+  assert.equal(esRopa('Riñonera de cuero'), true);
+});
+
+test('señales: ignora menús, código y fracciones como "3/4"', () => {
+  const ahora = new Date('2026-12-09T01:00:00-03:00');
+  const html = `<body><nav><a>NEW DROP</a><a>SHOP ALL</a></nav><div class="announcement-bar">Nuevo drop · Hoy 20 hs</div>
+    <p>(PREVENTA) EMBER 3/4 JORTS BERMUDA</p><p>Lanzamos nuestro nuevo canal de WhatsApp, un espacio exclusivo</p>
+    <p>30% Off</p>&lt;/script&gt; &lt;lord-icon src="https://cdn.lordicon.com/x.json"&gt;<footer>Nueva colección · Descuentos</footer></body>`;
+  const s = detectarDrops(html, { ahora });
+  assert.equal(s[0].texto, 'Nuevo drop · Hoy 20 hs');
+  assert.ok(!s.some((x) => /WhatsApp|SHOP ALL|Descuentos/.test(x.texto)));
+  assert.ok(!s.some((x) => x.fecha && /JORTS/.test(x.texto)), '3/4 no es una fecha');
+  assert.equal(extraerFecha('Nueva colección · Piezas 1/1', ahora), null, '"piezas 1/1" no es una fecha');
+  assert.ok(detectarPromos(html).every((p) => !/[<>]/.test(p.texto)), 'sin código en las promos');
+});
+
+test('Tiendanube: encuentra las categorías de Hombre y Mujer en el menú', () => {
+  const c = categoriasDeGenero('<nav><a href="/hombre/">Hombre</a><a href="/mujer">MUJER</a><a href="/sale/">Sale</a><a href="https://otro.com/kids/">Kids</a></nav>', 'https://t.com.ar');
+  assert.deepEqual(c, [
+    { para: 'hombre', ruta: '/hombre/' },
+    { para: 'mujer', ruta: '/mujer/' },
+  ]);
+});
+
+test('Shopify: talles disponibles de la opción "Talle"', () => {
+  const p = convertirShopify(
+    { id: 1, title: 'Camisa', handle: 'c', options: [{ name: 'Color' }, { name: 'Talle' }], variants: [{ price: '1000', option1: 'Crudo', option2: 'M', available: true }, { price: '1000', option1: 'Crudo', option2: 'XL', available: false }] },
+    'https://t.com',
+  );
+  assert.deepEqual(p.talles, ['M']);
+});

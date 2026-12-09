@@ -14,38 +14,32 @@ import {
   todosLosProductosLd,
   primeraImagen,
 } from '../extraer.mjs';
+import { normalizarTalle, paraQuien } from '../../lib/prendas.mjs';
 
 const ORDEN = 'sort_by=created-descending';
 
-export async function leerTiendanube(base, { max, señal, maxPaginas = 40 }) {
-  let catalogo = null;
-  let conOrden = true;
-  let primera = [];
-  buscar: for (const ruta of ['/productos/', '/products/', '/produtos/']) {
-    for (const orden of [true, false]) {
-      const url = `${base}${ruta}${orden ? `?${ORDEN}` : ''}`;
-      if (!(await permitido(url))) continue;
-      const r = await pedir(url, { señal });
-      if (r.status === 404) continue buscar;
-      if (!r.ok) continue;
-      const items = parsearListadoTiendanube(r.texto, r.url);
-      if (items.length) {
-        catalogo = ruta;
-        conOrden = orden;
-        primera = items;
-        break buscar;
-      }
+/** Recorre un listado (/productos/ o una categoría) página por página. Devuelve Map id -> producto. */
+async function recorrerListado(base, ruta, { max, señal, maxPaginas, conOrden = true }) {
+  let primera = null;
+  let orden = conOrden;
+  for (const o of conOrden ? [true, false] : [false]) {
+    const url = `${base}${ruta}${o ? `?${ORDEN}` : ''}`;
+    if (!(await permitido(url))) continue;
+    const r = await pedir(url, { señal });
+    if (r.status === 404) return null;
+    if (!r.ok) continue;
+    const items = parsearListadoTiendanube(r.texto, r.url);
+    if (items.length) {
+      primera = items;
+      orden = o;
+      break;
     }
   }
-  if (!catalogo) throw new Error('No encontré el listado de productos de la tienda');
-
+  if (!primera) return null;
   const porId = new Map(primera.map((p) => [p.idPlataforma, p]));
-  const q = conOrden ? `${ORDEN}&` : '';
+  const q = orden ? `${ORDEN}&` : '';
   // Tiendanube carga más productos con ?page=N&results_only=true; algunos temas usan /page/N/.
-  const formatos = [
-    (n) => `${base}${catalogo}?${q}page=${n}&results_only=true`,
-    (n) => `${base}${catalogo}page/${n}/${conOrden ? `?${ORDEN}` : ''}`,
-  ];
+  const formatos = [(n) => `${base}${ruta}?${q}page=${n}&results_only=true`, (n) => `${base}${ruta}page/${n}/${orden ? `?${ORDEN}` : ''}`];
   let formato = null;
   for (let n = 2; n <= maxPaginas && porId.size < max; n++) {
     let nuevos = 0;
@@ -54,9 +48,8 @@ export async function leerTiendanube(base, { max, señal, maxPaginas = 40 }) {
       if (!(await permitido(url))) continue;
       const r = await pedir(url, { señal });
       if (!r.ok) continue;
-      const items = parsearListadoTiendanube(r.texto, base);
       nuevos = 0;
-      for (const it of items) {
+      for (const it of parsearListadoTiendanube(r.texto, base)) {
         if (!porId.has(it.idPlataforma)) {
           porId.set(it.idPlataforma, it);
           nuevos++;
@@ -69,7 +62,48 @@ export async function leerTiendanube(base, { max, señal, maxPaginas = 40 }) {
     }
     if (nuevos === 0) break;
   }
-  return [...porId.values()];
+  return porId;
+}
+
+/** Links del menú de la tienda que llevan a categorías de Hombre, Mujer o Niños. */
+export function categoriasDeGenero(htmlPortada, base) {
+  const $ = cheerio.load(htmlPortada || '');
+  const vistos = new Map();
+  $('a[href]').each((_, a) => {
+    const texto = $(a).text().replace(/\s+/g, ' ').trim();
+    if (!texto || texto.length > 25) return;
+    const para = paraQuien(texto);
+    if (!para || para === 'unisex' || vistos.has(para)) return;
+    const url = absoluta($(a).attr('href'), base);
+    if (!url) return;
+    const u = new URL(url);
+    if (u.origin !== new URL(base).origin || u.search || u.pathname.split('/').filter(Boolean).length !== 1) return;
+    vistos.set(para, u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`);
+  });
+  return [...vistos].map(([para, ruta]) => ({ para, ruta }));
+}
+
+export async function leerTiendanube(base, { max, señal, maxPaginas = 40, portada = '' }) {
+  let porId = null;
+  for (const ruta of ['/productos/', '/products/', '/produtos/']) {
+    porId = await recorrerListado(base, ruta, { max, señal, maxPaginas });
+    if (porId?.size) break;
+  }
+  if (!porId?.size) throw new Error('No encontré el listado de productos de la tienda');
+
+  // Para quién: se recorren las categorías Hombre / Mujer / Niños del menú (pocas páginas cada una).
+  const generos = new Map();
+  for (const { para, ruta } of categoriasDeGenero(portada, base)) {
+    if (señal?.aborted) break;
+    const enCategoria = await recorrerListado(base, ruta, { max, señal, maxPaginas: 12, conOrden: false });
+    for (const id of enCategoria?.keys() || []) {
+      const previo = generos.get(id);
+      generos.set(id, previo && previo !== para ? 'unisex' : para);
+    }
+  }
+  const lista = [...porId.values()];
+  for (const p of lista) if (generos.has(p.idPlataforma)) p.para = generos.get(p.idPlataforma);
+  return lista;
 }
 
 function visible($, $e, $limite) {
@@ -97,7 +131,8 @@ function preciosDeVariantes(variantes) {
       antes = parsePrecio(v.compare_at_price_number ?? v.compare_at_price_short ?? v.compare_at_price);
     }
   }
-  return { precio, antes, stock: disponibles.length > 0, img: pool.find((v) => v?.image_url)?.image_url || null };
+  const talles = disponibles.flatMap((v) => [v.option0, v.option1, v.option2].map(normalizarTalle)).filter(Boolean);
+  return { precio, antes, stock: disponibles.length > 0, img: pool.find((v) => v?.image_url)?.image_url || null, talles: [...new Set(talles)] };
 }
 
 /** Si dos fuentes de precio difieren por ~100x (centavos vs pesos), gana el precio visible en pantalla. */
@@ -173,6 +208,7 @@ export function parsearListadoTiendanube(html, base) {
       fecha: null,
       pistas: ld?.pistas || '',
       preventa: /pre-?venta|pre-?order|pr[oó]ximamente/i.test(nombre),
+      talles: vars?.talles || [],
     });
   });
 

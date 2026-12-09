@@ -1,6 +1,7 @@
 // WooCommerce (WordPress) expone la "Store API" pública en /wp-json/wc/store.
 import { pedirJson } from '../http.mjs';
 import { textoLimpio } from '../extraer.mjs';
+import { normalizarTalle } from '../../lib/prendas.mjs';
 
 export async function leerWooCommerce(base, { max, señal }) {
   const rutas = ['/wp-json/wc/store/v1/products', '/wp-json/wc/store/products'];
@@ -37,6 +38,14 @@ export function convertirWoo(p) {
     stock: p.is_in_stock !== false,
     fecha: null,
     pistas: (p.categories || []).map((c) => c.name).join(' '),
+    talles: [
+      ...new Set(
+        (p.attributes || [])
+          .filter((a) => /talle|talla|size|tama/i.test(a?.name || ''))
+          .flatMap((a) => (a.terms || []).map((t) => normalizarTalle(t?.name)))
+          .filter(Boolean),
+      ),
+    ],
     preventa: /pre-?venta|pre-?order/i.test(p.name || ''),
   };
 }

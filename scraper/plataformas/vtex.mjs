@@ -2,6 +2,7 @@
 // Muchas tiendas VTEX la bloquean en robots.txt: en ese caso el robot pasa al lector genérico.
 import { pedirJson } from '../http.mjs';
 import { absoluta } from '../extraer.mjs';
+import { normalizarTalle } from '../../lib/prendas.mjs';
 
 export async function leerVtex(base, { max, señal }) {
   const productos = [];
@@ -27,8 +28,19 @@ export function convertirVtex(p, base) {
   let antes = null;
   let stock = false;
   let img = null;
+  const talles = [];
   for (const item of p.items || []) {
     if (!img) img = item.images?.[0]?.imageUrl || null;
+    const hayStock = (item.sellers || []).some((s) => (s.commertialOffer?.AvailableQuantity || 0) > 0);
+    if (hayStock) {
+      const vars = Array.isArray(item.variations) ? item.variations : [];
+      const candidatos = vars.flatMap((v) => (typeof v === 'string' ? item[v] || [] : v?.values || []));
+      if (!candidatos.length) candidatos.push(String(item.name || '').split(/[-/]/).pop());
+      for (const c of candidatos) {
+        const t = normalizarTalle(c);
+        if (t) talles.push(t);
+      }
+    }
     for (const seller of item.sellers || []) {
       const o = seller.commertialOffer || {};
       const disponible = (o.AvailableQuantity || 0) > 0 || o.IsAvailable === true;
@@ -53,6 +65,7 @@ export function convertirVtex(p, base) {
     stock,
     fecha: p.releaseDate || null,
     pistas: [...(p.categories || []), p.brand].filter(Boolean).join(' '),
+    talles: [...new Set(talles)],
     preventa: /pre-?venta|pre-?order/i.test(p.productName || ''),
   };
 }

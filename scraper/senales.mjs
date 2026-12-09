@@ -7,7 +7,11 @@ const DIAS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 's
 
 export function textoVisible(html) {
   const $ = cheerio.load(html);
-  $('script, style, noscript, svg, template, iframe').remove();
+  $('script, style, noscript, svg, template, iframe, link, meta').remove();
+  // Los menús repiten "New drop", "Nueva colección" como nombres de categoría: no son avisos.
+  $('nav, [role="navigation"], footer, [class*="menu"], [id*="menu"], [class*="navigation"], [class*="nav-"], [class*="footer"], [id*="footer"], [class*="breadcrumb"]')
+    .not('[class*="announcement"], [class*="anuncio"], [class*="topbar"], [class*="marquee"], [class*="banner"]')
+    .remove();
   // Los productos de la grilla repiten "% OFF" de cada prenda: los sacamos para quedarnos con banners y avisos.
   $('.js-item-product, [data-product-id], .product-card, .product-item, .grid-product, .vtex-product-summary-2-x-container').remove();
   const alts = $('img[alt]')
@@ -26,6 +30,10 @@ export function textoVisible(html) {
   const cuerpo = cheerio.load(`<body>${conCortes}</body>`)('body').text();
   return [cuerpo, ...alts, ...titulos]
     .join(' · ')
+    .replace(/<\/?[a-z][a-z0-9-]*(\s[^<>]*)?>?/gi, ' ') // restos de etiquetas que quedaron como texto
+    .replace(/\b[\w-]+="[^"]*"/g, ' ')
+    .replace(/["']\s*>|-->|<!--/g, ' ')
+    .replace(/https?:\/\/\S+/g, ' ')
     .replace(/\s+/g, ' ')
     .replace(/(\s?·\s?)+/g, ' · ')
     .trim();
@@ -88,6 +96,11 @@ export function extraerFecha(texto, ahora = new Date()) {
     const dia = Number(m[1]);
     const mes = Number(m[2]) - 1;
     if (dia < 1 || dia > 31 || mes < 0 || mes > 11) continue;
+    // "3/4 jorts", "1/2 manga": fracciones de largo, no fechas.
+    const despues = t.slice(m.index + m[0].length, m.index + m[0].length + 12);
+    const antes = t.slice(Math.max(0, m.index - 12), m.index);
+    if (/(piezas?|talles?|pack|unidad(es)?|x)\s*$/.test(antes)) continue;
+    if (!m[3] && /^\s*[a-z]/.test(despues) && !/^\s*(a las|al|hs|h\b|horas|desde|hasta|de|del|y\b)/.test(despues)) continue;
     let anio = m[3] ? Number(m[3].length === 2 ? '20' + m[3] : m[3]) : anioActual;
     let d = aIsoArgentina(anio, mes, dia, hora, minuto);
     if (d && !m[3] && d.getTime() < ahora.getTime() - 86400e3 * 60) d = aIsoArgentina(anio + 1, mes, dia, hora, minuto);
@@ -112,7 +125,7 @@ export function extraerFecha(texto, ahora = new Date()) {
       if (d) candidatos.push({ fecha: d, aproximada: true });
     }
   }
-  const futuros = candidatos.filter((c) => c.fecha.getTime() > ahora.getTime() - 6 * 3600e3);
+  const futuros = candidatos.filter((c) => c.fecha.getTime() > ahora.getTime() - 6 * 3600e3 && c.fecha.getTime() < ahora.getTime() + 120 * 86400e3);
   if (candidatos.length && !futuros.length) return { pasada: true };
   futuros.sort((a, b) => a.fecha - b.fecha);
   return futuros[0] || null;
@@ -124,7 +137,7 @@ const PATRONES_DROP = [
   { tipo: 'anuncio', re: /\b(coming soon|pr[oó]ximamente|se viene|muy pronto|lanzamos|sale el|llega el|disponible (?:desde|a partir))\b/gi, requiereContexto: true },
   { tipo: 'preventa', re: /\b(pre[\s-]?venta|pre[\s-]?order|pre[\s-]?sale)\b/gi },
 ];
-const CONTEXTO_DROP = /(drop|colecci[oó]n|c[aá]psula|temporada|lanzamiento|release|nuev[oa]s?|new|season|ss\d{2}|fw\d{2}|aw\d{2}|invierno|verano|oto[ñn]o|primavera)/i;
+const CONTEXTO_DROP = /(drop|colecci[oó]n|c[aá]psula|temporada|release|season|ss\d{2}|fw\d{2}|aw\d{2})/i;
 
 /**
  * Señales de que una marca está por lanzar algo.
@@ -148,8 +161,10 @@ export function detectarDrops(html, { urlFinal = '', ahora = new Date() } = {}) 
       const d = new Date(/^\d+$/.test(m[1]) ? Number(m[1]) * (m[1].length <= 10 ? 1000 : 1) : m[1].replace(' ', 'T'));
       if (!Number.isNaN(d.getTime()) && d.getTime() > ahora.getTime()) fecha = d;
     }
-    if (fecha || !/(oferta|sale|descuento|off|cyber|black|hot)/i.test(zona.replace(/<[^>]+>/g, ' ').slice(0, 2500))) {
-      senales.push({ tipo: 'cuenta-regresiva', texto: 'Hay una cuenta regresiva en la portada de la tienda.', fecha: fecha?.toISOString() || null });
+    // Sólo cuenta si se pudo leer la fecha y no es el reloj de una promo.
+    const esPromo = /(oferta|sale|descuento|off|cyber|black|hot|termina|finaliza|ultimas horas|últimas horas)/i.test(zona.replace(/<[^>]+>/g, ' ').slice(0, 2500));
+    if (fecha && !esPromo && fecha.getTime() < ahora.getTime() + 60 * 86400e3) {
+      senales.push({ tipo: 'cuenta-regresiva', texto: 'Hay una cuenta regresiva en la portada de la tienda.', fecha: fecha.toISOString() });
     }
   }
 
@@ -163,8 +178,11 @@ export function detectarDrops(html, { urlFinal = '', ahora = new Date() } = {}) 
       const clave = sinAcentos(snippet).replace(/[^a-z0-9]/g, '').slice(0, 60);
       if (vistos.has(clave)) continue;
       vistos.add(clave);
+      if (/[<>{}]|=["']/.test(snippet)) continue; // código, no texto
       const f = extraerFecha(snippet, ahora);
       if (f?.pasada) continue; // aviso viejo que quedó publicado
+      // Etiquetas cortas sin fecha ("NEW DROP · SHOP ALL") suelen ser nombres de categoría.
+      if (!f?.fecha && snippet.replace(/[\s·]+/g, ' ').length < 28) continue;
       senales.push({ tipo, texto: snippet, fecha: f?.fecha?.toISOString() || null, aproximada: f?.aproximada || false });
       if (senales.length >= 4) break;
     }
@@ -184,6 +202,7 @@ export function detectarPromos(html) {
   const texto = textoVisible(html);
   const promos = [];
   const agregar = (p) => {
+    if (/[<>{}]|=["']/.test(p.texto)) return;
     const clave = `${p.tipo}:${p.porcentaje ?? sinAcentos(p.texto).slice(0, 40)}`;
     if (promos.some((x) => x.clave === clave || x.texto === p.texto)) return;
     promos.push({ ...p, clave });
@@ -191,7 +210,10 @@ export function detectarPromos(html) {
   for (const m of texto.matchAll(/(?:hasta\s+(?:un\s+)?)?(?<!\d)(\d{1,2})\s?%\s?(?:de\s+)?(off|desc(?:uento)?|dto\.?|ahorro)?/gi)) {
     const pct = Number(m[1]);
     if (pct < 5 || pct > 80) continue;
-    const ventana = texto.slice(Math.max(0, m.index - 70), m.index + m[0].length + 70);
+    // El tipo se decide con el bloque de texto donde aparece (no con lo que hay alrededor en la página).
+    const ini = texto.lastIndexOf(' · ', m.index);
+    const finB = texto.indexOf(' · ', m.index + m[0].length);
+    const ventana = texto.slice(ini < 0 ? 0 : ini, finB < 0 ? texto.length : finB);
     if (!m[2] && !/(off|descuento|dto|sale|rebaja|promo|ahorr)/i.test(ventana)) continue;
     const tipo = MEDIO_DE_PAGO.test(ventana) ? 'medio-de-pago' : BIENVENIDA.test(ventana) ? 'bienvenida' : 'general';
     agregar({ tipo, porcentaje: pct, texto: recorte(texto, m.index, m.index + m[0].length, 45) });

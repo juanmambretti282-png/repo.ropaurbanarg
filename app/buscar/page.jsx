@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import Buscador from '@/components/Buscador';
 import Filtros from '@/components/Filtros';
+import Facetas from '@/components/Facetas';
+import PanelFiltros from '@/components/PanelFiltros';
 import Tarjeta from '@/components/Tarjeta';
 import { cargarDatos } from '@/lib/datos.mjs';
 import { datosVisibles } from '@/lib/seleccion.mjs';
-import { buscar, agruparPorMarca, mediana, marcaMencionada } from '@/lib/busqueda.mjs';
+import { buscar, agruparPorMarca, mediana, marcaMencionada, FACETAS, RANGOS_PRECIO } from '@/lib/busqueda.mjs';
 import { ORDENES } from '@/lib/ordenes.mjs';
-import { NOMBRE_CATEGORIA, CATEGORIAS } from '@/lib/prendas.mjs';
+import { NOMBRE_CATEGORIA, CATEGORIAS, CORTES, TELAS, COLORES, PARA } from '@/lib/prendas.mjs';
 import { precio, numero, plural } from '@/lib/formato.mjs';
 
 const POR_MARCA = 8;
@@ -14,6 +16,7 @@ const GRUPOS = 20;
 const TODO = 60;
 
 const uno = (v) => (Array.isArray(v) ? v[0] : v) || '';
+const valido = (lista, v) => (lista.some((o) => o.id === v) ? v : '');
 
 function leerOpciones(sp) {
   const orden = uno(sp.orden);
@@ -24,7 +27,12 @@ function leerOpciones(sp) {
     oferta: uno(sp.oferta) === '1',
     sinStock: uno(sp.sinStock) === '1',
     segmento: ['urbano', 'clasico'].includes(uno(sp.segmento)) ? uno(sp.segmento) : '',
-    max: Number(uno(sp.max)) > 0 ? Number(uno(sp.max)) : null,
+    corte: valido(CORTES, uno(sp.corte)),
+    tela: valido(TELAS, uno(sp.tela)),
+    color: valido(COLORES, uno(sp.color)),
+    para: valido(PARA, uno(sp.para)),
+    precio: valido(RANGOS_PRECIO, uno(sp.precio)),
+    talle: uno(sp.talle).slice(0, 8),
     orden: ORDENES[orden] ? orden : 'precio-asc',
     vista: uno(sp.vista) === 'todo' ? 'todo' : '',
     limite: Math.min(600, Math.max(TODO, Number(uno(sp.limite)) || TODO)),
@@ -32,18 +40,15 @@ function leerOpciones(sp) {
   };
 }
 
-function urlCon(op, cambios) {
+const PARAMS = ['q', 'marca', 'cat', 'segmento', 'corte', 'tela', 'color', 'para', 'precio', 'talle', 'vista'];
+
+function urlCon(op, cambios = {}) {
   const v = { ...op, ...cambios };
   const params = new URLSearchParams();
-  if (v.q) params.set('q', v.q);
-  if (v.marca) params.set('marca', v.marca);
-  if (v.cat) params.set('cat', v.cat);
+  for (const k of PARAMS) if (v[k]) params.set(k, v[k]);
   if (v.oferta) params.set('oferta', '1');
   if (v.sinStock) params.set('sinStock', '1');
-  if (v.segmento) params.set('segmento', v.segmento);
-  if (v.max) params.set('max', String(v.max));
   if (v.orden && v.orden !== 'precio-asc') params.set('orden', v.orden);
-  if (v.vista) params.set('vista', v.vista);
   if (cambios.limite) params.set('limite', String(cambios.limite));
   if (cambios.grupos) params.set('grupos', String(cambios.grupos));
   return `/buscar?${params.toString()}`;
@@ -56,6 +61,80 @@ export async function generateMetadata({ searchParams }) {
   return { title: 'Buscar' };
 }
 
+function Explorar({ productos }) {
+  // Por prenda: cuántas hay y qué cortes son los más comunes de cada una.
+  const porCat = new Map();
+  for (const p of productos) {
+    if (!p.stock) continue;
+    if (!porCat.has(p.cat)) porCat.set(p.cat, { total: 0, cortes: new Map(), para: new Map() });
+    const c = porCat.get(p.cat);
+    c.total++;
+    for (const k of p.cortes) c.cortes.set(k, (c.cortes.get(k) || 0) + 1);
+  }
+  const cats = [...CATEGORIAS.map((c) => c.id), 'otro'].filter((c) => porCat.get(c)?.total).sort((a, b) => porCat.get(b).total - porCat.get(a).total);
+  const nombreCorte = Object.fromEntries(CORTES.map((c) => [c.id, c.nombre]));
+  return (
+    <>
+      <div className="contenedor cabeza-pagina">
+        <h1>¿Qué prenda buscás?</h1>
+        <p>Escribila como la dirías en un local (“buzo canguro negro”, “jean wide leg”, “saco de lino”) o elegí la prenda y el corte acá abajo.</p>
+      </div>
+      <section className="contenedor" aria-labelledby="para-quien">
+        <h2 id="para-quien" className="titulo-etiqueta">
+          Para quién
+        </h2>
+        <ul className="chips mt-3">
+          {PARA.map((p) => (
+            <li key={p.id}>
+              <Link className="chip" href={`/buscar?para=${p.id}&vista=todo&orden=nuevos`}>
+                {p.nombre}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link className="chip" href="/buscar?oferta=1&orden=descuento&vista=todo">
+              Todo lo que está en oferta
+            </Link>
+          </li>
+        </ul>
+      </section>
+      <section className="contenedor seccion-chica" aria-labelledby="cats">
+        <div className="seccion-cabeza">
+          <h2 id="cats">Por prenda y corte</h2>
+        </div>
+        {cats.length ? (
+          <ul className="grilla-prendas">
+            {cats.map((c) => {
+              const info = porCat.get(c);
+              const cortes = [...info.cortes].sort((a, b) => b[1] - a[1]).slice(0, 5);
+              return (
+                <li key={c} className="prenda">
+                  <Link className="prenda-nombre" href={`/buscar?cat=${c}`}>
+                    {NOMBRE_CATEGORIA[c]} <span className="mono suave">{numero(info.total)}</span>
+                  </Link>
+                  {cortes.length ? (
+                    <ul className="chips">
+                      {cortes.map(([k, n]) => (
+                        <li key={k}>
+                          <Link className="chip chip-chico" href={`/buscar?cat=${c}&corte=${k}`}>
+                            {nombreCorte[k]} <span className="mono">{numero(n)}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="suave">Todavía no hay productos cargados. Aparecen después de la primera lectura de las tiendas.</p>
+        )}
+      </section>
+    </>
+  );
+}
+
 export default async function Buscar({ searchParams }) {
   const op = leerOpciones(await searchParams);
   const ahora = Date.now();
@@ -64,10 +143,10 @@ export default async function Buscar({ searchParams }) {
   const marcaFiltro = op.marca ? todos.marcaPorSlug.get(op.marca) : null;
   // Si pedís una marca puntual, la mostramos aunque la tengas oculta.
   const universo = marcaFiltro ? todos.productos.filter((p) => p.marca === op.marca) : d.productos;
-  const explorando = !op.q && !op.marca && !op.cat && !op.oferta && !op.vista;
+  const hayFacetas = Object.keys(FACETAS).some((k) => op[k]);
+  const explorando = !op.q && !op.marca && !op.cat && !op.oferta && !op.vista && !hayFacetas;
 
-  const ocultos = { orden: op.orden !== 'precio-asc' ? op.orden : '', segmento: op.segmento, oferta: op.oferta ? '1' : '', vista: op.vista };
-
+  const ocultos = { orden: op.orden !== 'precio-asc' ? op.orden : '', segmento: op.segmento, para: op.para, talle: op.talle };
   const barra = (
     <div className="barra-busqueda">
       <div className="contenedor">
@@ -77,56 +156,40 @@ export default async function Buscar({ searchParams }) {
   );
 
   if (explorando) {
-    const conteo = new Map();
-    for (const p of d.productos) if (p.stock) conteo.set(p.cat, (conteo.get(p.cat) || 0) + 1);
-    const cats = [...CATEGORIAS.map((c) => c.id), 'otro'].filter((c) => conteo.get(c)).sort((a, b) => conteo.get(b) - conteo.get(a));
     return (
       <>
         {barra}
-        <div className="contenedor cabeza-pagina">
-          <h1>¿Qué prenda buscás?</h1>
-          <p>Escribí la prenda como la dirías en un local: “buzo canguro negro”, “jean wide leg”, “saco de lino”. Entendemos sinónimos como hoodie, tee o denim.</p>
-        </div>
-        <section className="contenedor" aria-labelledby="cats">
-          <div className="seccion-cabeza">
-            <h2 id="cats">Por tipo de prenda</h2>
-            <Link className="link" href="/buscar?oferta=1&orden=descuento&vista=todo">
-              Ver todo lo que está en oferta
-            </Link>
-          </div>
-          {cats.length ? (
-            <ul className="chips">
-              {cats.map((c) => (
-                <li key={c}>
-                  <Link className="chip" href={`/buscar?cat=${c}`}>
-                    {NOMBRE_CATEGORIA[c]} <span className="mono">{numero(conteo.get(c))}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="suave">Todavía no hay productos cargados. Aparecen después de la primera lectura de las tiendas.</p>
-          )}
-        </section>
+        <Explorar productos={d.productos} />
       </>
     );
   }
 
-  const { consulta, resultados, parecidos } = buscar(universo, op, todos.marcaPorSlug);
+  const { consulta, resultados, parecidos, facetas } = buscar(universo, op, todos.marcaPorSlug);
   const grupos = agruparPorMarca(resultados, todos.marcaPorSlug, op.orden);
   const conStock = resultados.filter((p) => p.stock);
   const masBarato = conStock.length ? conStock.reduce((a, b) => (b.precio < a.precio ? b : a)) : null;
   const tipico = mediana(conStock.map((p) => p.precio));
   const marcaSugerida = op.q && !op.marca ? marcaMencionada(op.q, todos.marcas) : null;
-  const titulo = op.q ? `“${op.q}”` : marcaFiltro ? marcaFiltro.nombre : op.cat ? NOMBRE_CATEGORIA[op.cat] : op.oferta ? 'En oferta' : 'Todo';
+  const nombreCorte = op.corte ? CORTES.find((c) => c.id === op.corte)?.nombre : null;
+  const titulo = op.q
+    ? `“${op.q}”`
+    : marcaFiltro
+      ? marcaFiltro.nombre
+      : op.cat
+        ? `${NOMBRE_CATEGORIA[op.cat]}${nombreCorte ? ` · ${nombreCorte}` : ''}`
+        : op.oferta
+          ? 'En oferta'
+          : nombreCorte || 'Todo';
   const vistaTodo = op.vista === 'todo' || Boolean(op.marca);
+  const activos = Object.keys(FACETAS).filter((k) => k !== 'corte' && op[k]).length + (op.oferta ? 1 : 0) + (op.sinStock ? 1 : 0) + (op.segmento ? 1 : 0);
+  const armar = (k) => (v) => urlCon(op, { [k]: v });
 
   const vistas = !op.marca ? (
     <nav className="vistas" aria-label="Cómo ver los resultados">
-      <Link href={urlCon(op, { vista: '' })} aria-current={!vistaTodo ? 'page' : undefined}>
+      <Link href={urlCon(op, { vista: '' })} aria-current={!vistaTodo ? 'page' : undefined} scroll={false}>
         Por marca
       </Link>
-      <Link href={urlCon(op, { vista: 'todo' })} aria-current={vistaTodo ? 'page' : undefined}>
+      <Link href={urlCon(op, { vista: 'todo' })} aria-current={vistaTodo ? 'page' : undefined} scroll={false}>
         Todo junto
       </Link>
     </nav>
@@ -139,26 +202,25 @@ export default async function Buscar({ searchParams }) {
         <div className="resumen-busqueda">
           <h1>{titulo}</h1>
           {resultados.length ? (
-            <div className="resumen-cifras" aria-label="Resumen de resultados">
-              <span>
-                <strong>{numero(resultados.length)}</strong> {resultados.length === 1 ? 'producto' : 'productos'}
-              </span>
+            <p className="resumen-linea">
+              <strong className="mono">{numero(resultados.length)}</strong> {resultados.length === 1 ? 'producto' : 'productos'}
               {!op.marca ? (
-                <span>
-                  <strong>{grupos.length}</strong> {grupos.length === 1 ? 'marca' : 'marcas'}
-                </span>
+                <>
+                  {' '}
+                  en <strong className="mono">{grupos.length}</strong> {grupos.length === 1 ? 'marca' : 'marcas'}
+                </>
               ) : null}
               {masBarato ? (
-                <span>
-                  <strong>{precio(masBarato.precio)}</strong> el más barato, en {todos.marcaPorSlug.get(masBarato.marca)?.nombre}
-                </span>
+                <>
+                  {' · '}desde <strong className="mono">{precio(masBarato.precio)}</strong> en {todos.marcaPorSlug.get(masBarato.marca)?.nombre}
+                </>
               ) : null}
               {tipico && conStock.length > 4 ? (
-                <span>
-                  <strong>{precio(tipico)}</strong> precio típico (mediana)
-                </span>
+                <>
+                  {' · '}precio típico <strong className="mono">{precio(tipico)}</strong>
+                </>
               ) : null}
-            </div>
+            </p>
           ) : null}
           {op.q && (consulta.nombreCategoria || consulta.resto.length) ? (
             <p className="chico suave mt-3">
@@ -185,19 +247,29 @@ export default async function Buscar({ searchParams }) {
           ) : null}
         </div>
 
-        <Filtros valores={op} conVistas={vistas} />
+        <div className="zona-filtros">
+          <Facetas id="corte" titulo="Corte" opciones={facetas.corte} elegido={op.corte} armarUrl={armar('corte')} desplazable max={18} />
+          <PanelFiltros activos={activos} extra={vistas}>
+            <Facetas id="para" titulo="Para" opciones={facetas.para} elegido={op.para} armarUrl={armar('para')} />
+            <Facetas id="talle" titulo="Talle con stock" opciones={facetas.talle} elegido={op.talle} armarUrl={armar('talle')} max={20} />
+            <Facetas id="precio" titulo="Precio" opciones={facetas.precio} elegido={op.precio} armarUrl={armar('precio')} />
+            <Facetas id="tela" titulo="Tela" opciones={facetas.tela} elegido={op.tela} armarUrl={armar('tela')} />
+            <Facetas id="color" titulo="Color" opciones={facetas.color} elegido={op.color} armarUrl={armar('color')} />
+            <Filtros valores={op} />
+          </PanelFiltros>
+        </div>
 
         {!resultados.length ? (
           <div className="vacio">
             <h2>No encontramos {op.q ? `“${op.q}”` : 'productos con estos filtros'}</h2>
             <p className="suave">
               Probá con menos palabras o con otro nombre de la prenda (por ejemplo “campera” en vez de “chaqueta de abrigo”).
-              {op.oferta || op.max || op.segmento ? ' También podés sacar algunos filtros.' : ''}
+              {hayFacetas || op.oferta || op.segmento ? ' También podés sacar algunos filtros.' : ''}
               {d.ocultas.size ? ` Tenés ${plural(d.ocultas.size, 'marca oculta', 'marcas ocultas')}.` : ''}
             </p>
-            <div className="entre">
-              {op.oferta || op.max || op.segmento ? (
-                <Link className="boton boton-secundario boton-chico" href={urlCon({ q: op.q, orden: op.orden }, {})}>
+            <div className="acciones">
+              {hayFacetas || op.oferta || op.segmento ? (
+                <Link className="boton boton-secundario boton-chico" href={urlCon({ q: op.q, cat: op.cat, orden: op.orden })}>
                   Sacar filtros
                 </Link>
               ) : null}

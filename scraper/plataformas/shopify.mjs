@@ -1,6 +1,7 @@
 // Shopify publica el catálogo en /products.json (250 productos por página).
 import { pedirJson } from '../http.mjs';
 import { parsePrecio } from '../extraer.mjs';
+import { normalizarTalle } from '../../lib/prendas.mjs';
 
 export async function leerShopify(base, { max, señal }) {
   const productos = [];
@@ -33,6 +34,17 @@ export function convertirShopify(p, base) {
   }
   if (!mejor) return null;
   const tags = Array.isArray(p.tags) ? p.tags : String(p.tags || '').split(',');
+  // Talles con stock: la opción que se llama Talle/Size, o cualquier opción cuyos valores parezcan talles.
+  const opciones = Array.isArray(p.options) ? p.options : [];
+  let idx = opciones.findIndex((o) => /talle|talla|size|tama/i.test(o?.name || ''));
+  const talles = [];
+  for (const v of disponibles) {
+    const valores = idx >= 0 ? [v[`option${idx + 1}`]] : [v.option1, v.option2, v.option3];
+    for (const val of valores) {
+      const t = normalizarTalle(val);
+      if (t) talles.push(t);
+    }
+  }
   return {
     idPlataforma: String(p.id),
     nombre: p.title,
@@ -43,6 +55,7 @@ export function convertirShopify(p, base) {
     stock: variantes.some((v) => v.available === true) || (variantes.length > 0 && variantes.every((v) => v.available === undefined)),
     fecha: p.published_at || p.created_at || null,
     pistas: [p.product_type, ...tags].filter(Boolean).join(' '),
+    talles: [...new Set(talles)],
     preventa: tags.some((t) => /pre-?venta|pre-?order|proximamente|próximamente|coming.?soon/i.test(t)),
   };
 }

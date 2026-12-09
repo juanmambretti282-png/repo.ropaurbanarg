@@ -34,14 +34,16 @@ export const viewport = {
 export default async function Layout({ children }) {
   const datos = await cargarDatos();
   const ocultas = await marcasOcultas();
-  const visibles = datos.marcas.filter((m) => !ocultas.has(m.slug)).length;
+  // Se cuentan las marcas que tienen productos cargados (no las que fallaron o venden sólo por Instagram).
+  const conProductos = datos.marcas.filter((m) => datos.conProductos.has(m.slug));
+  const visibles = conProductos.filter((m) => !ocultas.has(m.slug)).length;
   return (
     <html lang="es-AR">
       <body>
         <a className="saltar" href="#contenido">
           Saltar al contenido
         </a>
-        <Encabezado visibles={visibles} total={datos.marcas.length} />
+        <Encabezado visibles={visibles} total={conProductos.length} />
         <main id="contenido" tabIndex={-1}>
           {children}
         </main>

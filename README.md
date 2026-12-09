@@ -88,6 +88,17 @@ días. Todo eso se ve en la página **Marcas**, en la tabla "Estado de cada tien
 
 ---
 
+## Cómo se busca
+
+El buscador entiende la prenda ("jean", "buzo canguro", "riñonera") y se puede afinar con chips: corte
+(oversize, boxy, baggy, wide leg, recto, slim, cargo, cropped y más), para quién (hombre, mujer, unisex,
+niños), talle con stock, rango de precio, tela y color. Los cortes, telas y colores salen del nombre de
+cada producto; los talles y para quién salen de lo que publica cada tienda (variantes y categorías), así
+que aparecen a partir de la primera pasada del robot con esta versión. Los productos que no son ropa
+(perfumes, cuchillos, mates) se descartan.
+
+---
+
 ## Cargar un drop a mano
 
 Muchas marcas anuncian sus drops sólo en Instagram, que no se puede leer automáticamente. Para sumarlos,
