@@ -11,12 +11,13 @@ export default function Tarjeta({ p, marca, ahora = Date.now(), mostrarMarca = t
       <a className="tarjeta-link" href={p.url} target="_blank" rel="noopener noreferrer">
         <div className="tarjeta-foto">
           <Foto src={p.img} alt="" inicial={nombreMarca.slice(0, 1)} prioridad={prioridad} />
-          <div className="sellos">
-            {p.desc > 0 ? <span className="sello sello-desc">−{p.desc}%</span> : null}
-            {nuevo ? <span className="sello">Nuevo</span> : null}
-            {p.preventa ? <span className="sello sello-claro">Preventa</span> : null}
-            {!p.stock ? <span className="sello sello-claro">Sin stock</span> : null}
-          </div>
+          {nuevo || p.preventa || !p.stock ? (
+            <div className="sellos">
+              {nuevo ? <span className="sello">Nuevo</span> : null}
+              {p.preventa ? <span className="sello">Preventa</span> : null}
+              {!p.stock ? <span className="sello">Sin stock</span> : null}
+            </div>
+          ) : null}
         </div>
         {mostrarMarca ? <span className="tarjeta-marca">{nombreMarca}</span> : null}
         <span className="tarjeta-nombre">

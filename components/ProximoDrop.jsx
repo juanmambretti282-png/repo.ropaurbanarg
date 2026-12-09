@@ -21,7 +21,7 @@ export default function ProximoDrop({ d }) {
             {hora(d.fecha) ? <span className="proximo-hora">{hora(d.fecha)}</span> : null}
             <span className="proximo-falta">
               <CuentaRegresiva fecha={d.fecha} />
-              {d.aproximada ? ' · aprox.' : ''}
+              {d.aproximada ? ', aprox.' : ''}
             </span>
           </time>
         ) : (

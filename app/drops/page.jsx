@@ -42,7 +42,7 @@ export default async function Drops() {
         {sinFecha.length ? (
           <details className="desplegable mt-5">
             <summary>
-              Otros avisos sin fecha en las webs de las marcas <span className="mono suave">({sinFecha.length})</span>
+              Otros avisos sin fecha en las webs de las marcas <span className="cifra suave">({sinFecha.length})</span>
             </summary>
             <ul className="lista-proximos mt-3">
               {sinFecha.map((p, i) => (

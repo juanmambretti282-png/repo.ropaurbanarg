@@ -5,7 +5,6 @@ import Foto from '@/components/Foto';
 import ProximoDrop from '@/components/ProximoDrop';
 import DropReciente from '@/components/DropReciente';
 import Ranking from '@/components/Ranking';
-import Icono from '@/components/Icono';
 import { cargarDatos } from '@/lib/datos.mjs';
 import { datosVisibles } from '@/lib/seleccion.mjs';
 import { dropsRecientes, productosNuevos, proximosDrops, rankingDescuentos, estadisticas, vitrina, variado } from '@/lib/analisis.mjs';
@@ -58,19 +57,19 @@ export default async function Portada() {
           </div>
           {st.productos ? (
             <p className="cifras-linea">
-              <span>
-                <strong className="mono">{numero(st.enStock)}</strong> productos con stock
-              </span>
+              <strong>{numero(st.enStock)}</strong> productos con stock,{' '}
               <Link href="/descuentos">
-                <strong className="mono">{numero(st.enOferta)}</strong> en oferta
-              </Link>
+                <strong>{numero(st.enOferta)}</strong> en oferta
+              </Link>{' '}
+              y{' '}
               <Link href="/drops">
-                <strong className="mono">{numero(st.nuevos)}</strong> nuevos esta semana
+                <strong>{numero(st.nuevos)}</strong> nuevos esta semana
               </Link>
-              {d.generado ? (
-                <span className="suave">
-                  actualizado <time dateTime={d.generado}>{hace(d.generado, ahora)}</time>
-                </span>
+              .{d.generado ? (
+                <>
+                  {' '}
+                  Actualizado <time dateTime={d.generado}>{hace(d.generado, ahora)}</time>.
+                </>
               ) : null}
             </p>
           ) : (
@@ -88,13 +87,11 @@ export default async function Portada() {
             {destacados.map((p, i) => {
               const marca = d.marcaPorSlug.get(p.marca);
               return (
-                <li key={p.id} className={i === 0 ? 'mosaico-grande' : ''}>
+                <li key={p.id}>
                   <a href={p.url} target="_blank" rel="noopener noreferrer" className="mosaico-item">
-                    <Foto src={p.img} alt="" inicial={marca?.nombre.slice(0, 1)} prioridad={i < 3} />
-                    <span className="mosaico-pie">
-                      <span className="mosaico-marca">{marca?.nombre}</span>
-                      <span className="mono">{precio(p.precio)}</span>
-                    </span>
+                    <Foto src={p.img} alt="" inicial={marca?.nombre.slice(0, 1)} prioridad={i < 4} />
+                    <span className="mosaico-marca">{marca?.nombre}</span>
+                    <span className="mosaico-precio">{precio(p.precio)}</span>
                     <span className="visualmente-oculto">
                       {p.nombre} (abre la tienda de {marca?.nombre} en otra pestaña)
                     </span>
@@ -186,7 +183,7 @@ export default async function Portada() {
           <ul className="grilla grilla-densa">
             {nuevos.map((p) => (
               <li key={p.id}>
-                <Tarjeta p={p} marca={d.marcaPorSlug.get(p.marca)} ahora={ahora} />
+                <Tarjeta p={p} marca={d.marcaPorSlug.get(p.marca)} ahora={ahora} marcarNuevo={false} />
               </li>
             ))}
           </ul>
@@ -219,7 +216,7 @@ export default async function Portada() {
             <p>
               Las marcas que venden sólo por Instagram no tienen catálogo para leer, y algunas tiendas no permiten robots.{' '}
               <Link className="link" href="/marcas#estado">
-                Ver el estado de cada tienda <Icono nombre="flecha" tam={14} />
+                Ver el estado de cada tienda
               </Link>
             </p>
           </div>

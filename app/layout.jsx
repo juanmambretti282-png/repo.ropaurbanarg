@@ -1,5 +1,4 @@
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/host-grotesk';
 import './globals.css';
 import Encabezado from '@/components/Encabezado';
 import Pie from '@/components/Pie';
@@ -26,8 +25,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f3f1ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#121211' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#141414' },
   ],
 };
 

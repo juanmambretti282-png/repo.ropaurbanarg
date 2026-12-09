@@ -8,7 +8,7 @@ export default function Ranking({ filas, conFotos = true, Titulo = 'h3' }) {
       {filas.map((f, i) => (
         <li key={f.marca.slug} className="ranking-fila">
           <span className="ranking-num" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
+            {i + 1}
           </span>
           <div className="ranking-cuerpo">
             <div className="ranking-marca">
@@ -45,13 +45,11 @@ export default function Ranking({ filas, conFotos = true, Titulo = 'h3' }) {
               {f.destacados.map((p) => (
                 <li key={p.id}>
                   <a className="mini" href={p.url} target="_blank" rel="noopener noreferrer">
-                    <div className="tarjeta-foto">
-                      <Foto src={p.img} alt="" inicial={f.marca.nombre.slice(0, 1)} />
-                      <div className="sellos">
-                        <span className="sello sello-desc">−{p.desc}%</span>
-                      </div>
-                    </div>
-                    <span className="mono">{precio(p.precio)}</span>
+                    <Foto src={p.img} alt="" inicial={f.marca.nombre.slice(0, 1)} />
+                    <span className="mini-precio">
+                      <span>{precio(p.precio)}</span>
+                      <span className="cifra-acento">−{p.desc}%</span>
+                    </span>
                     <span className="visualmente-oculto">{p.nombre} (se abre en otra pestaña)</span>
                   </a>
                 </li>

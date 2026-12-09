@@ -1,13 +1,16 @@
-# Vidriera · sistema de diseño
+# Vidriera · sistema de diseño (v2)
 
-Dirección: **pizarra de precios de un local de barrio, en versión digital**. Fondo papel, tinta
-negra, números en monoespaciada y un solo color de acento para lo que importa al comparar:
-la rebaja. Las fotos de las marcas son el color de la página; la interfaz no compite con ellas.
-Esquinas rectas y filetes de 1 px en lugar de sombras, como una vidriera con etiquetas.
+Dirección: **la vitrina de una tienda de ropa, no un tablero**. Fondo blanco, texto negro y grises;
+el color lo ponen las fotos de los productos. La interfaz se corre del medio: sin cajas, sin sombras,
+sin mayúsculas forzadas. La jerarquía sale del tamaño y del peso de la letra y del espacio en blanco.
 
-Esta dirección no se armó a partir de sitios de referencia (no había una biblioteca de diseño
-conectada). Sale del público (gente que compra streetwear y ropa clásica argentina, mayormente
-desde el celular) y de la tarea (comparar precios rápido).
+El único gesto fuerte es el **buscador de la portada**: un campo ancho donde lo que escribís aparece en
+letra grande, porque buscar una prenda en todas las marcas es para lo que existe el sitio. Todo lo
+demás queda en voz baja. El rojo aparece sólo en precios rebajados.
+
+Esta dirección no se armó a partir de sitios de referencia (no hay una biblioteca de diseño
+conectada). Sale del rubro (las tiendas de ropa muestran el producto sobre blanco y dejan que la foto
+mande), del público (gente que compra desde el celular) y de la tarea (comparar rápido).
 
 ## Color
 
@@ -15,80 +18,89 @@ Todos los colores son variables CSS en `app/globals.css`. Ninguna página usa va
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `--papel` | `#F3F1EC` | `#121211` | Fondo de la página |
-| `--superficie` | `#FFFFFF` | `#1B1B19` | Tarjetas, campos, tablas |
-| `--hueco` | `#E7E3DA` | `#262522` | Fondo de fotos mientras cargan, chips |
-| `--tinta` | `#141414` | `#EEECE6` | Texto, botones primarios, bordes fuertes |
-| `--tinta-suave` | `#5E5B55` | `#A8A49C` | Texto secundario, metadatos |
-| `--linea` | `#D9D5CC` | `#33322E` | Filetes y bordes |
-| `--acento` | `#C8331A` | `#FF6B4A` | Sólo rebajas: % de descuento, precio rebajado, ranking de ofertas |
-| `--sobre-acento` | `#FFFFFF` | `#121211` | Texto sobre el acento |
-| `--ok` | `#1E7B47` | `#5BC98C` | Tienda leída bien |
-| `--aviso` | `#9A5B00` | `#E8B04A` | Tienda con datos de la corrida anterior |
+| `--fondo` | `#FFFFFF` | `#141414` | Fondo de la página |
+| `--superficie` | `#FFFFFF` | `#1C1C1C` | Campos, chips, sellos sobre fotos |
+| `--banda` | `#F5F5F4` | `#1C1C1C` | Bloque de Drops, código |
+| `--hueco` | `#F0F0EE` | `#232323` | Fondo de las fotos mientras cargan |
+| `--tinta` | `#000000` | `#F2F2F2` | Texto, botón primario, foco, chip elegido |
+| `--gris` | `#666666` | `#A3A3A3` | Texto secundario: marca en la tarjeta, bajadas, metadatos |
+| `--linea` | `#E6E6E6` | `#2C2C2C` | Separadores entre filas de una lista |
+| `--borde` | `#8A8A8A` | `#6B6B6B` | Borde de campos y botones secundarios (3:1 o más) |
+| `--borde-suave` | `#D9D9D9` | `#3A3A3A` | Borde de chips |
+| `--rebaja` | `#C01818` | `#FF7A6E` | Sólo rebajas: precio rebajado, % de descuento |
+| `--ok` | `#1A7F45` | `#5BC98C` | Tienda leída bien |
+| `--aviso` | `#8A5A00` | `#E8B04A` | Tienda con datos de la lectura anterior |
 | `--error` | `#B42318` | `#FF8A7A` | Tienda que no se pudo leer |
 
-Contraste verificado (WCAG): en claro, texto 16,3:1 sobre papel, `--tinta-suave` 6:1, `--acento` 4,7:1
-sobre papel y 5,3:1 sobre blanco (también con texto blanco encima). En oscuro, texto 15,9:1,
-`--tinta-suave` 7,5:1 y `--acento` 6,7:1. Los colores de estado superan 5:1 en ambos. El modo oscuro sigue la
-preferencia del sistema (`prefers-color-scheme`).
+Contraste verificado (WCAG): en claro, texto 21:1, `--gris` 5,7:1 sobre blanco y 5,3:1 sobre
+`--banda`, `--rebaja` 6,2:1. En oscuro, texto 16,5:1, `--gris` 7,3:1, `--rebaja` 7,3:1. Los colores
+de estado superan 4,5:1 en ambos modos. El modo oscuro sigue la preferencia del sistema.
 
 ## Tipografía
 
-- **Archivo Variable** (texto y títulos). Los títulos usan el ancho expandido (`font-stretch: 125%`)
-  y peso 800; el texto, ancho normal y peso 400. Una sola familia con dos voces.
-- **IBM Plex Mono** 500 para precios, porcentajes, contadores y horas: los números se alinean
-  y se leen como etiqueta de precio.
+Una sola familia: **Host Grotesk** (variable, 300 a 800). Es una grotesca de rasgos limpios con algo
+de carácter en la `a` y en las comas; se lee bien a 13 px en las tarjetas y aguanta tamaños grandes
+en los títulos. Pesos en uso: 400 para texto, 500 para títulos y énfasis, 600 sólo en el logo.
+Los números usan cifras tabulares (`font-variant-numeric: tabular-nums`) para que los precios se
+alineen; no hay tipografía monoespaciada salvo en bloques de código.
 
 | Token | Tamaño / interlineado | Uso |
 |---|---|---|
-| `--t-xs` | 13px / 1.4 | Metadatos, etiquetas |
-| `--t-s` | 15px / 1.45 | Texto de tarjetas, tablas |
-| `--t-m` | 17px / 1.55 | Texto de párrafo |
-| `--t-l` | 20px / 1.45 | Bajadas |
-| `--t-xl` | 26px / 1.15 | Títulos de bloque (h3) |
-| `--t-2xl` | clamp(30px, 4vw, 40px) / 1.05 | Títulos de sección (h2) |
-| `--t-3xl` | clamp(40px, 7.5vw, 84px) / 0.95 | Título principal (h1) |
+| `--t-xs` | 13px / 1.4 | Marca en la tarjeta, metadatos, contadores |
+| `--t-s` | 14px / 1.45 | Nombre y precio en tarjetas, chips, tablas |
+| `--t-m` | 16px / 1.55 | Texto de párrafo |
+| `--t-l` | 18px / 1.5 | Bajadas, h3 |
+| `--t-xl` | 22px / 1.25 | Títulos de bloque |
+| `--t-2xl` | clamp(26px, 3vw, 34px) / 1.1 | Títulos de sección (h2) |
+| `--t-3xl` | clamp(40px, 6.4vw, 80px) / 1 | Título principal (h1) |
 
-Párrafos con un ancho máximo de 64 caracteres.
+Títulos con interletrado negativo (−0,035 em en h1, −0,02 em en h2). Párrafos de 64 caracteres como
+máximo. Todo en minúsculas de oración: no hay etiquetas en mayúsculas.
 
 ## Espaciado
 
-Escala de 4 px: `--e-1` 4 · `--e-2` 8 · `--e-3` 12 · `--e-4` 16 · `--e-5` 24 · `--e-6` 32 ·
-`--e-7` 48 · `--e-8` 64 · `--e-9` 96.
-Secciones separadas por `--e-9` en escritorio y `--e-8` en celular. Contenido a 1280 px de ancho
-máximo, con márgenes laterales de 16 px (celular) a 32 px (escritorio).
+Escala de 4 px: `--e-1` 4, `--e-2` 8, `--e-3` 12, `--e-4` 16, `--e-5` 24, `--e-6` 32, `--e-7` 48,
+`--e-8` 64, `--e-9` 96, `--e-10` 128.
+Secciones separadas por 72 px en celular y 120 px en escritorio (`--seccion`). Contenido a 1320 px
+de ancho máximo, con márgenes laterales de 16 px (celular), 24 px (tablet) y 40 px (escritorio).
 
 ## Forma y profundidad
 
-- Radio 0 en tarjetas, fotos, tablas, botones y campos. Radio completo (`999px`) sólo en chips.
-- Sin sombras. La profundidad se marca con filetes de 1 px (`--linea`) o 2 px (`--tinta`) en lo
-  destacado.
+- Fotos: esquinas rectas, como en cualquier tienda.
+- Campos y botones: radio 6 px (`--r-control`). El buscador de la portada, 10 px.
+- Chips de filtro y selector de vista: radio completo, para que se distingan de los botones.
+- Sellos sobre las fotos ("Nuevo", "Sin stock"): radio 3 px.
+- Sin sombras. Los separadores de 1 px (`--linea`) aparecen sólo entre filas de una lista (drops,
+  ranking, tablas, marcas); entre secciones separa el espacio en blanco.
 
 ## Componentes
 
-- **Botón primario**: fondo `--tinta`, texto `--papel`, 48 px de alto. Hover: subrayado del texto.
-  Foco: contorno de 3 px `--acento` separado 2 px. Deshabilitado: 40 % de opacidad.
-- **Botón secundario**: borde 2 px `--tinta`, fondo transparente.
-- **Botón discreto / link**: texto subrayado con `text-underline-offset: 3px`.
-- **Campo**: fondo `--superficie`, borde 2 px `--tinta`, 48 px (56 px el buscador principal).
-- **Chip**: borde 1 px `--linea`, radio completo, 36 px de alto (44 px de área táctil).
-- **Tarjeta de producto**: foto 4:5 sobre `--hueco`, marca en versalitas `--t-xs`, nombre en 2
-  líneas, precio en mono. La rebaja va en un sello `--acento` arriba a la izquierda de la foto.
-- **Fila de ranking**: número grande en mono, nombre de la marca, cifras alineadas a la derecha.
-- **Mosaico de portada**: 6 fotos de productos recién llegados (una por marca), la primera en doble
-  tamaño, con una franja `--tinta` abajo que dice marca y precio. Es lo primero que se ve: ropa.
-- **Banda oscura**: sección a todo el ancho que invierte los tokens (papel ↔ tinta) y usa el acento en el
-  filete superior y en las horas de los drops. Se usa sólo para Drops, para cortar la monotonía de secciones claras.
-- **Chips de filtro (facetas)**: corte, para quién, talle, precio, tela y color. Cada chip muestra la
-  cantidad de resultados; el elegido se pinta `--tinta` con una × para quitarlo. En el celular, la fila de
-  cortes se desplaza de costado y el resto queda plegado detrás del botón "Filtrar".
-- **Navegación**: barra superior con la marca a la izquierda y 4 links; en el celular los links
-  pasan a una fila desplazable debajo.
-- **Pie**: texto chico, de dónde salen los datos y cuándo se actualizaron.
+- **Botón primario**: fondo `--tinta`, texto `--fondo`, 44 px de alto, peso 500. Hover: fondo un
+  poco más claro. Deshabilitado: 40 % de opacidad.
+- **Botón secundario**: borde 1 px `--borde`, fondo transparente. Hover: borde `--tinta`.
+- **Link**: subrayado fino con `text-underline-offset: 4px`; al pasar, el subrayado se engrosa.
+- **Foco**: contorno de 2 px `--tinta` separado 2 px, en todo lo que se puede enfocar.
+- **Buscador**: campo con el botón negro adentro. En la portada mide 72 px de alto y el texto va
+  a 24 px: es el elemento protagonista.
+- **Chip**: borde 1 px `--borde-suave`, 36 a 40 px de alto. Muestra la cantidad en gris; el elegido
+  se pinta `--tinta` con una × para quitarlo.
+- **Tarjeta de producto**: sin caja. Foto 4:5 sobre `--hueco`; debajo, marca en gris, nombre en 2
+  líneas y precio. Si está rebajado: precio en `--rebaja`, el anterior tachado en gris y el % en rojo.
+  Los sellos "Nuevo", "Preventa" y "Sin stock" van en blanco arriba a la izquierda de la foto.
+- **Vitrina de portada**: 6 productos recién llegados de marcas distintas, en una fila (4 en el
+  celular), con marca y precio debajo de cada foto.
+- **Drops**: bloque a todo el ancho sobre `--banda`, en dos columnas: "Se viene" (lista con fecha,
+  hora y cuenta regresiva) y "Acaba de salir" (filas de productos por marca).
+- **Ranking de descuentos**: filas con el puesto, el nombre de la marca, las cifras y 4 fotos de
+  sus rebajas más grandes. El número de puesto es información (es un orden), por eso se muestra.
+- **Navegación**: logo a la izquierda, 4 links en gris (el actual en negro y subrayado) y el selector
+  de marcas a la derecha. En el celular los links pasan a una fila debajo.
+- **Pie**: texto chico en gris: de dónde salen los datos y cuándo se actualizaron.
 
 ## Imágenes e íconos
 
 - Las únicas fotos son las de los productos, tomadas de la tienda de cada marca y enlazadas a
   ella. Si una foto no carga, queda el fondo `--hueco` con la inicial de la marca.
-- Íconos SVG propios, trazo de 1,75 px, línea recta, en `currentColor`. Nada de emojis.
+- Íconos SVG propios, trazo de 1,5 px, en `currentColor`. Sólo para buscar, salir a otra tienda y
+  elegir marcas. Nada de emojis ni flechas decorativas.
 - Movimiento: ninguno salvo el foco y el hover; se respeta `prefers-reduced-motion`.

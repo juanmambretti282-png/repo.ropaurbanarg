@@ -30,7 +30,7 @@ export default function Facetas({ id, titulo, opciones, elegido, armarUrl, despl
                     ×
                   </span>
                 ) : (
-                  <span className="mono">{numero(o.cantidad)}</span>
+                  <span className="cifra">{numero(o.cantidad)}</span>
                 )}
                 {activo ? <span className="visualmente-oculto"> (quitar filtro)</span> : null}
               </Link>

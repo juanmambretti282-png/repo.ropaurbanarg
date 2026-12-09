@@ -59,7 +59,7 @@ export default function SelectorMarcas({ marcas, ocultasIniciales, estados }) {
         <button type="button" className="boton boton-chico boton-secundario" onClick={() => todas(null, true)}>
           Mostrar todas
         </button>
-        <span className="selector-estado mono" role="status" aria-live="polite">
+        <span className="selector-estado cifra" role="status" aria-live="polite">
           {aviso || `${marcas.length - ocultas.size} de ${marcas.length} marcas`}
         </span>
       </div>
@@ -72,8 +72,8 @@ export default function SelectorMarcas({ marcas, ocultasIniciales, estados }) {
           <section key={s.id} className="grupo-selector" aria-labelledby={`seg-${s.id}`}>
             <div className="grupo-selector-cabeza">
               <h2 id={`seg-${s.id}`}>{s.nombre}</h2>
-              <span className="mono chico suave">
-                {activas}/{total}
+              <span className="cifra chico suave">
+                {activas} de {total}
               </span>
               <button type="button" className="boton-texto" onClick={() => todas(s.id, true)}>
                 Todas

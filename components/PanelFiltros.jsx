@@ -9,7 +9,7 @@ export default function PanelFiltros({ activos = 0, extra = null, children }) {
       <div className="panel-barra">
         <button type="button" className="boton boton-secundario boton-chico boton-filtros" aria-expanded={abierto} aria-controls="panel-filtros-cuerpo" onClick={() => setAbierto((x) => !x)}>
           {abierto ? 'Cerrar' : 'Filtrar'}
-          {activos ? <span className="contador mono">{activos}</span> : null}
+          {activos ? <span className="contador cifra">{activos}</span> : null}
         </button>
         {extra}
       </div>

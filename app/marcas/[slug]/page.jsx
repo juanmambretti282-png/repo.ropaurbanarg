@@ -39,8 +39,8 @@ export default async function Marca({ params }) {
   return (
     <div className="contenedor">
       <div className="cabeza-pagina">
-        <p className="etiqueta suave">{marca.segmento === 'urbano' ? 'Urbano y streetwear' : 'Clásico, sastrería y campo'}</p>
-        <h1 className="mt-3">{marca.nombre}</h1>
+        <h1>{marca.nombre}</h1>
+        <p>{marca.segmento === 'urbano' ? 'Urbano y streetwear' : 'Clásico, sastrería y campo'}</p>
         <div className="acciones mt-5">
           {tienda ? (
             <a className="boton" href={tienda} target="_blank" rel="noopener noreferrer">
@@ -100,15 +100,15 @@ export default async function Marca({ params }) {
             </div>
             <div>
               <dt>Productos con stock</dt>
-              <dd className="mono">{numero(conStock.length)}</dd>
+              <dd className="cifra">{numero(conStock.length)}</dd>
             </div>
             <div>
               <dt>En oferta</dt>
-              <dd className="mono">{numero(enOferta)}</dd>
+              <dd className="cifra">{numero(enOferta)}</dd>
             </div>
             <div>
               <dt>Nuevos (7 días)</dt>
-              <dd className="mono">{numero(nuevos)}</dd>
+              <dd className="cifra">{numero(nuevos)}</dd>
             </div>
             <div>
               <dt>Plataforma</dt>
@@ -142,7 +142,7 @@ export default async function Marca({ params }) {
               .map(([c, n]) => (
                 <li key={c}>
                   <Link className="chip" href={`/buscar?marca=${slug}&cat=${c}`}>
-                    {NOMBRE_CATEGORIA[c]} <span className="mono">{n}</span>
+                    {NOMBRE_CATEGORIA[c]} <span className="cifra">{n}</span>
                   </Link>
                 </li>
               ))}

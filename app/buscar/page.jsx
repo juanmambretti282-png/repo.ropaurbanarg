@@ -110,14 +110,14 @@ function Explorar({ productos }) {
               return (
                 <li key={c} className="prenda">
                   <Link className="prenda-nombre" href={`/buscar?cat=${c}`}>
-                    {NOMBRE_CATEGORIA[c]} <span className="mono suave">{numero(info.total)}</span>
+                    {NOMBRE_CATEGORIA[c]} <span className="cifra suave">{numero(info.total)}</span>
                   </Link>
                   {cortes.length ? (
                     <ul className="chips">
                       {cortes.map(([k, n]) => (
                         <li key={k}>
                           <Link className="chip chip-chico" href={`/buscar?cat=${c}&corte=${k}`}>
-                            {nombreCorte[k]} <span className="mono">{numero(n)}</span>
+                            {nombreCorte[k]} <span className="cifra">{numero(n)}</span>
                           </Link>
                         </li>
                       ))}
@@ -176,7 +176,7 @@ export default async function Buscar({ searchParams }) {
     : marcaFiltro
       ? marcaFiltro.nombre
       : op.cat
-        ? `${NOMBRE_CATEGORIA[op.cat]}${nombreCorte ? ` · ${nombreCorte}` : ''}`
+        ? `${NOMBRE_CATEGORIA[op.cat]}${nombreCorte ? ` ${nombreCorte.charAt(0).toLowerCase()}${nombreCorte.slice(1)}` : ''}`
         : op.oferta
           ? 'En oferta'
           : nombreCorte || 'Todo';
@@ -203,23 +203,24 @@ export default async function Buscar({ searchParams }) {
           <h1>{titulo}</h1>
           {resultados.length ? (
             <p className="resumen-linea">
-              <strong className="mono">{numero(resultados.length)}</strong> {resultados.length === 1 ? 'producto' : 'productos'}
+              <strong>{numero(resultados.length)}</strong> {resultados.length === 1 ? 'producto' : 'productos'}
               {!op.marca ? (
                 <>
                   {' '}
-                  en <strong className="mono">{grupos.length}</strong> {grupos.length === 1 ? 'marca' : 'marcas'}
+                  en <strong>{grupos.length}</strong> {grupos.length === 1 ? 'marca' : 'marcas'}
                 </>
               ) : null}
               {masBarato ? (
                 <>
-                  {' · '}desde <strong className="mono">{precio(masBarato.precio)}</strong> en {todos.marcaPorSlug.get(masBarato.marca)?.nombre}
+                  , desde <strong>{precio(masBarato.precio)}</strong> en {todos.marcaPorSlug.get(masBarato.marca)?.nombre}
                 </>
               ) : null}
               {tipico && conStock.length > 4 ? (
                 <>
-                  {' · '}precio típico <strong className="mono">{precio(tipico)}</strong>
+                  . Precio típico: <strong>{precio(tipico)}</strong>
                 </>
               ) : null}
+              .
             </p>
           ) : null}
           {op.q && (consulta.nombreCategoria || consulta.resto.length) ? (
@@ -306,10 +307,10 @@ export default async function Buscar({ searchParams }) {
                     <Link href={`/marcas/${g.marca.slug}`}>{g.marca.nombre}</Link>
                   </h2>
                   <span className="desde">
-                    {plural(g.cantidad, 'producto', 'productos')} · desde <strong>{precio(g.desde)}</strong>
+                    {plural(g.cantidad, 'producto', 'productos')}, desde <strong>{precio(g.desde)}</strong>
                     {g.cantidad > POR_MARCA ? (
                       <>
-                        {' · '}
+                        {'. '}
                         <Link className="link" href={urlCon(op, { marca: g.marca.slug, vista: '' })}>
                           Ver los {g.cantidad}
                         </Link>

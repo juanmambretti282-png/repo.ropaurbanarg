@@ -10,7 +10,7 @@ export default function DropReciente({ e, ahora, max = 6, Titulo = 'h4' }) {
           <Link href={`/marcas/${e.marca.slug}`}>{e.marca.nombre}</Link>
         </Titulo>
         <span className="chico suave">
-          <span className="mono">{plural(e.cantidad, 'producto nuevo', 'productos nuevos')}</span> · el último {hace(e.ultimo, ahora)}
+          {plural(e.cantidad, 'producto nuevo', 'productos nuevos')}, el último {hace(e.ultimo, ahora)}
         </span>
       </div>
       <ul className="fila-scroll" aria-label={`Productos nuevos de ${e.marca.nombre}`}>
