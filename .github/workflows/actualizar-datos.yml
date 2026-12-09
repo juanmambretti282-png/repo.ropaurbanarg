@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Siempre la última versión de main (no la del momento en que se pidió la corrida).
+          ref: main
 
       - uses: actions/setup-node@v5
         with:
@@ -41,11 +44,28 @@ jobs:
           # El commit sale a nombre del dueño del repo: Vercel (plan Hobby) sólo publica commits del dueño.
           git config user.name "${{ github.repository_owner }}"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
-          git add data/productos.json data/resumen.json data/historial.json
-          if git diff --cached --quiet; then
+          if git diff --quiet -- data/productos.json data/resumen.json data/historial.json; then
             echo "No hubo cambios en los datos."
             exit 0
           fi
-          git commit -m "Datos: actualización automática $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase
-          git push
+          # Si mientras tanto alguien subió algo (código u otra corrida), se parte de lo último que hay
+          # en main y se ponen encima los datos recién leídos. Se reintenta hasta 3 veces.
+          mkdir -p /tmp/datos-nuevos
+          cp data/productos.json data/resumen.json data/historial.json /tmp/datos-nuevos/
+          for intento in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/datos-nuevos/*.json data/
+            git add data/productos.json data/resumen.json data/historial.json
+            if git diff --cached --quiet; then
+              echo "No hubo cambios en los datos."
+              exit 0
+            fi
+            git commit -m "Datos: actualización automática $(date -u +'%Y-%m-%d %H:%M') UTC"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "No se pudieron guardar los datos después de 3 intentos."
+          exit 1
