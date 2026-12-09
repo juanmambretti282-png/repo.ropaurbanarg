@@ -158,6 +158,31 @@ export function limpiarUrl(url) {
 }
 
 /** Pide a cada CDN una versión chica de la foto (500 px aprox.) para que la página cargue rápido. */
+/**
+ * Ícono de la tienda tal como lo publica su web (apple-touch-icon o el ícono más grande declarado).
+ * Se usa chico, junto al nombre de la marca. Devuelve una dirección absoluta o null.
+ */
+export function iconoDeTienda(html, base) {
+  const $ = cheerio.load(html || '');
+  const candidatos = [];
+  $('link[rel]').each((_, e) => {
+    const rel = ($(e).attr('rel') || '').toLowerCase().split(/\s+/);
+    const href = $(e).attr('href');
+    if (!href || href.startsWith('data:')) return;
+    const tam = Math.max(0, ...String($(e).attr('sizes') || '').split(/\s+/).map((s) => parseInt(s, 10) || 0));
+    if (rel.includes('apple-touch-icon') || rel.includes('apple-touch-icon-precomposed')) candidatos.push({ href, puntos: 1000 + (tam || 180) });
+    else if (rel.includes('icon')) candidatos.push({ href, puntos: tam || (/\.svg(\?|$)/i.test(href) ? 500 : 16) });
+  });
+  candidatos.sort((a, b) => b.puntos - a.puntos);
+  for (const c of candidatos) {
+    try {
+      const u = new URL(c.href, base);
+      if (u.protocol === 'https:' || u.protocol === 'http:') return u.toString().replace(/^http:/, 'https:');
+    } catch {}
+  }
+  return null;
+}
+
 export function imagenChica(url) {
   if (!url) return null;
   let u = url.startsWith('//') ? 'https:' + url : url;

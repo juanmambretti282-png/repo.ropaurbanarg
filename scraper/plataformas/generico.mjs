@@ -196,6 +196,8 @@ export async function leerGenerico(base, { max, señal, maxPaginasProducto = 60,
     if (prev) salida.push(desdeGuardado(prev));
   }
   if (!salida.length) throw new Error('Las páginas de producto no tienen datos legibles (precio y nombre)');
+  // Todas las direcciones de producto del sitemap: sirven para saber qué es nuevo en la próxima corrida.
+  salida.mapa = urls.map((u) => limpiarUrl(u.loc));
   return salida;
 }
 

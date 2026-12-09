@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LogoMarca from '@/components/LogoMarca';
 import { notFound } from 'next/navigation';
 import Tarjeta from '@/components/Tarjeta';
 import Estado from '@/components/Estado';
@@ -39,7 +40,10 @@ export default async function Marca({ params }) {
   return (
     <div className="contenedor">
       <div className="cabeza-pagina">
-        <h1>{marca.nombre}</h1>
+        <h1 className="con-logo">
+          <LogoMarca src={marca.icono} tam={44} />
+          {marca.nombre}
+        </h1>
         <p>{marca.segmento === 'urbano' ? 'Urbano y streetwear' : 'Clásico, sastrería y campo'}</p>
         <div className="acciones mt-5">
           {tienda ? (

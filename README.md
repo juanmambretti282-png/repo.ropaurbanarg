@@ -83,6 +83,14 @@ Los productos nuevos se detectan comparando una lectura con la anterior. En la p
 hay con qué comparar, así que "Acaba de salir" y "Lo último que entró" se empiezan a llenar desde la
 segunda (salvo en las tiendas Shopify y VTEX, que publican la fecha de cada producto).
 
+Para no anunciar drops que no existieron, hay dos excepciones. Si en una sola lectura aparecen de golpe más
+de 30 productos y más de la mitad de los que ya se conocían de esa marca, se toman como catálogo que el robot
+antes no llegaba a leer (queda anotado en el estado de la tienda). Y en las tiendas que se leen página por
+página (el lector genérico), sólo cuenta como nuevo lo que no figuraba en el mapa del sitio de la lectura
+anterior. Los dos números se cambian en `scraper/config.mjs` (`minimoPuestaAlDia` y `parteSospechosa`).
+
+El mail de contacto para las marcas que aparece al pie de cada página está en `contacto`, en `lib/sitio.mjs`.
+
 Si una tienda falla una vez, la página sigue mostrando sus productos de la lectura anterior durante 4
 días. Todo eso se ve en la página **Marcas**, en la tabla "Estado de cada tienda".
 

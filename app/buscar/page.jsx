@@ -4,6 +4,7 @@ import Filtros from '@/components/Filtros';
 import Facetas from '@/components/Facetas';
 import PanelFiltros from '@/components/PanelFiltros';
 import Tarjeta from '@/components/Tarjeta';
+import LogoMarca from '@/components/LogoMarca';
 import { cargarDatos } from '@/lib/datos.mjs';
 import { datosVisibles } from '@/lib/seleccion.mjs';
 import { buscar, agruparPorMarca, mediana, marcaMencionada, FACETAS, RANGOS_PRECIO } from '@/lib/busqueda.mjs';
@@ -330,7 +331,8 @@ export default async function Buscar({ searchParams }) {
             {grupos.slice(0, op.grupos).map((g) => (
               <section key={g.marca.slug} className="grupo-marca" aria-labelledby={`g-${g.marca.slug}`}>
                 <div className="grupo-marca-cabeza">
-                  <h2 id={`g-${g.marca.slug}`}>
+                  <h2 id={`g-${g.marca.slug}`} className="con-logo">
+                    <LogoMarca src={g.marca.icono} tam={22} />
                     <Link href={`/marcas/${g.marca.slug}`}>{g.marca.nombre}</Link>
                   </h2>
                   <span className="desde">
@@ -348,7 +350,7 @@ export default async function Buscar({ searchParams }) {
                 <ul className="fila-scroll" aria-label={`Resultados en ${g.marca.nombre}`}>
                   {g.productos.slice(0, POR_MARCA).map((p) => (
                     <li key={p.id}>
-                      <Tarjeta p={p} marca={g.marca} ahora={ahora} mostrarMarca={false} />
+                      <Tarjeta p={p} marca={g.marca} ahora={ahora} mostrarMarca={false} uso="fila" />
                     </li>
                   ))}
                 </ul>

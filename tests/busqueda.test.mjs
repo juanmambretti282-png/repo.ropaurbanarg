@@ -122,3 +122,29 @@ test('variado: como mucho N productos por marca', () => {
   const lista = [{ marca: 'a' }, { marca: 'a' }, { marca: 'a' }, { marca: 'b' }];
   assert.equal(variado(lista, 2).length, 3);
 });
+
+test('limpiarNombre: mayúsculas, outlet y corchetes', async () => {
+  const { limpiarNombre } = await import('../lib/nombres.mjs');
+  assert.deepEqual(limpiarNombre('REMERA OVERSIZE BROSS URBAN 45'), { nombre: 'Remera Oversize Bross Urban 45', outlet: false });
+  assert.deepEqual(limpiarNombre('OUTLET · Hoodie Notte Cult - Gris Melange'), { nombre: 'Hoodie Notte Cult - Gris Melange', outlet: true });
+  assert.equal(limpiarNombre('Shorts [ Mega ] Verde').nombre, 'Shorts Mega Verde');
+  assert.equal(limpiarNombre('BUZO DE ALGODÓN CON CAPUCHA XL').nombre, 'Buzo de Algodón con Capucha XL');
+  assert.equal(limpiarNombre("HARVEY & WILLY'S TEE").nombre, "Harvey & Willy's Tee");
+  assert.equal(limpiarNombre('Remera Kn Boxy Camo').nombre, 'Remera Kn Boxy Camo', 'un nombre ya escrito a mano no se toca');
+});
+
+test('sinRepetidos deja una variante por nombre dentro de cada marca', async () => {
+  const { sinRepetidos } = await import('../lib/nombres.mjs');
+  const lista = [
+    { marca: 'a', nombre: 'Camisa de vestir lisa blanca' },
+    { marca: 'a', nombre: 'camisa de vestir lisa blanca' },
+    { marca: 'b', nombre: 'Camisa de vestir lisa blanca' },
+  ];
+  assert.equal(sinRepetidos(lista).length, 2);
+});
+
+test('limpiarAviso saca restos de cuentas regresivas', async () => {
+  const { limpiarAviso } = await import('../lib/analisis.mjs');
+  assert.equal(limpiarAviso('Nuevo drop · Hoy 19 hs The Trip 00 Horas : 00 Min : 00 Seg'), 'Nuevo drop · Hoy 19 hs The Trip');
+  assert.equal(limpiarAviso('Lanzamiento 15/12 a las 19 h'), 'Lanzamiento 15/12 a las 19 h');
+});

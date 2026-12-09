@@ -17,6 +17,10 @@ export const CONFIG = {
   // Para tiendas sin catálogo legible: cuántas páginas de producto se abren por corrida y por marca.
   // Las URLs nuevas van primero, así un drop se detecta en la corrida siguiente.
   maxPaginasProductoPorCorrida: 60,
+  // Productos que aparecen de golpe en una sola corrida: si son más que este mínimo y que esta parte de lo
+  // que ya se conocía, se toman como catálogo que antes no se leía (no como drop).
+  minimoPuestaAlDia: 30,
+  parteSospechosa: 0.5,
   // Si una marca falla, se siguen mostrando sus productos anteriores durante estos días.
   diasDeGracia: 4,
   // Un producto se considera "nuevo" durante estos días desde que apareció.

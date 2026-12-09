@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CuentaRegresiva from './CuentaRegresiva';
 import Icono from './Icono';
+import LogoMarca from './LogoMarca';
 import { fechaHora, hora } from '@/lib/formato.mjs';
 
 const TIPO = {
@@ -30,7 +31,10 @@ export default function ProximoDrop({ d }) {
       </div>
       <div>
         <div className="proximo-marca">
-          <Link href={`/marcas/${d.marca.slug}`}>{d.marca.nombre}</Link>{' '}
+          <span className="con-logo">
+            <LogoMarca src={d.marca.icono} tam={18} />
+            <Link href={`/marcas/${d.marca.slug}`}>{d.marca.nombre}</Link>
+          </span>{' '}
           <span className={`tipo ${d.tipo === 'manual' || d.tipo === 'tienda-cerrada' ? 'tipo-fuerte' : ''}`}>{TIPO[d.tipo] || d.tipo}</span>
         </div>
         <p className="proximo-texto">{d.texto}</p>

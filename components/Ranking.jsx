@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Foto from './Foto';
+import LogoMarca from './LogoMarca';
 import { precio } from '@/lib/formato.mjs';
 
 export default function Ranking({ filas, conFotos = true, Titulo = 'h3' }) {
@@ -12,7 +13,8 @@ export default function Ranking({ filas, conFotos = true, Titulo = 'h3' }) {
           </span>
           <div className="ranking-cuerpo">
             <div className="ranking-marca">
-              <Titulo>
+              <Titulo className="con-logo">
+                <LogoMarca src={f.marca.icono} tam={22} />
                 <span className="visualmente-oculto">Puesto {i + 1}: </span>
                 {f.marca.nombre}
               </Titulo>
@@ -45,7 +47,7 @@ export default function Ranking({ filas, conFotos = true, Titulo = 'h3' }) {
               {f.destacados.map((p) => (
                 <li key={p.id}>
                   <a className="mini" href={p.url} target="_blank" rel="noopener noreferrer">
-                    <Foto src={p.img} alt="" inicial={f.marca.nombre.slice(0, 1)} />
+                    <Foto src={p.img} alt="" inicial={f.marca.nombre.slice(0, 1)} uso="mini" />
                     <span className="mini-precio">
                       <span>{precio(p.precio)}</span>
                       <span className="cifra-acento">−{p.desc}%</span>

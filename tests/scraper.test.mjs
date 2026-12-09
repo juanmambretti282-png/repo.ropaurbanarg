@@ -10,7 +10,7 @@ import { parsearPaginaProducto, esUrlDeProducto } from '../scraper/plataformas/g
 import { detectarPlataforma } from '../scraper/plataformas/detectar.mjs';
 import { parsearRobots, rutaPermitida } from '../scraper/http.mjs';
 import { detectarDrops, detectarPromos, extraerFecha } from '../scraper/senales.mjs';
-import { construirProductos, variantesDeUrl } from '../scraper/actualizar.mjs';
+import { construirProductos, variantesDeUrl, huella } from '../scraper/actualizar.mjs';
 import { clasificar } from '../lib/prendas.mjs';
 
 const fixture = (n) => readFile(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
@@ -188,6 +188,41 @@ test('construirProductos: detecta productos nuevos y bajas de precio entre corri
   assert.equal(remera.visto, undefined);
 });
 
+test('construirProductos: muchos productos de golpe son catálogo que antes no se leía, no un drop', () => {
+  const marca = { slug: 'grande' };
+  const historial = { productos: {}, marcas: {} };
+  const item = (i) => ({ idPlataforma: String(i), nombre: `Remera ${i}`, url: `https://g.com/productos/${i}/`, precio: 20000, stock: true });
+  const viejos = Array.from({ length: 40 }, (_, i) => item(i));
+  construirProductos(marca, viejos, historial, new Date('2026-12-01T12:00:00Z'), false);
+  // Segunda corrida: el robot ve 60 más (antes no llegaba a leerlos). No es un drop.
+  const t2 = new Date('2026-12-02T12:00:00Z');
+  const lista = construirProductos(marca, [...viejos, ...Array.from({ length: 60 }, (_, i) => item(100 + i))], historial, t2, true);
+  assert.equal(lista.filter((p) => p.visto).length, 0);
+  assert.equal(lista.puestaAlDia, 60);
+  // Tercera corrida: salen 5 productos de verdad nuevos, y esos sí cuentan.
+  const t3 = new Date('2026-12-03T12:00:00Z');
+  const todos = [...viejos, ...Array.from({ length: 60 }, (_, i) => item(100 + i)), ...Array.from({ length: 5 }, (_, i) => item(500 + i))];
+  const lista3 = construirProductos(marca, todos, historial, t3, true);
+  assert.equal(lista3.filter((p) => p.visto === t3.toISOString()).length, 5);
+  assert.equal(lista3.puestaAlDia, undefined);
+});
+
+test('construirProductos: puedeSerNuevo deja afuera lo que ya estaba (lector genérico)', () => {
+  const marca = { slug: 'gen' };
+  const historial = { productos: {}, marcas: {} };
+  const a = { idPlataforma: 'a', nombre: 'Camisa Lino', url: 'https://x.com/a', precio: 50000, stock: true };
+  const b = { idPlataforma: 'b', nombre: 'Saco Lino', url: 'https://x.com/b', precio: 90000, stock: true };
+  construirProductos(marca, [a], historial, new Date('2026-12-01T12:00:00Z'), false);
+  const lista = construirProductos(marca, [a, b], historial, new Date('2026-12-02T12:00:00Z'), true, { puedeSerNuevo: (it) => it.url !== 'https://x.com/b' });
+  assert.equal(lista.find((p) => p.id === 'gen:b').visto, undefined);
+});
+
+test('huella: corta, estable y distinta para direcciones distintas', () => {
+  assert.equal(huella('https://x.com/a'), huella('https://x.com/a'));
+  assert.notEqual(huella('https://x.com/a'), huella('https://x.com/b'));
+  assert.ok(huella('https://x.com/productos/remera-larga-con-nombre/').length <= 7);
+});
+
 test('construirProductos descarta precios absurdos y precios anteriores inválidos', () => {
   const lista = construirProductos({ slug: 'x' }, [
     { idPlataforma: 'a', nombre: 'Medias', url: 'https://x/a', precio: 5, stock: true },
@@ -280,4 +315,12 @@ test('Shopify: talles disponibles de la opción "Talle"', () => {
     'https://t.com',
   );
   assert.deepEqual(p.talles, ['M']);
+});
+
+test('iconoDeTienda prefiere el apple-touch-icon y arma la dirección completa', async () => {
+  const { iconoDeTienda } = await import('../scraper/extraer.mjs');
+  const html = '<head><link rel="icon" href="/favicon.ico"><link rel="icon" sizes="32x32" href="/f32.png"><link rel="apple-touch-icon" href="/apple.png"></head>';
+  assert.equal(iconoDeTienda(html, 'https://tienda.com.ar/'), 'https://tienda.com.ar/apple.png');
+  assert.equal(iconoDeTienda('<link rel="shortcut icon" href="//cdn.x.com/i.png">', 'https://t.com'), 'https://cdn.x.com/i.png');
+  assert.equal(iconoDeTienda('<p>sin ícono</p>', 'https://t.com'), null);
 });

@@ -4,7 +4,7 @@
   --fondo: #ffffff;
   --superficie: #ffffff;
   --banda: #f5f5f4;
-  --hueco: #f0f0ee;
+  --foto: #f2f2f0;
   --tinta: #000000;
   --tinta-hover: #2b2b2b;
   --gris: #666666;
@@ -63,7 +63,6 @@
     --fondo: #141414;
     --superficie: #1c1c1c;
     --banda: #1c1c1c;
-    --hueco: #232323;
     --tinta: #f2f2f2;
     --tinta-hover: #d6d6d6;
     --gris: #a3a3a3;
@@ -698,19 +697,25 @@ main {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.mosaico-nombre {
+  position: relative; /* el texto oculto para lectores de pantalla queda recortado acá y no ensancha la página */
+  font-size: var(--t-s);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .mosaico-precio {
   font-size: var(--t-s);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-.mosaico-item:hover .mosaico-marca {
-  color: var(--tinta);
+.mosaico-item:hover .mosaico-nombre {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Bloque de Drops: un gris apenas distinto del fondo marca el cambio de tema. */
 .banda {
-  --hueco: #e8e8e6;
   --superficie: #ffffff;
   background: var(--banda);
   padding-block: var(--e-8);
@@ -722,7 +727,6 @@ main {
 }
 @media (prefers-color-scheme: dark) {
   .banda {
-    --hueco: #282828;
     --superficie: #232323;
   }
 }
@@ -936,11 +940,15 @@ main {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Todas las fotos van sobre el mismo fondo claro, también en modo oscuro: cada tienda fotografía
+   distinto (blanco, gris, transparente) y así la grilla se ve como un solo catálogo. El blanco de
+   la foto se funde con ese fondo. */
 .foto {
   position: relative;
   aspect-ratio: 4 / 5;
-  background: var(--hueco);
+  background: var(--foto);
   overflow: hidden;
+  isolation: isolate;
 }
 .foto img {
   position: absolute;
@@ -948,6 +956,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  mix-blend-mode: multiply;
 }
 .foto-inicial {
   position: absolute;
@@ -957,8 +966,7 @@ main {
   font-weight: 500;
   font-size: 36px;
   letter-spacing: -0.03em;
-  color: var(--gris);
-  opacity: 0.45;
+  color: #9a9a96;
 }
 .sin-stock .foto img {
   opacity: 0.5;
@@ -1656,6 +1664,9 @@ th.num {
   color: var(--tinta);
   font-weight: 500;
 }
+.pie .link {
+  color: var(--tinta);
+}
 .pie-fila {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1699,6 +1710,29 @@ th.num {
   margin-top: var(--e-7);
   display: flex;
   justify-content: center;
+}
+
+/* ---------- Ícono de cada marca (el de su propia web) ---------- */
+.con-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+h1.con-logo,
+h2.con-logo,
+h3.con-logo,
+h4.con-logo {
+  display: flex;
+}
+.logo-marca {
+  flex: none;
+  border-radius: 5px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--linea);
+}
+h1 .logo-marca {
+  border-radius: 10px;
 }
 
 /* ---------- Utilidades ---------- */

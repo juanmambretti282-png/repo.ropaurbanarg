@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from './config.mjs';
 import { pedir, BloqueadoPorRobots } from './http.mjs';
-import { imagenChica } from './extraer.mjs';
+import { imagenChica, iconoDeTienda } from './extraer.mjs';
 import { detectarPlataforma, esPaginaDeBloqueo } from './plataformas/detectar.mjs';
 import { leerShopify } from './plataformas/shopify.mjs';
 import { leerTiendanube } from './plataformas/tiendanube.mjs';
@@ -84,6 +84,7 @@ async function procesarMarca(marca, previos) {
       return res;
     }
     res.plataforma = marca.plataforma || detectarPlataforma(portada.html, portada.headers);
+    res.icono = iconoDeTienda(portada.html, portada.urlFinal || portada.base);
     res.senales = detectarDrops(portada.html, { urlFinal: portada.urlFinal });
     res.promos = detectarPromos(portada.html);
     if (portada.cerrada) {
@@ -135,9 +136,20 @@ async function procesarMarca(marca, previos) {
   return res;
 }
 
-function construirProductos(marca, items, historial, ahora, marcaConocida) {
+/**
+ * Arma los productos de una marca a partir de lo leído y del historial.
+ * Un producto cuenta como "nuevo" si la tienda da su fecha de publicación, o si no estaba en la corrida
+ * anterior. Esto último tiene dos excepciones, porque si no aparecen drops que no existieron:
+ * - `puedeSerNuevo(item)` devuelve false (por ejemplo, el lector genérico abre pocas páginas por corrida
+ *   y va descubriendo productos viejos de a poco);
+ * - aparecen de golpe muchos productos respecto de los que ya se conocían: casi siempre es que el robot
+ *   empezó a leer partes del catálogo que antes no veía (una "puesta al día"), no un lanzamiento.
+ */
+function construirProductos(marca, items, historial, ahora, marcaConocida, { puedeSerNuevo = () => true } = {}) {
   const ahoraIso = ahora.toISOString();
   const salida = new Map();
+  const aparecidos = []; // [id, h] de los que no estaban antes y no traen fecha de la tienda
+  let conocidos = 0;
   for (const it of items) {
     if (!it?.nombre || !it.url || !(it.precio > 0)) continue;
     if (it.precio < 300 || it.precio > 50_000_000) continue; // precios absurdos: dato roto
@@ -163,7 +175,8 @@ function construirProductos(marca, items, historial, ahora, marcaConocida) {
       const iso = fechaPlataforma.toISOString();
       if (!visto || iso < visto) visto = iso;
     }
-    if (!visto && marcaConocida && !yaVisto) visto = ahoraIso; // apareció entre esta corrida y la anterior
+    if (yaVisto) conocidos++;
+    if (!visto && marcaConocida && !yaVisto && puedeSerNuevo(it)) aparecidos.push([id, h]); // apareció entre esta corrida y la anterior
 
     // Seguimiento de precio: si bajó desde la última vez, se recuerda el precio anterior por 14 días.
     if (h.p != null && precio !== h.p) {
@@ -212,9 +225,29 @@ function construirProductos(marca, items, historial, ahora, marcaConocida) {
     if (it.leido) p.leido = it.leido;
     salida.set(id, p);
   }
-  return [...salida.values()]
+  const puestaAlDia = aparecidos.length > Math.max(CONFIG.minimoPuestaAlDia, conocidos * CONFIG.parteSospechosa);
+  if (!puestaAlDia) {
+    for (const [id, h] of aparecidos) {
+      h.v = ahoraIso;
+      const p = salida.get(id);
+      if (p) p.visto = ahoraIso;
+    }
+  }
+  const lista = [...salida.values()]
     .sort((a, b) => (b.visto || '').localeCompare(a.visto || ''))
     .slice(0, CONFIG.maxProductosPorMarca);
+  if (puestaAlDia) lista.puestaAlDia = aparecidos.length;
+  return lista;
+}
+
+/** Huella corta de una dirección, para recordar qué productos tenía el sitemap sin guardar las URLs enteras. */
+function huella(texto) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < texto.length; i++) {
+    h ^= texto.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(36);
 }
 
 async function enParalelo(items, n, fn) {
@@ -290,7 +323,17 @@ async function main() {
     let lista = [];
     let datosAnteriores = false;
     if (r.estado === 'ok') {
-      lista = construirProductos(marca, r.items, historial, ahora, Boolean(hm.primera));
+      // Con el lector genérico, sólo es nuevo lo que no figuraba en el sitemap de la corrida anterior.
+      const mapa = r.items.mapa;
+      const mapaPrevio = mapa && hm.mapa ? new Set(hm.mapa) : null;
+      const puedeSerNuevo = mapa ? (it) => Boolean(mapaPrevio) && !mapaPrevio.has(huella(it.url)) : undefined;
+      lista = construirProductos(marca, r.items, historial, ahora, Boolean(hm.primera), { puedeSerNuevo });
+      if (mapa) hm.mapa = mapa.map(huella);
+      else delete hm.mapa;
+      if (lista.puestaAlDia) {
+        const aviso = `${lista.puestaAlDia} productos aparecieron de golpe: se tomaron como catálogo que antes no se leía, no como drop.`;
+        r.nota = r.nota ? `${r.nota} ${aviso}` : aviso;
+      }
       hm.primera ||= ahora.toISOString();
       hm.ultimoOk = ahora.toISOString();
     } else if (previos.length && hm.ultimoOk && ahora - new Date(hm.ultimoOk) < CONFIG.diasDeGracia * DIA) {
@@ -310,6 +353,7 @@ async function main() {
       estado: r.estado,
       plataforma: r.plataforma || prevRes.plataforma || null,
       url: r.url || marca.url || null,
+      icono: r.icono || prevRes.icono || null,
       productos: lista.length,
       datosAnteriores,
       error: r.error || null,
@@ -365,4 +409,4 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   });
 }
 
-export { construirProductos, procesarMarca };
+export { construirProductos, procesarMarca, huella };

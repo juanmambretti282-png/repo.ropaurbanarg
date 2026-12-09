@@ -21,6 +21,13 @@ export default function Pie({ generado }) {
               'Todavía no corrió la primera actualización de datos.'
             )}
           </p>
+          <p>
+            <strong>¿Sos una marca?</strong> Si un dato está mal o preferís que tus productos no aparezcan, escribinos a{' '}
+            <a className="link" href={`mailto:${SITIO.contacto}?subject=${encodeURIComponent('Vidriera: consulta de una marca')}`}>
+              {SITIO.contacto}
+            </a>
+            .
+          </p>
         </div>
         <nav aria-label="Pie">
           <Link href="/buscar">Buscar</Link>

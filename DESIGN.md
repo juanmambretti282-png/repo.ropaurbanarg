@@ -21,7 +21,7 @@ Todos los colores son variables CSS en `app/globals.css`. Ninguna página usa va
 | `--fondo` | `#FFFFFF` | `#141414` | Fondo de la página |
 | `--superficie` | `#FFFFFF` | `#1C1C1C` | Campos, chips, sellos sobre fotos |
 | `--banda` | `#F5F5F4` | `#1C1C1C` | Bloque de Drops, código |
-| `--hueco` | `#F0F0EE` | `#232323` | Fondo de las fotos mientras cargan |
+| `--foto` | `#F2F2F0` | `#F2F2F0` | Fondo de todas las fotos de producto, también en modo oscuro |
 | `--tinta` | `#000000` | `#F2F2F2` | Texto, botón primario, foco, chip elegido |
 | `--gris` | `#666666` | `#A3A3A3` | Texto secundario: marca en la tarjeta, bajadas, metadatos |
 | `--linea` | `#E6E6E6` | `#2C2C2C` | Separadores entre filas de una lista |
@@ -87,11 +87,18 @@ de ancho máximo, con márgenes laterales de 16 px (celular), 24 px (tablet) y 4
   búsqueda, sacar filtros o elegir marcas, y muestra búsquedas que sí dan resultados.
 - **Chip**: borde 1 px `--borde-suave`, 36 a 40 px de alto. Muestra la cantidad en gris; el elegido
   se pinta `--tinta` con una × para quitarlo.
-- **Tarjeta de producto**: sin caja. Foto 4:5 sobre `--hueco`; debajo, marca en gris, nombre en 2
-  líneas y precio. Si está rebajado: precio en `--rebaja`, el anterior tachado en gris y el % en rojo.
-  Los sellos "Nuevo", "Preventa" y "Sin stock" van en blanco arriba a la izquierda de la foto.
+- **Tarjeta de producto**: sin caja. Foto 4:5 sobre `--foto`; debajo, marca en gris, nombre en 2
+  líneas y precio. Si está rebajado: precio en `--rebaja`, el % en rojo y el anterior tachado en gris.
+  Los sellos "Nuevo", "Outlet", "Preventa" y "Sin stock" van arriba a la izquierda de la foto.
+- **Nombres de producto**: se muestran parejos aunque cada tienda los escriba distinto: los que vienen
+  todo en mayúsculas pasan a "Remera Oversize Bross", "OUTLET ·" pasa a ser un sello y se sacan los
+  corchetes. El buscador sigue usando el nombre original. En la portada, drops y ranking se muestra una
+  sola variante por nombre.
 - **Vitrina de portada**: 6 productos recién llegados de marcas distintas, en una fila (4 en el
-  celular), con marca y precio debajo de cada foto.
+  celular), con marca, nombre (una línea) y precio debajo de cada foto.
+- **Ícono de la marca**: el que publica la propia web de la marca (lo guarda el robot), a 18-22 px junto
+  al nombre en drops, ranking y resultados, y a 44 px en la página de la marca. Si no hay, no se muestra
+  nada en su lugar.
 - **Drops**: bloque a todo el ancho sobre `--banda`, en dos columnas: "Se viene" (lista con fecha,
   hora y cuenta regresiva) y "Acaba de salir" (filas de productos por marca).
 - **Ranking de descuentos**: filas con el puesto, el nombre de la marca, las cifras y 4 fotos de
@@ -103,7 +110,11 @@ de ancho máximo, con márgenes laterales de 16 px (celular), 24 px (tablet) y 4
 ## Imágenes e íconos
 
 - Las únicas fotos son las de los productos, tomadas de la tienda de cada marca y enlazadas a
-  ella. Si una foto no carga, queda el fondo `--hueco` con la inicial de la marca.
+  ella. Van todas sobre el mismo fondo claro (`--foto`) con el blanco de la foto fundido
+  (`mix-blend-mode: multiply`), así fotos de tiendas distintas se ven como un solo catálogo. Mientras
+  cargan se ve el fondo liso; si una foto no carga, aparece la inicial de la marca.
+- Las fotos se piden en el ancho justo (320, 480 o 640 px con `srcset`) cuando la tienda lo permite
+  (Shopify, Tiendanube, VTEX y WordPress con Jetpack).
 - Íconos SVG propios, trazo de 1,5 px, en `currentColor`. Sólo para buscar, salir a otra tienda y
   elegir marcas. Nada de emojis ni flechas decorativas.
 - Movimiento: ninguno salvo el foco y el hover; se respeta `prefers-reduced-motion`.

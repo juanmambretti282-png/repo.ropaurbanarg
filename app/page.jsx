@@ -77,12 +77,13 @@ export default async function Portada() {
               return (
                 <li key={p.id}>
                   <a href={p.url} target="_blank" rel="noopener noreferrer" className="mosaico-item">
-                    <Foto src={p.img} alt="" inicial={marca?.nombre.slice(0, 1)} prioridad={i < 4} />
+                    <Foto src={p.img} alt="" inicial={marca?.nombre.slice(0, 1)} prioridad={i < 4} uso="vitrina" />
                     <span className="mosaico-marca">{marca?.nombre}</span>
-                    <span className="mosaico-precio">{precio(p.precio)}</span>
-                    <span className="visualmente-oculto">
-                      {p.nombre} (abre la tienda de {marca?.nombre} en otra pestaña)
+                    <span className="mosaico-nombre">
+                      {p.nombre}
+                      <span className="visualmente-oculto"> (abre la tienda de {marca?.nombre} en otra pestaña)</span>
                     </span>
+                    <span className="mosaico-precio">{precio(p.precio)}</span>
                   </a>
                 </li>
               );
@@ -171,7 +172,7 @@ export default async function Portada() {
           <ul className="grilla grilla-densa">
             {nuevos.map((p) => (
               <li key={p.id}>
-                <Tarjeta p={p} marca={d.marcaPorSlug.get(p.marca)} ahora={ahora} marcarNuevo={false} />
+                <Tarjeta p={p} marca={d.marcaPorSlug.get(p.marca)} ahora={ahora} marcarNuevo={false} uso="vitrina" />
               </li>
             ))}
           </ul>
