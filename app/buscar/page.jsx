@@ -10,6 +10,7 @@ import { buscar, agruparPorMarca, mediana, marcaMencionada, FACETAS, RANGOS_PREC
 import { ORDENES } from '@/lib/ordenes.mjs';
 import { NOMBRE_CATEGORIA, CATEGORIAS, CORTES, TELAS, COLORES, PARA } from '@/lib/prendas.mjs';
 import { precio, numero, plural } from '@/lib/formato.mjs';
+import { BUSQUEDAS_FRECUENTES } from '@/lib/sitio.mjs';
 
 const POR_MARCA = 8;
 const GRUPOS = 20;
@@ -61,6 +62,9 @@ export async function generateMetadata({ searchParams }) {
   return { title: 'Buscar' };
 }
 
+// Prendas donde el corte no aplica (los cortes que aparecen ahí son ruido del nombre del producto).
+const SIN_CORTES = new Set(['accesorio', 'gorra', 'gorro', 'zapatilla', 'calzado', 'medias', 'interior', 'otro']);
+
 function Explorar({ productos }) {
   // Por prenda: cuántas hay y qué cortes son los más comunes de cada una.
   const porCat = new Map();
@@ -71,7 +75,11 @@ function Explorar({ productos }) {
     c.total++;
     for (const k of p.cortes) c.cortes.set(k, (c.cortes.get(k) || 0) + 1);
   }
-  const cats = [...CATEGORIAS.map((c) => c.id), 'otro'].filter((c) => porCat.get(c)?.total).sort((a, b) => porCat.get(b).total - porCat.get(a).total);
+  // "Otras prendas" va siempre al final.
+  const cats = CATEGORIAS.map((c) => c.id)
+    .filter((c) => porCat.get(c)?.total)
+    .sort((a, b) => porCat.get(b).total - porCat.get(a).total);
+  if (porCat.get('otro')?.total) cats.push('otro');
   const nombreCorte = Object.fromEntries(CORTES.map((c) => [c.id, c.nombre]));
   return (
     <>
@@ -106,7 +114,9 @@ function Explorar({ productos }) {
           <ul className="grilla-prendas">
             {cats.map((c) => {
               const info = porCat.get(c);
-              const cortes = [...info.cortes].sort((a, b) => b[1] - a[1]).slice(0, 5);
+              // Sólo los cortes que tienen sentido para la prenda y aparecen en una cantidad que vale la pena.
+              const minimo = Math.max(3, info.total * 0.005);
+              const cortes = SIN_CORTES.has(c) ? [] : [...info.cortes].filter(([, n]) => n >= minimo).sort((a, b) => b[1] - a[1]).slice(0, 5);
               return (
                 <li key={c} className="prenda">
                   <Link className="prenda-nombre" href={`/buscar?cat=${c}`}>
@@ -184,7 +194,7 @@ export default async function Buscar({ searchParams }) {
   const activos = Object.keys(FACETAS).filter((k) => k !== 'corte' && op[k]).length + (op.oferta ? 1 : 0) + (op.sinStock ? 1 : 0) + (op.segmento ? 1 : 0);
   const armar = (k) => (v) => urlCon(op, { [k]: v });
 
-  const vistas = !op.marca ? (
+  const vistas = !op.marca && resultados.length ? (
     <nav className="vistas" aria-label="Cómo ver los resultados">
       <Link href={urlCon(op, { vista: '' })} aria-current={!vistaTodo ? 'page' : undefined} scroll={false}>
         Por marca
@@ -269,6 +279,11 @@ export default async function Buscar({ searchParams }) {
               {d.ocultas.size ? ` Tenés ${plural(d.ocultas.size, 'marca oculta', 'marcas ocultas')}.` : ''}
             </p>
             <div className="acciones">
+              {op.q && consulta.categoria && consulta.categoria !== op.cat ? (
+                <Link className="boton boton-chico" href={`/buscar?cat=${consulta.categoria}`}>
+                  Ver todo en {consulta.nombreCategoria}
+                </Link>
+              ) : null}
               {hayFacetas || op.oferta || op.segmento ? (
                 <Link className="boton boton-secundario boton-chico" href={urlCon({ q: op.q, cat: op.cat, orden: op.orden })}>
                   Sacar filtros
@@ -280,6 +295,18 @@ export default async function Buscar({ searchParams }) {
                 </Link>
               ) : null}
             </div>
+            <p id="otras-busquedas" className="chico suave mt-5">
+              O probá con una de estas:
+            </p>
+            <ul className="chips" aria-labelledby="otras-busquedas">
+              {BUSQUEDAS_FRECUENTES.map(([texto, href]) => (
+                <li key={texto}>
+                  <Link className="chip chip-faceta" href={href}>
+                    {texto}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : vistaTodo ? (
           <section className="mt-6" aria-label="Resultados">

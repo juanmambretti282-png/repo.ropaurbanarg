@@ -9,19 +9,7 @@ import { cargarDatos } from '@/lib/datos.mjs';
 import { datosVisibles } from '@/lib/seleccion.mjs';
 import { dropsRecientes, productosNuevos, proximosDrops, rankingDescuentos, estadisticas, vitrina, variado } from '@/lib/analisis.mjs';
 import { hace, numero, precio } from '@/lib/formato.mjs';
-import { SITIO } from '@/lib/sitio.mjs';
-
-// Búsquedas de ejemplo: prenda + corte, para mostrar que se puede buscar así.
-const BUSQUEDAS = [
-  ['jean baggy', '/buscar?cat=jean&corte=baggy'],
-  ['remera boxy', '/buscar?cat=remera&corte=boxy'],
-  ['remera oversize', '/buscar?cat=remera&corte=oversize'],
-  ['pantalón wide leg', '/buscar?cat=pantalon&corte=wideleg'],
-  ['buzo canguro', '/buscar?q=buzo+canguro'],
-  ['camisa de lino', '/buscar?cat=camisa&tela=lino'],
-  ['cargo', '/buscar?cat=pantalon&corte=cargo'],
-  ['campera puffer', '/buscar?q=campera+puffer'],
-];
+import { SITIO, BUSQUEDAS_FRECUENTES } from '@/lib/sitio.mjs';
 
 export default async function Portada() {
   const ahora = Date.now();
@@ -46,7 +34,7 @@ export default async function Portada() {
           <div className="portada-busqueda">
             <Buscador grande id="q-portada" />
             <ul className="chips chips-desplazables" aria-label="Búsquedas frecuentes">
-              {BUSQUEDAS.map(([texto, href]) => (
+              {BUSQUEDAS_FRECUENTES.map(([texto, href]) => (
                 <li key={texto}>
                   <Link className="chip" href={href}>
                     {texto}
@@ -190,38 +178,6 @@ export default async function Portada() {
         </section>
       ) : null}
 
-      <section className="contenedor seccion" aria-labelledby="como-titulo">
-        <div className="seccion-cabeza">
-          <h2 id="como-titulo">De dónde sale todo esto</h2>
-          <Link className="link" href="/como-funciona">
-            Cómo funciona
-          </Link>
-        </div>
-        <div className="columnas">
-          <div>
-            <h3>De la tienda de cada marca</h3>
-            <p>
-              Un robot entra a la tienda online de cada marca y lee lo que publica: nombre, foto, precio, precio tachado, talles y stock. Cada
-              producto te lleva a la página de la marca para comprar.
-            </p>
-          </div>
-          <div>
-            <h3>Varias veces por día</h3>
-            <p>
-              Se actualiza a las {SITIO.horarios} (hora argentina). Entre una lectura y otra los precios pueden cambiar: vale el de la tienda.
-            </p>
-          </div>
-          <div>
-            <h3>Lo que no se puede ver</h3>
-            <p>
-              Las marcas que venden sólo por Instagram no tienen catálogo para leer, y algunas tiendas no permiten robots.{' '}
-              <Link className="link" href="/marcas#estado">
-                Ver el estado de cada tienda
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

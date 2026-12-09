@@ -81,7 +81,10 @@ de ancho máximo, con márgenes laterales de 16 px (celular), 24 px (tablet) y 4
 - **Link**: subrayado fino con `text-underline-offset: 4px`; al pasar, el subrayado se engrosa.
 - **Foco**: contorno de 2 px `--tinta` separado 2 px, en todo lo que se puede enfocar.
 - **Buscador**: campo con el botón negro adentro. En la portada mide 72 px de alto y el texto va
-  a 24 px: es el elemento protagonista.
+  a 24-26 px: es el elemento protagonista. Con el foco, el borde pasa a 2 px `--tinta` (sin contorno
+  separado, para que no quede una doble línea).
+- **Sin resultados**: dice qué no se encontró, ofrece ver toda la prenda que se entendió de la
+  búsqueda, sacar filtros o elegir marcas, y muestra búsquedas que sí dan resultados.
 - **Chip**: borde 1 px `--borde-suave`, 36 a 40 px de alto. Muestra la cantidad en gris; el elegido
   se pinta `--tinta` con una × para quitarlo.
 - **Tarjeta de producto**: sin caja. Foto 4:5 sobre `--hueco`; debajo, marca en gris, nombre en 2

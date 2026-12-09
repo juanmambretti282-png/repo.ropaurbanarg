@@ -383,8 +383,9 @@ select.campo {
 }
 .buscador:focus-within {
   border-color: var(--tinta);
-  outline: 2px solid var(--tinta);
-  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--tinta);
+  /* Visible en modo de alto contraste, donde las sombras no se dibujan. */
+  outline: 2px solid transparent;
 }
 .buscador input {
   flex: 1;
@@ -1158,6 +1159,11 @@ main {
   padding-top: var(--e-4);
   border-top: 1px solid var(--linea);
 }
+/* Sin facetas (búsqueda sin resultados) la fila de orden queda sola: sin línea duplicada. */
+.panel-cuerpo > .filtros:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
 @media (min-width: 900px) {
   .panel-cuerpo {
     display: grid;
@@ -1174,10 +1180,15 @@ main {
   .panel-barra {
     order: 2;
     justify-content: flex-end;
-    margin-top: -40px;
     position: relative;
     z-index: 1;
     pointer-events: none;
+  }
+  .panel-barra:has(.vistas) {
+    margin-top: -40px;
+  }
+  .panel-barra:not(:has(.vistas)) {
+    display: none;
   }
   .panel-barra > * {
     pointer-events: auto;
