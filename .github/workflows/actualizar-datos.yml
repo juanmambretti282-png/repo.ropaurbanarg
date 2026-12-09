@@ -1,0 +1,51 @@
+name: Actualizar datos
+
+on:
+  schedule:
+    # Hora UTC. En Argentina (UTC-3) son las 9:15, 14:15, 20:15 y 1:15.
+    # GitHub puede demorar estos horarios entre 5 y 30 minutos.
+    - cron: "15 4,12,17,23 * * *"
+  # Botón "Run workflow" para correrlo a mano desde la pestaña Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --ignore-scripts
+
+      - name: Probar el robot
+        run: npm test
+
+      - name: Leer las tiendas
+        run: node scraper/actualizar.mjs
+
+      - name: Guardar los datos nuevos
+        run: |
+          # El commit sale a nombre del dueño del repo: Vercel (plan Hobby) sólo publica commits del dueño.
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add data/productos.json data/resumen.json data/historial.json
+          if git diff --cached --quiet; then
+            echo "No hubo cambios en los datos."
+            exit 0
+          fi
+          git commit -m "Datos: actualización automática $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase
+          git push
