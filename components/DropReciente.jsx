@@ -1,16 +1,18 @@
 import Link from 'next/link';
 import Tarjeta from './Tarjeta';
-import LogoMarca from './LogoMarca';
+import { LogoViaja, NombreViaja } from './Viaja';
 import Hace from './Hace';
 import { plural } from '@/lib/formato.mjs';
 
-export default function DropReciente({ e, ahora, max = 6, Titulo = 'h4' }) {
+export default function DropReciente({ e, ahora, max = 6, Titulo = 'h4', compartir = false }) {
   return (
     <div className="drop">
       <div className="drop-cabeza">
         <Titulo className="con-logo">
-          <LogoMarca src={e.marca.icono} />
-          <Link href={`/marcas/${e.marca.slug}`}>{e.marca.nombre}</Link>
+          <LogoViaja marca={e.marca} activo={compartir} />
+          <Link href={`/marcas/${e.marca.slug}`}>
+            <NombreViaja marca={e.marca} activo={compartir} />
+          </Link>
         </Titulo>
         <span className="chico suave">
           {plural(e.cantidad, 'producto nuevo', 'productos nuevos')}, el último <Hace fecha={e.ultimo} desde={ahora} />

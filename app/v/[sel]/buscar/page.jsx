@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { ViewTransition } from 'react';
 import Buscador from '@/components/Buscador';
 import Filtros from '@/components/Filtros';
 import Facetas from '@/components/Facetas';
 import PanelFiltros from '@/components/PanelFiltros';
 import Tarjeta from '@/components/Tarjeta';
-import LogoMarca from '@/components/LogoMarca';
+import { LogoViaja, NombreViaja } from '@/components/Viaja';
 import { cargarVista } from '@/lib/vista.mjs';
 import { buscar, agruparPorMarca, mediana, marcaMencionada, FACETAS, RANGOS_PRECIO } from '@/lib/busqueda.mjs';
 import { ORDENES } from '@/lib/ordenes.mjs';
@@ -15,6 +16,23 @@ import { BUSQUEDAS_FRECUENTES } from '@/lib/sitio.mjs';
 const POR_MARCA = 8;
 const GRUPOS = 20;
 const TODO = 60;
+
+// Al cambiar un filtro, las tarjetas que siguen se reacomodan, las nuevas aparecen y las que sobran se van.
+// Sólo con los cambios marcados con el tipo 'filtro' (enlaces y formulario de esta página), y sólo las
+// primeras, que son las que se ven: animar cientos de tarjetas fuera de pantalla no aporta y pesa.
+const FILTRO = ['filtro'];
+const ANIMADAS = 24;
+const GRUPOS_ANIMADOS = 8;
+const AL_FILTRAR = {
+  default: 'none',
+  enter: { filtro: 'vt-entra', default: 'none' },
+  exit: { filtro: 'vt-sale', default: 'none' },
+  update: { filtro: 'vt-mueve', default: 'none' },
+};
+
+function Animada({ activa, children }) {
+  return activa ? <ViewTransition {...AL_FILTRAR}>{children}</ViewTransition> : children;
+}
 
 const uno = (v) => (Array.isArray(v) ? v[0] : v) || '';
 const valido = (lista, v) => (lista.some((o) => o.id === v) ? v : '');
@@ -195,10 +213,10 @@ export default async function Buscar({ params, searchParams }) {
 
   const vistas = !op.marca && resultados.length ? (
     <nav className="vistas" aria-label="Cómo ver los resultados">
-      <Link href={urlCon(op, { vista: '' })} aria-current={!vistaTodo ? 'page' : undefined} scroll={false}>
+      <Link href={urlCon(op, { vista: '' })} aria-current={!vistaTodo ? 'page' : undefined} scroll={false} transitionTypes={FILTRO}>
         Por marca
       </Link>
-      <Link href={urlCon(op, { vista: 'todo' })} aria-current={vistaTodo ? 'page' : undefined} scroll={false}>
+      <Link href={urlCon(op, { vista: 'todo' })} aria-current={vistaTodo ? 'page' : undefined} scroll={false} transitionTypes={FILTRO}>
         Todo junto
       </Link>
     </nav>
@@ -250,7 +268,7 @@ export default async function Buscar({ params, searchParams }) {
           {marcaFiltro ? (
             <p className="chico mt-3">
               Sólo {marcaFiltro.nombre}.{' '}
-              <Link className="link" href={urlCon(op, { marca: '' })}>
+              <Link className="link" href={urlCon(op, { marca: '' })} transitionTypes={FILTRO}>
                 Buscar en todas las marcas
               </Link>
             </p>
@@ -279,12 +297,12 @@ export default async function Buscar({ params, searchParams }) {
             </p>
             <div className="acciones">
               {op.q && consulta.categoria && consulta.categoria !== op.cat ? (
-                <Link className="boton boton-chico" href={`/buscar?cat=${consulta.categoria}`}>
+                <Link className="boton boton-chico" href={`/buscar?cat=${consulta.categoria}`} transitionTypes={FILTRO}>
                   Ver todo en {consulta.nombreCategoria}
                 </Link>
               ) : null}
               {hayFacetas || op.oferta || op.segmento ? (
-                <Link className="boton boton-secundario boton-chico" href={urlCon({ q: op.q, cat: op.cat, orden: op.orden })}>
+                <Link className="boton boton-secundario boton-chico" href={urlCon({ q: op.q, cat: op.cat, orden: op.orden })} transitionTypes={FILTRO}>
                   Sacar filtros
                 </Link>
               ) : null}
@@ -311,9 +329,11 @@ export default async function Buscar({ params, searchParams }) {
           <section className="mt-6" aria-label="Resultados">
             <ul className="grilla">
               {resultados.slice(0, op.limite).map((p, i) => (
-                <li key={p.id}>
-                  <Tarjeta p={p} marca={todos.marcaPorSlug.get(p.marca)} ahora={ahora} prioridad={i < 4} />
-                </li>
+                <Animada key={p.id} activa={i < ANIMADAS}>
+                  <li>
+                    <Tarjeta p={p} marca={todos.marcaPorSlug.get(p.marca)} ahora={ahora} prioridad={i < 4} />
+                  </li>
+                </Animada>
               ))}
             </ul>
             {resultados.length > op.limite ? (
@@ -326,33 +346,37 @@ export default async function Buscar({ params, searchParams }) {
           </section>
         ) : (
           <div className="mt-3">
-            {grupos.slice(0, op.grupos).map((g) => (
-              <section key={g.marca.slug} className="grupo-marca" aria-labelledby={`g-${g.marca.slug}`}>
-                <div className="grupo-marca-cabeza">
-                  <h2 id={`g-${g.marca.slug}`} className="con-logo">
-                    <LogoMarca src={g.marca.icono} tam={22} />
-                    <Link href={`/marcas/${g.marca.slug}`}>{g.marca.nombre}</Link>
-                  </h2>
-                  <span className="desde">
-                    {plural(g.cantidad, 'producto', 'productos')}, desde <strong>{precio(g.desde)}</strong>
-                    {g.cantidad > POR_MARCA ? (
-                      <>
-                        {'. '}
-                        <Link className="link" href={urlCon(op, { marca: g.marca.slug, vista: '' })}>
-                          Ver los {g.cantidad}
-                        </Link>
-                      </>
-                    ) : null}
-                  </span>
-                </div>
-                <ul className="fila-scroll" aria-label={`Resultados en ${g.marca.nombre}`}>
-                  {g.productos.slice(0, POR_MARCA).map((p) => (
-                    <li key={p.id}>
-                      <Tarjeta p={p} marca={g.marca} ahora={ahora} mostrarMarca={false} uso="fila" />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {grupos.slice(0, op.grupos).map((g, i) => (
+              <Animada key={g.marca.slug} activa={i < GRUPOS_ANIMADOS}>
+                <section className="grupo-marca" aria-labelledby={`g-${g.marca.slug}`}>
+                  <div className="grupo-marca-cabeza">
+                    <h2 id={`g-${g.marca.slug}`} className="con-logo">
+                      <LogoViaja marca={g.marca} tam={22} />
+                      <Link href={`/marcas/${g.marca.slug}`}>
+                        <NombreViaja marca={g.marca} />
+                      </Link>
+                    </h2>
+                    <span className="desde">
+                      {plural(g.cantidad, 'producto', 'productos')}, desde <strong>{precio(g.desde)}</strong>
+                      {g.cantidad > POR_MARCA ? (
+                        <>
+                          {'. '}
+                          <Link className="link" href={urlCon(op, { marca: g.marca.slug, vista: '' })} transitionTypes={FILTRO}>
+                            Ver los {g.cantidad}
+                          </Link>
+                        </>
+                      ) : null}
+                    </span>
+                  </div>
+                  <ul className="fila-scroll" aria-label={`Resultados en ${g.marca.nombre}`}>
+                    {g.productos.slice(0, POR_MARCA).map((p) => (
+                      <li key={p.id}>
+                        <Tarjeta p={p} marca={g.marca} ahora={ahora} mostrarMarca={false} uso="fila" />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </Animada>
             ))}
             {grupos.length > op.grupos ? (
               <div className="mas">

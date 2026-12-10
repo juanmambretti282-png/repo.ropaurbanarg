@@ -2,7 +2,7 @@ import Link from 'next/link';
 import ProximoDrop from '@/components/ProximoDrop';
 import DropReciente from '@/components/DropReciente';
 import { cargarVista } from '@/lib/vista.mjs';
-import { dropsRecientes, proximosDrops, avisosSinFecha } from '@/lib/analisis.mjs';
+import { dropsRecientes, proximosDrops, avisosSinFecha, marcasUnaVez } from '@/lib/analisis.mjs';
 
 export const metadata = { title: 'Drops', description: 'Qué marcas argentinas están por lanzar un drop y cuáles acaban de sacar productos nuevos.' };
 
@@ -13,6 +13,11 @@ export default async function Drops({ params }) {
   const proximos = proximosDrops(d, { ahora, visibles });
   const sinFecha = avisosSinFecha(d, { ahora, visibles });
   const recientes = dropsRecientes(d.productos, d.marcaPorSlug, { ahora, dias: 14 });
+  const unicas = marcasUnaVez(
+    proximos.map((p) => p.marca.slug),
+    sinFecha.map((p) => p.marca.slug),
+    recientes.map((e) => e.marca.slug),
+  );
   const sueltos = dropsRecientes(d.productos, d.marcaPorSlug, { ahora, dias: 14, minimo: 1 }).filter((e) => e.cantidad < 3);
 
   return (
@@ -32,7 +37,7 @@ export default async function Drops({ params }) {
         {proximos.length ? (
           <ul className="lista-proximos">
             {proximos.map((p, i) => (
-              <ProximoDrop key={`${p.marca.slug}-${i}`} d={p} />
+              <ProximoDrop key={`${p.marca.slug}-${i}`} d={p} compartir={unicas.has(p.marca.slug)} />
             ))}
           </ul>
         ) : (
@@ -45,7 +50,7 @@ export default async function Drops({ params }) {
             </summary>
             <ul className="lista-proximos mt-3">
               {sinFecha.map((p, i) => (
-                <ProximoDrop key={`sf-${p.marca.slug}-${i}`} d={p} />
+                <ProximoDrop key={`sf-${p.marca.slug}-${i}`} d={p} compartir={unicas.has(p.marca.slug)} />
               ))}
             </ul>
           </details>
@@ -60,7 +65,7 @@ export default async function Drops({ params }) {
           </div>
         </div>
         {recientes.length ? (
-          recientes.map((e) => <DropReciente key={e.marca.slug} e={e} ahora={ahora} max={12} Titulo="h3" />)
+          recientes.map((e) => <DropReciente key={e.marca.slug} e={e} ahora={ahora} max={12} Titulo="h3" compartir={unicas.has(e.marca.slug)} />)
         ) : (
           <p className="suave">Todavía no hay drops detectados. Aparecen a partir de la segunda lectura de las tiendas.</p>
         )}

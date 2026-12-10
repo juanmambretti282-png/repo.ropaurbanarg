@@ -22,7 +22,7 @@ export default function Facetas({ id, titulo, opciones, elegido, armarUrl, despl
           const activo = o.id === elegido;
           return (
             <li key={o.id}>
-              <Link className={`chip chip-faceta ${activo ? 'chip-activo' : ''}`} href={armarUrl(activo ? '' : o.id)} aria-current={activo ? 'true' : undefined} scroll={false}>
+              <Link className={`chip chip-faceta ${activo ? 'chip-activo' : ''}`} href={armarUrl(activo ? '' : o.id)} aria-current={activo ? 'true' : undefined} scroll={false} transitionTypes={['filtro']}>
                 {o.hex ? <span className="muestra" style={{ background: o.hex }} aria-hidden="true" /> : null}
                 {o.nombre}
                 {activo ? (

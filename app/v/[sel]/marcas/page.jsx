@@ -3,6 +3,7 @@ import SelectorMarcas from '@/components/SelectorMarcas';
 import Estado from '@/components/Estado';
 import { cargarVista } from '@/lib/vista.mjs';
 import Hace from '@/components/Hace';
+import { NombreViaja } from '@/components/Viaja';
 import { NOMBRE_PLATAFORMA, numero } from '@/lib/formato.mjs';
 
 export const metadata = { title: 'Marcas', description: 'Elegí de qué marcas ver productos y mirá el estado de cada tienda.' };
@@ -64,7 +65,9 @@ export default async function Marcas({ params }) {
                 return (
                   <tr key={m.slug}>
                     <th scope="row">
-                      <Link href={`/marcas/${m.slug}`}>{m.nombre}</Link>
+                      <Link href={`/marcas/${m.slug}`}>
+                        <NombreViaja marca={m} />
+                      </Link>
                     </th>
                     <td>
                       <Estado r={r} />

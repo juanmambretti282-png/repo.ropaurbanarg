@@ -50,3 +50,16 @@ test('leerCookieVieja entiende el formato anterior', () => {
   assert.deepEqual(leerCookieVieja(''), []);
   assert.deepEqual(leerCookieVieja('%E0%A4%A'), ['%E0%A4%A']);
 });
+
+test('marcasUnaVez deja sólo las marcas que no se repiten en la página', async () => {
+  const { marcasUnaVez } = await import('../lib/analisis.mjs');
+  assert.deepEqual(marcasUnaVez(['a', 'b'], ['b', 'c'], ['d', 'd']), new Set(['a', 'c']));
+  assert.deepEqual(marcasUnaVez(), new Set());
+});
+
+test('variantes de foto: espacios y comas no rompen el srcset', async () => {
+  const { variantes } = await import('../lib/fotos.mjs');
+  const srcset = variantes('https://x.vteximg.com.br/arquivos/ids/1-600-auto/p_ Remera, blanca.jpg?v=1');
+  assert.ok(srcset);
+  for (const candidato of srcset.split(', ')) assert.match(candidato, /^\S+ \d+w$/);
+});

@@ -1762,3 +1762,78 @@ h1 .logo-marca {
 .campo-precio {
   width: 140px;
 }
+
+/* ── Transiciones entre páginas ─────────────────────────────────────────────
+   Las arma React (<ViewTransition>) con la API de transiciones de vista del navegador.
+   Se mueve sólo lo que tiene sentido seguir con la vista: el logo y el nombre de una marca que pasan a
+   su página (components/Viaja.jsx) y las tarjetas de Buscar al cambiar un filtro. El resto de la página
+   cambia en el acto, como antes. En navegadores sin soporte no pasa nada. */
+:root {
+  --vt-sale: 120ms;
+  --vt-entra: 200ms;
+  --vt-mueve: 320ms;
+  --vt-curva: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Lo que no tiene nombre no se anima y sigue respondiendo a clics durante la transición. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Logo de la marca: viaja y cambia de tamaño. */
+::view-transition-group(.vt-logo) {
+  animation-duration: var(--vt-mueve);
+  animation-timing-function: var(--vt-curva);
+}
+
+/* Nombre de la marca: se muestra ya en su tamaño final mientras viaja, para que el texto no se vea borroso. */
+.vt-nombre {
+  display: inline-block;
+}
+::view-transition-group(.vt-texto) {
+  animation-duration: var(--vt-mueve);
+  animation-timing-function: var(--vt-curva);
+}
+::view-transition-old(.vt-texto) {
+  display: none;
+}
+::view-transition-new(.vt-texto) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* Tarjetas de Buscar al filtrar: las que quedan se reacomodan, las que sobran se van y las nuevas aparecen. */
+::view-transition-group(.vt-mueve) {
+  animation-duration: var(--vt-mueve);
+  animation-timing-function: var(--vt-curva);
+}
+::view-transition-old(.vt-sale) {
+  animation: var(--vt-sale) ease-in both vt-aparece reverse;
+}
+::view-transition-new(.vt-entra) {
+  animation: var(--vt-entra) ease-out var(--vt-sale) both vt-aparece;
+}
+@keyframes vt-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

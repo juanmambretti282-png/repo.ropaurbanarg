@@ -7,7 +7,7 @@ import DropReciente from '@/components/DropReciente';
 import Ranking from '@/components/Ranking';
 import { cargarVista } from '@/lib/vista.mjs';
 import Hace from '@/components/Hace';
-import { dropsRecientes, productosNuevos, proximosDrops, rankingDescuentos, estadisticas, vitrina, variado } from '@/lib/analisis.mjs';
+import { dropsRecientes, productosNuevos, proximosDrops, rankingDescuentos, estadisticas, vitrina, variado, marcasUnaVez } from '@/lib/analisis.mjs';
 import { numero, precio } from '@/lib/formato.mjs';
 import { SITIO, BUSQUEDAS_FRECUENTES } from '@/lib/sitio.mjs';
 
@@ -18,6 +18,7 @@ export default async function Portada({ params }) {
   const st = estadisticas({ productos: d.productos, marcas: d.marcasVisibles, resumen: d.resumen }, ahora);
   const proximos = proximosDrops(d, { ahora, visibles }).slice(0, 5);
   const recientes = dropsRecientes(d.productos, d.marcaPorSlug, { ahora }).slice(0, 3);
+  const unicas = marcasUnaVez(proximos.map((p) => p.marca.slug), recientes.map((e) => e.marca.slug));
   const ranking = rankingDescuentos({ productos: d.productos, marcas: d.marcasVisibles, resumen: d.resumen }).slice(0, 5);
   const nuevos = variado(productosNuevos(d.productos, { ahora }).filter((p) => p.stock && p.img), 2).slice(0, 12);
   const destacados = vitrina(d.productos, { cantidad: 6, ahora });
@@ -111,7 +112,7 @@ export default async function Portada({ params }) {
               {proximos.length ? (
                 <ul className="lista-proximos">
                   {proximos.map((p, i) => (
-                    <ProximoDrop key={`${p.marca.slug}-${i}`} d={p} />
+                    <ProximoDrop key={`${p.marca.slug}-${i}`} d={p} compartir={unicas.has(p.marca.slug)} />
                   ))}
                 </ul>
               ) : (
@@ -129,7 +130,7 @@ export default async function Portada({ params }) {
                 <h3>Acaba de salir</h3>
               </div>
               {recientes.length ? (
-                recientes.map((e) => <DropReciente key={e.marca.slug} e={e} ahora={ahora} />)
+                recientes.map((e) => <DropReciente key={e.marca.slug} e={e} ahora={ahora} compartir={unicas.has(e.marca.slug)} />)
               ) : (
                 <p className="suave chico">
                   Todavía no hay drops detectados. El robot compara cada lectura con la anterior: un drop aparece acá cuando una marca suma 3 o más

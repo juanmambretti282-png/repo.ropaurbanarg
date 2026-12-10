@@ -117,4 +117,4 @@ de ancho máximo, con márgenes laterales de 16 px (celular), 24 px (tablet) y 4
   (Shopify, Tiendanube, VTEX y WordPress con Jetpack).
 - Íconos SVG propios, trazo de 1,5 px, en `currentColor`. Sólo para buscar, salir a otra tienda y
   elegir marcas. Nada de emojis ni flechas decorativas.
-- Movimiento: ninguno salvo el foco y el hover; se respeta `prefers-reduced-motion`.
+- Movimiento: el foco, el hover y dos transiciones entre vistas que siguen una acción: el logo y el nombre de una marca viajan a la cabecera de su página, y en Buscar las tarjetas se reacomodan al cambiar un filtro (320 ms, `--vt-curva`). Todo lo demás cambia en el acto. Se respeta `prefers-reduced-motion`; los detalles están en "Transiciones entre páginas" de `globals.css`.

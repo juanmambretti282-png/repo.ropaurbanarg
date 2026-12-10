@@ -1,26 +1,42 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { ORDENES } from '@/lib/ordenes.mjs';
 
 const OCULTOS = ['q', 'marca', 'cat', 'vista', 'corte', 'para', 'talle', 'tela', 'color', 'precio'];
 
-/** Orden, estilo de marca y stock. Se aplican solos al cambiar; sin JavaScript queda el botón "Aplicar". */
+/**
+ * Orden, estilo de marca y stock. Se aplican solos al cambiar, sin recargar la página (así las tarjetas se
+ * reacomodan con la animación de Buscar); sin JavaScript queda el botón "Aplicar" y el formulario común.
+ */
 export default function Filtros({ valores }) {
+  const router = useRouter();
   const form = useRef(null);
   const [js, setJs] = useState(false);
   useEffect(() => setJs(true), []);
+  // La página ya no se recarga: si otro enlace cambia estos filtros, el formulario se pone al día.
+  useEffect(() => {
+    const el = form.current?.elements;
+    if (!el) return;
+    el.orden.value = valores.orden;
+    el.segmento.value = valores.segmento || '';
+    el.oferta.checked = Boolean(valores.oferta);
+    el.sinStock.checked = Boolean(valores.sinStock);
+  }, [valores.orden, valores.segmento, valores.oferta, valores.sinStock]);
   const enviar = () => form.current?.requestSubmit();
-  // No mandamos campos vacíos para que la dirección quede limpia.
-  const limpiarVacios = (e) => {
-    for (const el of e.currentTarget.elements) {
-      if (el.name && el.value === '' && !el.disabled) {
-        el.disabled = true;
-        setTimeout(() => (el.disabled = false), 0);
-      }
+  const navegar = (e) => {
+    e.preventDefault();
+    // No mandamos campos vacíos ni el orden por defecto, para que la dirección quede limpia.
+    const params = new URLSearchParams();
+    for (const [k, v] of new FormData(e.currentTarget)) {
+      if (v === '' || (k === 'orden' && v === 'precio-asc')) continue;
+      params.append(k, v);
     }
+    const consulta = params.toString();
+    router.push(consulta ? `/buscar?${consulta}` : '/buscar', { scroll: false, transitionTypes: ['filtro'] });
   };
   return (
-    <form ref={form} action="/buscar" method="get" className="filtros" aria-label="Orden y stock" onSubmit={limpiarVacios}>
+    <form ref={form} action="/buscar" method="get" className="filtros" aria-label="Orden y stock" onSubmit={navegar}>
       {OCULTOS.map((k) => (valores[k] ? <input key={k} type="hidden" name={k} value={valores[k]} /> : null))}
       <label className="filtro">
         Ordenar
