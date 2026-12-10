@@ -1,15 +1,14 @@
 import Link from 'next/link';
 import ProximoDrop from '@/components/ProximoDrop';
 import DropReciente from '@/components/DropReciente';
-import { cargarDatos } from '@/lib/datos.mjs';
-import { datosVisibles } from '@/lib/seleccion.mjs';
+import { cargarVista } from '@/lib/vista.mjs';
 import { dropsRecientes, proximosDrops, avisosSinFecha } from '@/lib/analisis.mjs';
 
 export const metadata = { title: 'Drops', description: 'Qué marcas argentinas están por lanzar un drop y cuáles acaban de sacar productos nuevos.' };
 
-export default async function Drops() {
+export default async function Drops({ params }) {
   const ahora = Date.now();
-  const d = await datosVisibles(await cargarDatos());
+  const { d } = await cargarVista(params);
   const visibles = new Set(d.marcasVisibles.map((m) => m.slug));
   const proximos = proximosDrops(d, { ahora, visibles });
   const sinFecha = avisosSinFecha(d, { ahora, visibles });

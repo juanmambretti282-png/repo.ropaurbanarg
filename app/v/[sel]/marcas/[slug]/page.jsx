@@ -8,9 +8,16 @@ import Icono from '@/components/Icono';
 import { cargarDatos } from '@/lib/datos.mjs';
 import { proximosDrops } from '@/lib/analisis.mjs';
 import { NOMBRE_CATEGORIA } from '@/lib/prendas.mjs';
-import { hace, numero, NOMBRE_PLATAFORMA } from '@/lib/formato.mjs';
+import { numero, NOMBRE_PLATAFORMA } from '@/lib/formato.mjs';
+import Hace from '@/components/Hace';
 
 const DIA = 86400e3;
+
+// Las páginas de todas las marcas se arman al publicar (para la versión sin marcas ocultas).
+export async function generateStaticParams() {
+  const datos = await cargarDatos();
+  return datos.marcas.map((m) => ({ slug: m.slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -120,7 +127,7 @@ export default async function Marca({ params }) {
             </div>
             <div>
               <dt>Última lectura buena</dt>
-              <dd>{r?.ultimoOk ? hace(r.ultimoOk, ahora) : '–'}</dd>
+              <dd>{r?.ultimoOk ? <Hace fecha={r.ultimoOk} desde={ahora} /> : '–'}</dd>
             </div>
           </dl>
           {r?.error || r?.nota || marca.nota ? <p className="chico suave datos-marca-nota">{r?.error || r?.nota || marca.nota}</p> : null}

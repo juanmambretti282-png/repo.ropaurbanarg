@@ -1,9 +1,6 @@
 import '@fontsource-variable/host-grotesk';
 import './globals.css';
-import Encabezado from '@/components/Encabezado';
-import Pie from '@/components/Pie';
 import { cargarDatos } from '@/lib/datos.mjs';
-import { marcasOcultas } from '@/lib/seleccion.mjs';
 import { SITIO } from '@/lib/sitio.mjs';
 
 const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -35,24 +32,11 @@ export const viewport = {
   ],
 };
 
-export default async function Layout({ children }) {
-  const datos = await cargarDatos();
-  const ocultas = await marcasOcultas();
-  // Se cuentan las marcas que tienen productos cargados (no las que fallaron o venden sólo por Instagram).
-  const conProductos = datos.marcas.filter((m) => datos.conProductos.has(m.slug));
-  const visibles = conProductos.filter((m) => !ocultas.has(m.slug)).length;
+// El encabezado y el pie van en app/v/[sel]/layout.jsx, que conoce la selección de marcas.
+export default function Layout({ children }) {
   return (
     <html lang="es-AR">
-      <body>
-        <a className="saltar" href="#contenido">
-          Saltar al contenido
-        </a>
-        <Encabezado visibles={visibles} total={conProductos.length} />
-        <main id="contenido" tabIndex={-1}>
-          {children}
-        </main>
-        <Pie generado={datos.generado} />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

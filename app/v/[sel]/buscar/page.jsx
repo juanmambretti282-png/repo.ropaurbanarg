@@ -5,8 +5,7 @@ import Facetas from '@/components/Facetas';
 import PanelFiltros from '@/components/PanelFiltros';
 import Tarjeta from '@/components/Tarjeta';
 import LogoMarca from '@/components/LogoMarca';
-import { cargarDatos } from '@/lib/datos.mjs';
-import { datosVisibles } from '@/lib/seleccion.mjs';
+import { cargarVista } from '@/lib/vista.mjs';
 import { buscar, agruparPorMarca, mediana, marcaMencionada, FACETAS, RANGOS_PRECIO } from '@/lib/busqueda.mjs';
 import { ORDENES } from '@/lib/ordenes.mjs';
 import { NOMBRE_CATEGORIA, CATEGORIAS, CORTES, TELAS, COLORES, PARA } from '@/lib/prendas.mjs';
@@ -146,11 +145,10 @@ function Explorar({ productos }) {
   );
 }
 
-export default async function Buscar({ searchParams }) {
+export default async function Buscar({ params, searchParams }) {
   const op = leerOpciones(await searchParams);
   const ahora = Date.now();
-  const todos = await cargarDatos();
-  const d = await datosVisibles(todos);
+  const { datos: todos, d } = await cargarVista(params);
   const marcaFiltro = op.marca ? todos.marcaPorSlug.get(op.marca) : null;
   // Si pedís una marca puntual, la mostramos aunque la tengas oculta.
   const universo = marcaFiltro ? todos.productos.filter((p) => p.marca === op.marca) : d.productos;

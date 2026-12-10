@@ -1,21 +1,24 @@
-import Link from 'next/link';
-import Buscador from '@/components/Buscador';
+import Encabezado from '@/components/Encabezado';
+import Pie from '@/components/Pie';
+import NoEncontrada from '@/components/NoEncontrada';
+import { cargarDatos } from '@/lib/datos.mjs';
 
 export const metadata = { title: 'No encontramos esa página' };
 
-export default function NoEncontrada() {
+// Direcciones que no son de ninguna sección: no pasan por /v/<selección>, así que acá va el encabezado completo.
+export default async function NoEncontradaGlobal() {
+  const datos = await cargarDatos();
+  const total = datos.marcas.filter((m) => datos.conProductos.has(m.slug)).length;
   return (
-    <div className="contenedor cabeza-pagina">
-      <h1>Esta página no existe</h1>
-      <p>Puede que la marca haya cambiado de nombre o que el link esté mal escrito. Probá buscando la prenda:</p>
-      <div className="mt-5 ancho-texto">
-        <Buscador />
-      </div>
-      <p className="mt-5">
-        <Link className="link" href="/">
-          Volver a la portada
-        </Link>
-      </p>
-    </div>
+    <>
+      <a className="saltar" href="#contenido">
+        Saltar al contenido
+      </a>
+      <Encabezado visibles={total} total={total} />
+      <main id="contenido" tabIndex={-1}>
+        <NoEncontrada />
+      </main>
+      <Pie generado={datos.generado} ahora={Date.now()} />
+    </>
   );
 }

@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { SITIO } from '@/lib/sitio.mjs';
-import { hace, fechaHora } from '@/lib/formato.mjs';
+import Hace from './Hace';
+import { fechaHora } from '@/lib/formato.mjs';
 
-export default function Pie({ generado }) {
+export default function Pie({ generado, ahora }) {
   return (
     <footer className="pie">
       <div className="contenedor pie-fila">
@@ -14,7 +15,7 @@ export default function Pie({ generado }) {
           <p className="suave">
             {generado ? (
               <>
-                Última actualización: <time dateTime={generado}>{fechaHora(generado)}</time> ({hace(generado)}). Se actualiza
+                Última actualización: <time dateTime={generado}>{fechaHora(generado)}</time> (<Hace fecha={generado} desde={ahora} />). Se actualiza
                 todos los días a las {SITIO.horarios} (hora argentina).
               </>
             ) : (

@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import SelectorMarcas from '@/components/SelectorMarcas';
 import Estado from '@/components/Estado';
-import { cargarDatos } from '@/lib/datos.mjs';
-import { marcasOcultas } from '@/lib/seleccion.mjs';
-import { hace, NOMBRE_PLATAFORMA, numero } from '@/lib/formato.mjs';
+import { cargarVista } from '@/lib/vista.mjs';
+import Hace from '@/components/Hace';
+import { NOMBRE_PLATAFORMA, numero } from '@/lib/formato.mjs';
 
 export const metadata = { title: 'Marcas', description: 'Elegí de qué marcas ver productos y mirá el estado de cada tienda.' };
 
@@ -15,10 +15,9 @@ function claseEstado(r) {
   return { texto: 'No se pudo leer', clase: 'estado-error' };
 }
 
-export default async function Marcas() {
+export default async function Marcas({ params }) {
   const ahora = Date.now();
-  const datos = await cargarDatos();
-  const ocultas = await marcasOcultas();
+  const { datos, ocultas } = await cargarVista(params);
   const estados = {};
   for (const m of datos.marcas) {
     const r = datos.resumen.marcas?.[m.slug];
@@ -72,7 +71,7 @@ export default async function Marcas() {
                     </td>
                     <td className="num">{r ? numero(r.productos) : '–'}</td>
                     <td>{r?.plataforma ? NOMBRE_PLATAFORMA[r.plataforma] || r.plataforma : '–'}</td>
-                    <td>{r?.ultimoOk ? hace(r.ultimoOk, ahora) : '–'}</td>
+                    <td>{r?.ultimoOk ? <Hace fecha={r.ultimoOk} desde={ahora} /> : '–'}</td>
                     <td className="suave">{r?.error || r?.nota || (m.url ? '' : m.nota || 'Vende por Instagram')}</td>
                   </tr>
                 );

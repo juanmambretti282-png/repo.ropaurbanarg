@@ -1,9 +1,9 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { guardarSeleccion } from '@/lib/acciones.mjs';
 
-const COOKIE = 'vidriera_ocultas';
 const SEGMENTOS = [
   { id: 'urbano', nombre: 'Urbano y streetwear' },
   { id: 'clasico', nombre: 'Clásico, sastrería y campo' },
@@ -13,27 +13,26 @@ function normalizar(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-function guardar(ocultas) {
-  const valor = encodeURIComponent([...ocultas].join(','));
-  document.cookie = `${COOKIE}=${valor}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
-}
-
 /**
  * Lista de marcas con casillas. Lo que destildás deja de aparecer en búsquedas, drops y descuentos.
- * La elección se guarda en este navegador (cookie), sin cuentas ni contraseñas.
+ * La elección se guarda en este navegador (cookie), sin cuentas ni contraseñas. La guarda el servidor
+ * (lib/acciones.mjs) para que se descarten las páginas que el navegador ya tenía precargadas.
  */
 export default function SelectorMarcas({ marcas, ocultasIniciales, estados }) {
   const router = useRouter();
   const [ocultas, setOcultas] = useState(() => new Set(ocultasIniciales));
   const [filtro, setFiltro] = useState('');
   const [aviso, setAviso] = useState('');
+  const [, startTransition] = useTransition();
 
   const aplicar = (nuevas) => {
     setOcultas(nuevas);
-    guardar(nuevas);
     const vis = marcas.length - nuevas.size;
-    setAviso(`Guardado. Vas a ver ${vis} de ${marcas.length} marcas.`);
-    router.refresh();
+    startTransition(async () => {
+      await guardarSeleccion([...nuevas]);
+      setAviso(`Guardado. Vas a ver ${vis} de ${marcas.length} marcas.`);
+      router.refresh();
+    });
   };
   const alternar = (slug) => {
     const n = new Set(ocultas);

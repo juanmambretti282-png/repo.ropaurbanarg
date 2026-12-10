@@ -10,7 +10,8 @@ const LINKS = [
 ];
 
 export default function NavLinks({ etiqueta, className = '' }) {
-  const ruta = usePathname();
+  // Las páginas viven en /v/<selección>/...; al armarlas en el servidor la ruta trae ese prefijo.
+  const ruta = usePathname().replace(/^\/v\/[^/]+/, '') || '/';
   return (
     <nav className={`nav ${className}`} aria-label={etiqueta}>
       {LINKS.map((l) => (

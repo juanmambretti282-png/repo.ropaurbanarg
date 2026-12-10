@@ -12,7 +12,7 @@ en **GitHub Actions** 4 veces por día, sin base de datos ni claves.
 
 ## Qué hay en esta carpeta
 
-La web está en `app/` (las páginas), `components/` (las piezas que se repiten) y `lib/` (el buscador, los
+La web está en `app/` (las páginas, dentro de `app/v/[sel]/`; ver "Velocidad" más abajo), `components/` (las piezas que se repiten) y `lib/` (el buscador, los
 cálculos de drops y descuentos y el vocabulario de prendas). El robot está en `scraper/`: reconoce sola la
 plataforma de cada tienda (Tiendanube, Shopify, VTEX, WooCommerce u otra) y lee su catálogo. Los datos
 viven en `data/`: `marcas.json` es la lista de marcas que podés editar, `drops-manuales.json` es para
@@ -94,6 +94,19 @@ El mail de contacto para las marcas que aparece al pie de cada página está en 
 Si una tienda falla una vez, la página sigue mostrando sus productos de la lectura anterior durante 4
 días. Todo eso se ve en la página **Marcas**, en la tabla "Estado de cada tienda".
 
+### Velocidad
+
+Las páginas se arman al publicar y Vercel las guarda en su red, así que llegan sin pasar por el servidor.
+Cada hora se rehacen para que los plazos ("nuevo esta semana", drops que ya pasaron) no queden atrasados, y
+los textos como "hace 3 h" los calcula el navegador. La búsqueda con filtros se arma en el momento, en São
+Paulo (`regions` en `vercel.json`), que es la región de Vercel más cercana a la Argentina.
+
+Las marcas que cada persona oculta se guardan en la cookie `vidriera_sel` con un código corto.
+`next.config.mjs` lee esa cookie y sirve la versión que corresponde de cada página (`/v/<código>/...` por
+dentro; la dirección que se ve no cambia). Quien no ocultó nada recibe `/v/todas`, que es la que se arma al
+publicar; las otras combinaciones se arman la primera vez que alguien las pide y después también quedan
+guardadas. El código está explicado en `lib/seleccion.mjs`.
+
 ---
 
 ## Cómo se busca
@@ -136,6 +149,10 @@ Todo está en `data/marcas.json`. Cada marca tiene `slug` (identificador sin esp
 `nombre`, `segmento` (`urbano` o `clasico`), `url` (la tienda online, o `null` si vende sólo por
 Instagram) e `instagram` (opcional). Si el robot se equivoca de plataforma con alguna tienda, podés
 forzarla agregando `"plataforma": "tiendanube"` (o `shopify`, `vtex`, `woocommerce`).
+
+Agregá las marcas nuevas al final de la lista: el orden se usa para guardar qué marcas ocultó cada persona.
+Si sacás o reordenás una, a quien había ocultado marcas se le puede correr la selección y tendrá que
+elegirlas de nuevo en **Marcas**.
 
 A Danthon y Valley les falta el usuario de Instagram: si lo sabés, agregalo en el campo `instagram`.
 

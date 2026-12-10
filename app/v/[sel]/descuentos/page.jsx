@@ -1,16 +1,15 @@
 import Link from 'next/link';
 import Ranking from '@/components/Ranking';
 import Tarjeta from '@/components/Tarjeta';
-import { cargarDatos } from '@/lib/datos.mjs';
-import { datosVisibles } from '@/lib/seleccion.mjs';
+import { cargarVista } from '@/lib/vista.mjs';
 import { rankingDescuentos } from '@/lib/analisis.mjs';
 import { sinRepetidos } from '@/lib/nombres.mjs';
 
 export const metadata = { title: 'Descuentos', description: 'Ranking de marcas argentinas con los descuentos más llamativos y las rebajas más grandes del día.' };
 
-export default async function Descuentos() {
+export default async function Descuentos({ params }) {
   const ahora = Date.now();
-  const d = await datosVisibles(await cargarDatos());
+  const { d } = await cargarVista(params);
   const filas = rankingDescuentos({ productos: d.productos, marcas: d.marcasVisibles, resumen: d.resumen });
   const grandes = sinRepetidos(d.productos.filter((p) => p.stock && p.desc > 0).sort((a, b) => b.desc - a.desc || a.precio - b.precio)).slice(0, 48);
 

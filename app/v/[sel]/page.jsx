@@ -5,15 +5,15 @@ import Foto from '@/components/Foto';
 import ProximoDrop from '@/components/ProximoDrop';
 import DropReciente from '@/components/DropReciente';
 import Ranking from '@/components/Ranking';
-import { cargarDatos } from '@/lib/datos.mjs';
-import { datosVisibles } from '@/lib/seleccion.mjs';
+import { cargarVista } from '@/lib/vista.mjs';
+import Hace from '@/components/Hace';
 import { dropsRecientes, productosNuevos, proximosDrops, rankingDescuentos, estadisticas, vitrina, variado } from '@/lib/analisis.mjs';
-import { hace, numero, precio } from '@/lib/formato.mjs';
+import { numero, precio } from '@/lib/formato.mjs';
 import { SITIO, BUSQUEDAS_FRECUENTES } from '@/lib/sitio.mjs';
 
-export default async function Portada() {
+export default async function Portada({ params }) {
   const ahora = Date.now();
-  const d = await datosVisibles(await cargarDatos());
+  const { d } = await cargarVista(params);
   const visibles = new Set(d.marcasVisibles.map((m) => m.slug));
   const st = estadisticas({ productos: d.productos, marcas: d.marcasVisibles, resumen: d.resumen }, ahora);
   const proximos = proximosDrops(d, { ahora, visibles }).slice(0, 5);
@@ -56,7 +56,7 @@ export default async function Portada() {
               .{d.generado ? (
                 <>
                   {' '}
-                  Actualizado <time dateTime={d.generado}>{hace(d.generado, ahora)}</time>.
+                  Actualizado <time dateTime={d.generado}><Hace fecha={d.generado} desde={ahora} /></time>.
                 </>
               ) : null}
             </p>
