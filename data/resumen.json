@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-10T05:53:23.550Z",
- "duracionSegundos": 622,
+ "generado": "2026-12-10T13:57:38.819Z",
+ "duracionSegundos": 611,
  "marcas": {
   "bullbenny": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.bullbenny.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/008/089/themes/common/logo-207632010-1756993863-44e4d67ba8d8e9a78f954bb1c02b72e31756993863.ico?0",
-   "productos": 190,
+   "productos": 189,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -25,16 +25,16 @@
      "texto": "12 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 43.6
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 34.6
   },
   "samples-studios": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://samples.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/001/759/686/themes/common/logo-1850026043-1741632898-36ef842852f78c8ba1b9248a65fb57ab1741632898.ico?0",
-   "productos": 290,
+   "productos": 156,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -80,9 +80,9 @@
      "texto": "40% OFF PAGANDO CON TRANSFERENCIA LUNES, MARTES Y MIÉRCOLES"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 51.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 34.2
   },
   "bomba-project": {
    "estado": "ok",
@@ -114,9 +114,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 79.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 69.9
   },
   "rotten-future": {
    "estado": "ok",
@@ -152,9 +152,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 59.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 60
   },
   "king-of-the-kongo": {
    "estado": "ok",
@@ -182,9 +182,9 @@
      "texto": "9 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 60.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 54.6
   },
   "notte-clothing": {
    "estado": "ok",
@@ -207,9 +207,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 30
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 32.5
   },
   "shaka": {
    "estado": "ok",
@@ -237,9 +237,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 83.2
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 76.2
   },
   "vete-al-diablo": {
    "estado": "ok",
@@ -258,9 +258,9 @@
      "texto": "BLACK FRIDAY hasta 60%OFF · Shop the look"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 23.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 23.9
   },
   "vcp-concept": {
    "estado": "ok",
@@ -288,16 +288,16 @@
      "texto": "Suscribite y recibí por mail un código de 5% OFF para tu próxima compra."
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 4.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 3.5
   },
   "47-street": {
    "estado": "ok",
    "plataforma": "vtex",
    "url": "https://www.47street.com.ar",
    "icono": "https://street47.vteximg.com.br/arquivos/47ST2412.png",
-   "productos": 592,
+   "productos": 593,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -318,9 +318,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 16.4
   },
   "ay-not-dead": {
    "estado": "ok",
@@ -338,9 +338,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 20.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 25.3
   },
   "fl-indumentaria": {
    "estado": "ok",
@@ -372,9 +372,9 @@
      "texto": "Winter Sale hasta 50% OFF + 20% OFF por transferencia Envío gratis superando $180.000…"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 47.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 45.9
   },
   "freres": {
    "estado": "ok",
@@ -407,8 +407,8 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 1.8
   },
   "bruder": {
@@ -424,7 +424,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 3.6
   },
   "dropba": {
@@ -438,9 +438,9 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 3.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 3.5
   },
   "helena-hustlers": {
    "estado": "error",
@@ -455,8 +455,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.9
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "lost-and-found": {
    "estado": "ok",
@@ -488,9 +488,9 @@
     }
    ],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 5.8
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 10.6
   },
   "negro-oscuro": {
    "estado": "ok",
@@ -518,9 +518,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 57.2
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 60.5
   },
   "steez": {
    "estado": "ok",
@@ -543,9 +543,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 8.9
   },
   "tussy": {
    "estado": "ok",
@@ -558,24 +558,25 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 22.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 23.9
   },
   "vancouver": {
-   "estado": "ok",
+   "estado": "bloqueado",
    "plataforma": "woocommerce",
    "url": "https://vancouverjeans.com",
    "icono": "https://vancouverjeans.com/wp-content/uploads/2025/06/cropped-Favicon-512x512-1-180x180.png",
    "productos": 184,
-   "datosAnteriores": false,
-   "error": null,
+   "datosAnteriores": true,
+   "error": "La tienda muestra una verificación anti-robots: no deja leer su catálogo de forma automática.",
    "nota": null,
+   "titulo": "Un momento…",
    "senales": [],
    "promos": [],
    "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 8.2
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 0.9
   },
   "oversity": {
    "estado": "ok",
@@ -608,16 +609,16 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 6.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 14.6
   },
   "byron-streetwear": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://byronstreetwear.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/002/424/458/themes/common/logo-968887382835696214-1795909674-e0554768091695fc50df907bc207f3c11795909674.ico?0",
-   "productos": 60,
+   "productos": 69,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -649,9 +650,9 @@
      "texto": "10% OFF en tu primera compra · Dejá tu mail y enterate…"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 36.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 40.3
   },
   "downtown": {
    "estado": "ok",
@@ -674,9 +675,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 21.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 19.3
   },
   "lamarca-streetwear": {
    "estado": "ok",
@@ -694,9 +695,9 @@
     }
    ],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 22.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 20.1
   },
   "twohip": {
    "estado": "ok",
@@ -714,9 +715,9 @@
     }
    ],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 22.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 15
   },
   "deserve-urban": {
    "estado": "sin-tienda",
@@ -731,7 +732,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": null
   },
   "danthon": {
@@ -747,7 +748,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": null
   },
   "lumier": {
@@ -763,7 +764,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": null
   },
   "valley": {
@@ -779,7 +780,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": null
   },
   "urban-sport-streetwear": {
@@ -787,58 +788,47 @@
    "plataforma": "tiendanube",
    "url": "https://www.urbansportstreetwear.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/001/296/038/themes/common/logo-5181405921151897196-1778549259-f8d339f3e8a6fc15ca07c1785761565c1778549260.ico?0",
-   "productos": 48,
+   "productos": 64,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 17.6
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 25.9
   },
   "mau-streetwear": {
-   "estado": "ok",
+   "estado": "error",
    "plataforma": "woocommerce",
-   "url": "https://maustreetwear.com",
+   "url": "https://maustreetwear.com/",
    "icono": "https://maustreetwear.com/wp-content/uploads/2023/06/cropped-logo-mau-streetwear-180x180.png",
    "productos": 24,
-   "datosAnteriores": false,
-   "error": null,
+   "datosAnteriores": true,
+   "error": "la tienda no responde (ETIMEDOUT)",
    "nota": null,
-   "senales": [
-    {
-     "tipo": "anuncio",
-     "texto": "Nueva Colección · REMERAS OVERSIZE",
-     "fecha": null,
-     "aproximada": false
-    }
-   ],
+   "titulo": null,
+   "senales": [],
    "promos": [],
    "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 1.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 16.9
   },
   "burzaco-ind": {
-   "estado": "ok",
+   "estado": "error",
    "plataforma": "woocommerce",
-   "url": "https://burzacoind.com.ar",
+   "url": "https://www.burzacoind.com.ar/",
    "icono": "https://burzacoind.com.ar/wp-content/uploads/2026/02/cropped-FAV-180x180.png",
    "productos": 248,
-   "datosAnteriores": false,
-   "error": null,
+   "datosAnteriores": true,
+   "error": "la tienda no responde (ETIMEDOUT)",
    "nota": null,
+   "titulo": null,
    "senales": [],
-   "promos": [
-    {
-     "tipo": "general",
-     "porcentaje": 50,
-     "texto": "Summer Sale, 2x1 y prendas en sale. Se combinan dentro de cada promo."
-    }
-   ],
+   "promos": [],
    "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.4
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 16.2
   },
   "tienda-cry": {
    "estado": "ok",
@@ -866,9 +856,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 15.7
   },
   "complot": {
    "estado": "error",
@@ -888,8 +878,8 @@
     }
    ],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 7
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 7.4
   },
   "kosiuko": {
    "estado": "error",
@@ -914,8 +904,8 @@
     }
    ],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 8.2
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 38
   },
   "revolver": {
    "estado": "ok",
@@ -928,9 +918,9 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 2.3
   },
   "bensimon": {
    "estado": "ok",
@@ -957,45 +947,40 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 38.6
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 34.9
   },
   "bolivia": {
-   "estado": "error",
+   "estado": "bloqueado",
    "plataforma": "otra",
    "url": "https://boliviauniverso.com",
    "icono": "https://boliviauniverso.com/images/front-end/og/icon.png",
    "productos": 0,
    "datosAnteriores": false,
-   "error": "No encontré productos en el sitemap de la tienda",
+   "error": "La tienda muestra una verificación anti-robots: no deja leer su catálogo de forma automática.",
    "nota": null,
-   "titulo": "Bolivia - Divina",
+   "titulo": "Un momento…",
    "senales": [],
-   "promos": [
-    {
-     "tipo": "cuotas",
-     "texto": "6 cuotas sin interés"
-    }
-   ],
+   "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.1
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 1.2
   },
   "cristobal-colon": {
    "estado": "ok",
    "plataforma": "woocommerce",
    "url": "https://www.cristobalcolon.com",
    "icono": "https://media.cristobalcolon.com/wp-content/uploads/2024/08/05172326/cropped-cristobalcolon-ico-180x180.png",
-   "productos": 597,
+   "productos": 600,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 14.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 15.8
   },
   "narrow": {
    "estado": "error",
@@ -1010,8 +995,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 121.5
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 12
   },
   "taverniti": {
    "estado": "ok",
@@ -1029,16 +1014,16 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 31.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 36.7
   },
   "batuk": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.batuk.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/006/301/693/themes/common/logo-1922430821-1750966027-2ed76f9f0efab9dbfc4e243bcf1214bd1750966027.ico?0",
-   "productos": 330,
+   "productos": 331,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -1064,25 +1049,25 @@
      "texto": "Obtené un 10% off en tu primera compra con el código BATUK10"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 82.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 81.9
   },
   "mistico": {
    "estado": "error",
    "plataforma": "otra",
-   "url": "https://mistico.com.ar",
+   "url": "https://mistico.com.ar/",
    "icono": "https://mistico.com.ar/img/logo.png",
    "productos": 0,
    "datosAnteriores": false,
-   "error": "No encontré productos en el sitemap de la tienda",
+   "error": "la tienda no responde (UND_ERR_CONNECT_TIMEOUT)",
    "nota": null,
-   "titulo": "Místico Artesanías | Kits creativos listos para disfrutar",
+   "titulo": null,
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.4
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 140.2
   },
   "uncut": {
    "estado": "error",
@@ -1097,8 +1082,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 16.5
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "harvey-willys": {
    "estado": "ok",
@@ -1121,9 +1106,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 80.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 84.5
   },
   "undefined": {
    "estado": "error",
@@ -1138,8 +1123,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 18.7
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 20.4
   },
   "kostume": {
    "estado": "error",
@@ -1154,8 +1139,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.4
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11
   },
   "velasco": {
    "estado": "error",
@@ -1170,8 +1155,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "situat": {
    "estado": "error",
@@ -1186,8 +1171,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "demo": {
    "estado": "error",
@@ -1202,15 +1187,15 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 5.9
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 5.7
   },
   "la-martina": {
    "estado": "ok",
    "plataforma": "vtex",
    "url": "https://www.lamartina.com.ar",
    "icono": "https://lamartina.vtexassets.com/assets/vtex.file-manager-graphql/images/8e4b7dd5-3c52-4002-a939-62c8ef0852e2___71533afcd361142df8199e513302525f.png",
-   "productos": 600,
+   "productos": 200,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -1221,16 +1206,16 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 13.9
   },
   "etiqueta-negra": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.etiquetanegra.us",
    "icono": "https://acdn-us.mitiendanube.com/stores/006/873/416/themes/common/logo-8462336766608100053-1770043279-d37ab99b345ec5960a937dc5f57d34ce1770043279.ico?0",
-   "productos": 596,
+   "productos": 372,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -1246,9 +1231,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 40.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 25.6
   },
   "bowen": {
    "estado": "ok",
@@ -1266,19 +1251,19 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 83.8
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 88.5
   },
   "key-biscayne": {
    "estado": "ok",
-   "plataforma": "vtex",
+   "plataforma": "tiendanube",
    "url": "https://www.keybiscayne.com.ar",
-   "icono": "https://www.keybiscayne.com.ar/arquivos/keybiscaynear-favicon.ico",
-   "productos": 597,
+   "icono": "https://dcdn-us.mitiendanube.com/stores/008/381/722/themes/common/logo-3902322801735828719-1792083479-23aea6d2a8d2c41b8ed34131101983681792083479.ico?0",
+   "productos": 480,
    "datosAnteriores": false,
    "error": null,
-   "nota": null,
+   "nota": "480 productos aparecieron de golpe: se tomaron como catálogo que antes no se leía, no como drop.",
    "senales": [],
    "promos": [
     {
@@ -1286,9 +1271,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 83.6
   },
   "herencia-argentina": {
    "estado": "error",
@@ -1308,15 +1293,15 @@
     }
    ],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 14.4
   },
   "devre": {
    "estado": "ok",
    "plataforma": "magento",
    "url": "https://www.devre.la",
    "icono": "https://www.devre.la/media/favicon/stores/1/unnamedfavicon.jpg",
-   "productos": 419,
+   "productos": 479,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -1332,9 +1317,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 68.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 162
   },
   "brooksfield": {
    "estado": "error",
@@ -1359,7 +1344,7 @@
     }
    ],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 6.9
   },
   "cardon": {
@@ -1383,9 +1368,9 @@
      "texto": "Suscribite para recibir nuestras novedades y obtené un 10% OFF en tu primera compra"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 79.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 80.4
   },
   "la-argentina": {
    "estado": "ok",
@@ -1408,9 +1393,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 58.8
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 54.8
   },
   "britches": {
    "estado": "ok",
@@ -1438,9 +1423,9 @@
      "texto": "10% OFF en tu primera compra · Suscribiéndote a nuestro Newsletter"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 42
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 43.6
   },
   "prototype": {
    "estado": "ok",
@@ -1463,9 +1448,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 52.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 51.8
   },
   "varonil-sastreria": {
    "estado": "ok",
@@ -1493,9 +1478,9 @@
      "texto": "¡10% OFF en tu primera compra! Suscribite a nuestro newsletter y recibí un 10% OFF en tu primera compra."
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 23.6
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 19.3
   },
   "john-nicols": {
    "estado": "error",
@@ -1510,31 +1495,31 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.6
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.1
   },
   "la-restinga": {
    "estado": "error",
    "plataforma": "otra",
-   "url": "https://www.larestinga.com",
+   "url": "https://www.larestinga.com/",
    "icono": "https://www.larestinga.com/favicon.png",
    "productos": 0,
    "datosAnteriores": false,
-   "error": "No encontré productos en el sitemap de la tienda",
+   "error": "la tienda no responde (UND_ERR_CONNECT_TIMEOUT)",
    "nota": null,
-   "titulo": "La Restinga",
+   "titulo": null,
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.7
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 138.2
   },
   "macowens": {
    "estado": "ok",
    "plataforma": "magento",
    "url": "https://www.macowens.com.ar",
    "icono": "https://www.macowens.com.ar/media/favicon/stores/3/Logo_Maco_3.png",
-   "productos": 416,
+   "productos": 476,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -1555,9 +1540,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 114.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 129.4
   },
   "equus": {
    "estado": "ok",
@@ -1575,66 +1560,56 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 16.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 23.8
   },
   "sastreria-gonzalez": {
    "estado": "ok",
    "plataforma": "otra",
    "url": "https://gnzgonzalez.com",
    "icono": null,
-   "productos": 187,
+   "productos": 189,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 60.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 59.4
   },
   "toche": {
-   "estado": "ok",
+   "estado": "error",
    "plataforma": "woocommerce",
-   "url": "https://toche.com.ar",
+   "url": "https://toche.com.ar/",
    "icono": "https://toche.com.ar/wp-content/uploads/2024/08/cropped-pictograma-toche-circulo-1-180x180.png",
    "productos": 597,
-   "datosAnteriores": false,
-   "error": null,
+   "datosAnteriores": true,
+   "error": "la tienda no responde (ETIMEDOUT)",
    "nota": null,
+   "titulo": null,
    "senales": [],
    "promos": [],
    "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 19.3
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 13.9
   },
   "olegario": {
    "estado": "error",
    "plataforma": "otra",
-   "url": "https://olegariohombre.com.ar",
+   "url": "https://olegariohombre.com.ar/",
    "icono": "https://olegariohombre.com.ar/assets/apple-touch-icon-9nP5bPGx.png",
    "productos": 0,
    "datosAnteriores": false,
-   "error": "No encontré productos en el sitemap de la tienda",
+   "error": "la tienda no responde (ETIMEDOUT)",
    "nota": null,
-   "titulo": "Olegario | Sastrería & Ropa de Hombre en Belgrano",
+   "titulo": null,
    "senales": [],
-   "promos": [
-    {
-     "tipo": "general",
-     "porcentaje": 10,
-     "texto": "Obtener 10% OFF · ** Envíos express válidos para CABA, GBA, Pilar, Escobar, La Plata y alrededores."
-    },
-    {
-     "tipo": "bienvenida",
-     "porcentaje": 10,
-     "texto": "Suscribite a nuestro newsletter y recibí un cupón del 10% OFF para tu próxima compra física u online en Olegario."
-    }
-   ],
+   "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.3
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 16.2
   },
   "rochas": {
    "estado": "error",
@@ -1649,8 +1624,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 15.6
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "giesso": {
    "estado": "ok",
@@ -1668,9 +1643,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 38.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 34.7
   },
   "mancini": {
    "estado": "error",
@@ -1685,7 +1660,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 10.2
   },
   "garcon-garcia": {
@@ -1716,9 +1691,9 @@
      "texto": "9 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 13.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 14.9
   },
   "original-penguin": {
    "estado": "error",
@@ -1733,8 +1708,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 10.9
   },
   "kevingston": {
    "estado": "error",
@@ -1746,13 +1721,7 @@
    "error": "Las páginas de producto no tienen datos legibles (precio y nombre)",
    "nota": null,
    "titulo": "Kevingston | Tienda Online | Tres generaciones, una pasión.",
-   "senales": [
-    {
-     "tipo": "cuenta-regresiva",
-     "texto": "Hay una cuenta regresiva en la portada de la tienda.",
-     "fecha": "2026-12-10T12:01:00.000Z"
-    }
-   ],
+   "senales": [],
    "promos": [
     {
      "tipo": "general",
@@ -1776,15 +1745,15 @@
     }
    ],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 60.9
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 61.7
   },
   "legacy": {
    "estado": "ok",
    "plataforma": "vtex",
    "url": "https://www.legacy.com.ar",
    "icono": "https://www.legacy.com.ar/arquivos/favicon-legacy.png",
-   "productos": 199,
+   "productos": 200,
    "datosAnteriores": false,
    "error": null,
    "nota": "El lector de vtex falló (vtex: robots.txt no permite leer /api/catalog_system/pub/products/search); se usó el lector genérico.",
@@ -1795,9 +1764,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 84
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 111
   },
   "airborn": {
    "estado": "ok",
@@ -1815,9 +1784,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 24.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 20.4
   },
   "old-bridge": {
    "estado": "ok",
@@ -1835,16 +1804,16 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 28.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 25.7
   },
   "el-burgues": {
    "estado": "ok",
    "plataforma": "magento",
    "url": "https://burgues.com",
    "icono": "https://burgues.com/media/favicon/stores/1/32_1__1_.png",
-   "productos": 388,
+   "productos": 440,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -1870,9 +1839,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 56.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 55.9
   },
   "perramus": {
    "estado": "ok",
@@ -1890,9 +1859,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 59.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 53
   },
   "bross": {
    "estado": "ok",
@@ -1912,25 +1881,25 @@
     }
    ],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 33.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 33.5
   },
   "mantra": {
-   "estado": "bloqueado",
-   "plataforma": null,
-   "url": "https://www.mantra.com.ar/",
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://www.mantra.com.ar",
    "icono": null,
    "productos": 0,
    "datosAnteriores": false,
-   "error": "La tienda no permite robots (robots.txt no permite leer /).",
+   "error": "No encontré productos en el sitemap de la tienda",
    "nota": null,
    "titulo": null,
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 5.5
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 9.6
   },
   "dufour": {
    "estado": "error",
@@ -1945,8 +1914,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 51.6
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 203.9
   },
   "tascani": {
    "estado": "error",
@@ -1961,31 +1930,31 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.6
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 13.4
   },
   "felix": {
-   "estado": "error",
+   "estado": "bloqueado",
    "plataforma": "wordpress",
    "url": "https://felix.com.ar",
    "icono": null,
    "productos": 0,
    "datosAnteriores": false,
-   "error": "No encontré productos en el sitemap de la tienda",
+   "error": "La tienda muestra una verificación anti-robots: no deja leer su catálogo de forma automática.",
    "nota": null,
-   "titulo": "Dattatec le informa que su cuenta de hosting ha sido creada en forma exitosa",
+   "titulo": "Un momento…",
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 3.3
   },
   "mistral": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.mistral.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/001/369/862/themes/common/logo-1163867131-1601909930-b3fe86b12c65c3740fb53226b75470c11601909930.ico?0",
-   "productos": 432,
+   "productos": 431,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -2011,9 +1980,9 @@
      "texto": "Te regalamos un 5% Off en tu primera compra"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 69.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 61.7
   },
   "stone": {
    "estado": "error",
@@ -2028,15 +1997,15 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 15.7
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "el-don": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.eldon.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/004/075/921/themes/common/logo-2408506997262718394-1773946058-821eb5a26127c3b9d109ffaba95477b31773946058.ico?0",
-   "productos": 301,
+   "productos": 299,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -2057,9 +2026,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 34.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 28.3
   },
   "huapi": {
    "estado": "ok",
@@ -2082,9 +2051,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 43.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 37.7
   },
   "montagne": {
    "estado": "error",
@@ -2114,8 +2083,8 @@
     }
    ],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.1
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 10
   },
   "ansilta": {
    "estado": "ok",
@@ -2128,25 +2097,25 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 4.2
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 4.1
   },
   "pampero": {
-   "estado": "bloqueado",
-   "plataforma": null,
-   "url": "https://www.pampero.com.ar/",
+   "estado": "error",
+   "plataforma": "otra",
+   "url": "https://www.pampero.com.ar",
    "icono": null,
    "productos": 0,
    "datosAnteriores": false,
-   "error": "La tienda no permite robots (robots.txt no permite leer /).",
+   "error": "No encontré productos en el sitemap de la tienda",
    "nota": null,
    "titulo": null,
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 2.4
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 9.7
   },
   "ombu": {
    "estado": "error",
@@ -2161,8 +2130,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 249.6
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 246.2
   },
   "la-dolfina": {
    "estado": "error",
@@ -2177,8 +2146,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 58.9
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 58.4
   },
   "el-boyero": {
    "estado": "error",
@@ -2193,7 +2162,7 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 2.5
   },
   "arandu": {
@@ -2207,9 +2176,9 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 20.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 25.3
   },
   "nativo": {
    "estado": "error",
@@ -2224,8 +2193,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 15.3
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.7
   },
   "fiume": {
    "estado": "ok",
@@ -2248,9 +2217,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 2.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 2.2
   },
   "basso": {
    "estado": "error",
@@ -2265,8 +2234,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 10.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 10.5
   },
   "bachino": {
    "estado": "cerrada",
@@ -2286,7 +2255,7 @@
    ],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 1.6
   },
   "monogram": {
@@ -2300,9 +2269,9 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 8.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 8.3
   },
   "nativ": {
    "estado": "error",
@@ -2317,8 +2286,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 15.8
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.7
   },
   "azzaro": {
    "estado": "error",
@@ -2333,8 +2302,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 49.4
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 129.4
   },
   "canterbury": {
    "estado": "error",
@@ -2349,8 +2318,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 16.1
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.5
   },
   "new-man": {
    "estado": "error",
@@ -2372,8 +2341,8 @@
    ],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.2
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 11.7
   },
   "elemental": {
    "estado": "ok",
@@ -2400,9 +2369,9 @@
      "texto": "Black Friday Elemental · $99.950,00"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 2.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 1.8
   },
   "porto-bs-as": {
    "estado": "ok",
@@ -2421,16 +2390,16 @@
      "texto": "30% OFF · Abonando en efectivo"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 19.8
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 17.8
   },
   "white-shark": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.wshark.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/005/644/567/themes/common/logo-1115942604-1759299009-6affce41be0e8b250d414812f3f2df971759299009.ico?0",
-   "productos": 48,
+   "productos": 84,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -2446,9 +2415,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 13.8
   },
   "mnml-dept": {
    "estado": "ok",
@@ -2471,9 +2440,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 8.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 4.9
   },
   "animal": {
    "estado": "ok",
@@ -2496,9 +2465,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 49.8
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 39.7
   },
   "midway": {
    "estado": "ok",
@@ -2519,16 +2488,16 @@
     {
      "tipo": "medio-de-pago",
      "porcentaje": 10,
-     "texto": "…$120.000 - ENVÍOS GRATIS A PARTIR DE $150.000 - 10% EXTRA CON TRANSFERENCIA"
+     "texto": "…$120.000 - ENVÍOS GRATIS A PARTIR DE $150.000 - 10% EXTRA CON TRANSFERENCIA - COMPRÁ ANTES DE LAS 13HS Y RECIBILO HOY EN CABA O AMBA"
     },
     {
      "tipo": "cuotas",
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 41.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 56.8
   },
   "not-fancy": {
    "estado": "ok",
@@ -2568,16 +2537,16 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 19.6
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 17.7
   },
   "b11": {
    "estado": "ok",
    "plataforma": "tiendanube",
    "url": "https://www.b11indumentaria.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/004/818/350/themes/common/logo-148548390249301447-1789425734-81831f242aa2f27a71d7bee65e70256b1789425735.ico?0",
-   "productos": 352,
+   "productos": 351,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -2593,9 +2562,9 @@
      "texto": "9 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 36.1
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 44.5
   },
   "village-polo-club": {
    "estado": "ok",
@@ -2617,8 +2586,8 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
    "duracion": 21.9
   },
   "xl-extra-large": {
@@ -2632,9 +2601,9 @@
    "nota": null,
    "senales": [],
    "promos": [],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 12.4
   },
   "jean-cartier": {
    "estado": "error",
@@ -2649,8 +2618,8 @@
    "senales": [],
    "promos": [],
    "ultimoOk": null,
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11.7
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 9.8
   },
   "damelo-siempre": {
    "estado": "ok",
@@ -2678,9 +2647,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 5.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 5.8
   },
   "suns-indumentaria": {
    "estado": "ok",
@@ -2707,9 +2676,9 @@
      "texto": "HASTA EL LUNES 30 ENVÍO GRATIS DESDE $99.500 CABA Y GBA: ENTREGA EXPRESS EN MOTO BLACK FRIDAY: HASTA 50% OFF"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 4.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 6.4
   },
   "bastard": {
    "estado": "ok",
@@ -2737,9 +2706,9 @@
      "texto": "10% OFF en tu primera compra · Suscribite y recibí tu…"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 11
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 15
   },
   "le-france": {
    "estado": "ok",
@@ -2767,9 +2736,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 9.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 17.2
   },
   "trend-is-dead": {
    "estado": "ok",
@@ -2787,9 +2756,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 10.3
   },
   "vulk-clothing": {
    "estado": "ok",
@@ -2807,9 +2776,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 2.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 1.8
   },
   "casaclan": {
    "estado": "ok",
@@ -2848,16 +2817,16 @@
      "texto": "10% OFF pagando con transferencia"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 5.3
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 10.2
   },
   "hypestyle": {
    "estado": "ok",
    "plataforma": "wordpress",
    "url": "https://www.hypestyle.com.ar",
    "icono": "https://www.hypestyle.com.ar/favicon.ico",
-   "productos": 60,
+   "productos": 120,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -2888,16 +2857,16 @@
      "texto": "BLACK FRIDAY. Live now. Precios especiales, 4 Regular a elección…"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 57.6
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 56.7
   },
   "blunder": {
    "estado": "ok",
    "plataforma": "tiendanube",
-   "url": "https://www.blunder.com.ar",
+   "url": "https://blunder.com.ar",
    "icono": "https://acdn-us.mitiendanube.com/stores/002/042/232/themes/common/logo-294292385-1758120646-1f80a73e01cda21e8c17318ebfc34cf41758120646.ico?0",
-   "productos": 189,
+   "productos": 185,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
@@ -2918,9 +2887,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 52.2
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 21.9
   },
   "desert": {
    "estado": "ok",
@@ -2948,25 +2917,20 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 68.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 28.9
   },
   "la-creme": {
    "estado": "ok",
    "plataforma": "tiendanube",
-   "url": "https://lacremearg.com",
+   "url": "https://www.lacremearg.com",
    "icono": "https://acdn-us.mitiendanube.com/stores/001/816/590/themes/common/logo-1074100553-1729469839-941d4bdf9f4bed18512f54f288dfc7b01729469839.ico?0",
-   "productos": 220,
+   "productos": 35,
    "datosAnteriores": false,
    "error": null,
    "nota": null,
-   "senales": [
-    {
-     "tipo": "preventa",
-     "texto": "4 productos en preventa en la tienda."
-    }
-   ],
+   "senales": [],
    "promos": [
     {
      "tipo": "general",
@@ -2988,9 +2952,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 48.7
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 12.8
   },
   "cool-blend": {
    "estado": "ok",
@@ -3023,9 +2987,9 @@
      "texto": "3 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 4.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 8.4
   },
   "castleblack": {
    "estado": "ok",
@@ -3053,9 +3017,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 21.5
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 7.7
   },
   "a-7": {
    "estado": "ok",
@@ -3073,9 +3037,9 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 13.4
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 9.2
   },
   "mystic-studios": {
    "estado": "ok",
@@ -3098,10 +3062,10 @@
      "texto": "6 cuotas sin interés"
     }
    ],
-   "ultimoOk": "2026-12-10T05:53:23.550Z",
-   "intento": "2026-12-10T05:53:23.550Z",
-   "duracion": 12.9
+   "ultimoOk": "2026-12-10T13:57:38.819Z",
+   "intento": "2026-12-10T13:57:38.819Z",
+   "duracion": 8.9
   }
  },
- "totalProductos": 24711
+ "totalProductos": 23943
 }
