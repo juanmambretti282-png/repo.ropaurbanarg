@@ -113,5 +113,22 @@
   {"slug": "midway", "nombre": "Midway", "segmento": "urbano", "url": "https://www.midway.com.ar/"},
   {"slug": "not-fancy", "nombre": "Not Fancy", "segmento": "urbano", "url": "https://www.notfancy.com.ar/"},
   {"slug": "b11", "nombre": "B11", "segmento": "urbano", "url": "https://www.b11indumentaria.com.ar/"},
-  {"slug": "village-polo-club", "nombre": "Village Polo Club", "segmento": "clasico", "url": "https://www.villagepoloclubstore.com.ar/"}
+  {"slug": "village-polo-club", "nombre": "Village Polo Club", "segmento": "clasico", "url": "https://www.villagepoloclubstore.com.ar/"},
+  {"slug": "xl-extra-large", "nombre": "XL Extra Large", "segmento": "urbano", "url": "https://www.xlshop.com.ar/"},
+  {"slug": "jean-cartier", "nombre": "Jean Cartier", "segmento": "clasico", "url": "https://www.jeancartier.com.ar/"},
+  {"slug": "damelo-siempre", "nombre": "Damelo Siempre", "segmento": "urbano", "url": "https://www.damelosiempre.com.ar/", "instagram": "https://www.instagram.com/damelosiempre/"},
+  {"slug": "suns-indumentaria", "nombre": "Suns Indumentaria", "segmento": "urbano", "url": "https://www.sunsind.com/", "instagram": "https://www.instagram.com/suns.ind/"},
+  {"slug": "bastard", "nombre": "Bastard", "segmento": "urbano", "url": "https://foreverbstrd.com/", "instagram": "https://www.instagram.com/foreverbstrd/"},
+  {"slug": "le-france", "nombre": "Le France", "segmento": "urbano", "url": "https://www.lefrance.com.ar/", "instagram": "https://www.instagram.com/lefrance.oficial/"},
+  {"slug": "trend-is-dead", "nombre": "Trend Is Dead", "segmento": "urbano", "url": "https://www.trendisdead.com/", "instagram": "https://www.instagram.com/trendisdead/"},
+  {"slug": "vulk-clothing", "nombre": "Vulk Clothing", "segmento": "urbano", "url": "https://vulkclothing.com/", "instagram": "https://www.instagram.com/vulk.clothing/"},
+  {"slug": "casaclan", "nombre": "Casaclan", "segmento": "urbano", "url": "https://casaclanba.com/", "instagram": "https://www.instagram.com/casaclan_ba/"},
+  {"slug": "hypestyle", "nombre": "Hypestyle", "segmento": "urbano", "url": "https://www.hypestyle.com.ar/", "instagram": "https://www.instagram.com/hypestylearg/"},
+  {"slug": "blunder", "nombre": "Blunder", "segmento": "urbano", "url": "https://www.blunder.com.ar/", "instagram": "https://www.instagram.com/blunder.ba/"},
+  {"slug": "desert", "nombre": "Desert", "segmento": "urbano", "url": "https://www.desert.com.ar/", "instagram": "https://www.instagram.com/desert_arg/"},
+  {"slug": "la-creme", "nombre": "La Creme", "segmento": "urbano", "url": "https://www.lacremearg.com/", "instagram": "https://www.instagram.com/lacreme.arg/"},
+  {"slug": "cool-blend", "nombre": "Cool Blend", "segmento": "urbano", "url": "https://coolblend.com.ar/", "instagram": "https://www.instagram.com/cool.blend/"},
+  {"slug": "castleblack", "nombre": "Castleblack", "segmento": "urbano", "url": "https://www.castleblack.com.ar/", "instagram": "https://www.instagram.com/castleblackar/"},
+  {"slug": "a-7", "nombre": "A-7", "segmento": "urbano", "url": "https://aurasiete.com/", "instagram": "https://www.instagram.com/aura.siete/"},
+  {"slug": "mystic-studios", "nombre": "Mystic Studios", "segmento": "urbano", "url": "https://www.mysticstudios.com.ar/", "instagram": "https://www.instagram.com/mystic__studios/"}
 ]
